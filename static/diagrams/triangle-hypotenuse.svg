@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-labelledby="t">
+  <title id="t">Right-angled triangle ABC</title>
+  <rect width="480" height="320" fill="#f8fafc"/>
+  <polygon points="86,246 326,246 86,66" fill="#eff6ff" stroke="#0a0a0a" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M86 214h32v32" fill="none" stroke="#0a0a0a" stroke-width="2"/>
+  <text x="74" y="272" font-family="Inter,Segoe UI,sans-serif" font-size="18" font-weight="600" fill="#0a0a0a">A</text>
+  <text x="330" y="272" font-family="Inter,Segoe UI,sans-serif" font-size="18" font-weight="600" fill="#0a0a0a">B</text>
+  <text x="68" y="56" font-family="Inter,Segoe UI,sans-serif" font-size="18" font-weight="600" fill="#0a0a0a">C</text>
+  <text x="176" y="272" font-family="Inter,Segoe UI,sans-serif" font-size="16" fill="#2f62fd">8 cm</text>
+  <text x="28" y="164" font-family="Inter,Segoe UI,sans-serif" font-size="16" fill="#2f62fd">6 cm</text>
+  <text x="214" y="146" font-family="Inter,Segoe UI,sans-serif" font-size="16" fill="#0a0a0a">BC</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-labelledby="t">
+  <title id="t">Sets A and B inside the universal set</title>
+  <rect width="480" height="320" fill="#f8fafc"/>
+  <rect x="28" y="28" width="424" height="264" rx="18" fill="#fff" stroke="#0a0a0a" stroke-width="2.5"/>
+  <text x="44" y="54" font-family="Inter,Segoe UI,sans-serif" font-size="16" font-weight="600" fill="#64748b">ε</text>
+  <circle cx="196" cy="168" r="86" fill="#eff6ff" stroke="#0a0a0a" stroke-width="2.5"/>
+  <circle cx="286" cy="168" r="86" fill="#ecfeff" fill-opacity="0.85" stroke="#0a0a0a" stroke-width="2.5"/>
+  <text x="150" y="92" font-family="Inter,Segoe UI,sans-serif" font-size="18" font-weight="600" fill="#0a0a0a">A</text>
+  <text x="312" y="92" font-family="Inter,Segoe UI,sans-serif" font-size="18" font-weight="600" fill="#0a0a0a">B</text>
+  <text x="146" y="176" font-family="Inter,Segoe UI,sans-serif" font-size="22" font-weight="600" fill="#0a0a0a">8</text>
+  <text x="228" y="176" font-family="Inter,Segoe UI,sans-serif" font-size="22" font-weight="600" fill="#0a0a0a">5</text>
+  <text x="312" y="176" font-family="Inter,Segoe UI,sans-serif" font-size="22" font-weight="600" fill="#0a0a0a">7</text>
+  <text x="390" y="250" font-family="Inter,Segoe UI,sans-serif" font-size="22" font-weight="600" fill="#0a0a0a">4</text>
+</svg>

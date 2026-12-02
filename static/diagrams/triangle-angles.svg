@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-labelledby="t">
+  <title id="t">Triangle ABC with two angles marked</title>
+  <rect width="480" height="320" fill="#f8fafc"/>
+  <polygon points="170,36 90,250 390,250" fill="#eff6ff" stroke="#0a0a0a" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M124 250 A 36 36 0 0 1 102 218" fill="none" stroke="#2f62fd" stroke-width="2"/>
+  <path d="M354 250 A 36 36 0 0 0 365 218" fill="none" stroke="#2f62fd" stroke-width="2"/>
+  <text x="158" y="28" font-family="Inter,Segoe UI,sans-serif" font-size="18" font-weight="600" fill="#0a0a0a">A</text>
+  <text x="68" y="274" font-family="Inter,Segoe UI,sans-serif" font-size="18" font-weight="600" fill="#0a0a0a">B</text>
+  <text x="394" y="274" font-family="Inter,Segoe UI,sans-serif" font-size="18" font-weight="600" fill="#0a0a0a">C</text>
+  <text x="118" y="232" font-family="Inter,Segoe UI,sans-serif" font-size="15" fill="#2f62fd">70°</text>
+  <text x="332" y="232" font-family="Inter,Segoe UI,sans-serif" font-size="15" fill="#2f62fd">45°</text>
+</svg>

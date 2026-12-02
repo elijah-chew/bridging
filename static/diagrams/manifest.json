@@ -1,0 +1,42 @@
+[
+  {
+    "needle": "In the diagram, angle A is a right angle.",
+    "path": "/diagrams/triangle-hypotenuse.svg",
+    "alt": "Right-angled triangle ABC. Angle A is 90 degrees, AB is 8 cm and AC is 6 cm."
+  },
+  {
+    "needle": "In the diagram, angle ABC is 70 degrees",
+    "path": "/diagrams/triangle-angles.svg",
+    "alt": "Triangle ABC with angle ABC marked 70 degrees and angle ACB marked 45 degrees."
+  },
+  {
+    "needle": "The diagram shows a straight line. Find its gradient.",
+    "path": "/diagrams/line-gradient.svg",
+    "alt": "Straight line through the points (0, 1) and (3, 7)."
+  },
+  {
+    "needle": "The diagram shows the graph of y = x^2 - 4.",
+    "path": "/diagrams/parabola-intercept.svg",
+    "alt": "Graph of y = x squared minus 4, crossing the x-axis at -2 and 2."
+  },
+  {
+    "needle": "The diagram shows sets P and Q.",
+    "path": "/diagrams/venn-union.svg",
+    "alt": "Venn diagram of sets P and Q. P only has 9, the overlap has 4, and Q only has 6."
+  },
+  {
+    "needle": "The diagram shows sets A and B inside the universal set.",
+    "path": "/diagrams/venn-universal.svg",
+    "alt": "Universal set containing sets A and B. A only has 8, the overlap has 5, B only has 7, and 4 elements are outside both sets."
+  },
+  {
+    "needle": "The diagram shows the cumulative frequency curve for the marks of 40 students.",
+    "path": "/diagrams/cf-median.svg",
+    "alt": "Cumulative frequency curve for 40 students. The median, at cumulative frequency 20, is the mark 55."
+  },
+  {
+    "needle": "The diagram shows the cumulative frequency curve for the marks of 80 students.",
+    "path": "/diagrams/cf-above.svg",
+    "alt": "Cumulative frequency curve for 80 students. At a mark of 60 the cumulative frequency is 60."
+  }
+]

@@ -1,6 +1,8 @@
 import { markAnswer } from './markAnswer.js';
-import type { MarkAnswerInput, QuestionType } from './types.js';
+import type { MarkAnswerInput } from './types.js';
 import { stripOuterDelimiters, normalizeBasicText } from './normalizers/text.js';
+import { methodForResolvedType, resolveQuestionType } from './inferQuestionType.js';
+import { expandAnswerVariants } from './utils/answer-variants.js';
 
 export type MarkStatus = 'correct' | 'incorrect' | 'invalid' | 'needs_review';
 export type MarkMethod =
@@ -41,37 +43,18 @@ export interface MarkMathAnswerResult {
   confidence: 'high' | 'medium' | 'low';
 }
 
-const TYPE_MAP: Record<string, QuestionType> = {
-  numeric: 'numeric',
-  integer: 'numeric',
-  fraction: 'fraction',
-  percentage: 'percentage',
-  ratio: 'ratio',
-  expression: 'algebraic-expression',
-  equation: 'equation',
-  set: 'set',
-  interval: 'interval',
-  multiple_choice: 'text-exact',
-  short_text: 'text-exact',
-  manual_review: 'text-exact',
-};
-
 function normalizeForDisplay(value: string): string {
   return stripOuterDelimiters(normalizeBasicText(String(value || '').trim()));
 }
 
-function mapQuestionType(raw?: string): QuestionType {
-  const key = String(raw || 'numeric').toLowerCase();
-  return TYPE_MAP[key] || 'text-exact';
-}
-
 function buildMarkInput(input: MarkMathAnswerInput): MarkAnswerInput {
   const opts = input.options || {};
+  const expected = input.expectedAnswer;
   return {
     studentAnswer: input.studentAnswer,
-    canonicalAnswer: input.expectedAnswer,
-    questionType: mapQuestionType(input.questionType),
-    acceptedAnswers: input.acceptedAnswers || [],
+    canonicalAnswer: expected,
+    questionType: resolveQuestionType(input.questionType, expected),
+    acceptedAnswers: expandAnswerVariants(expected, input.acceptedAnswers || []),
     answerConstraints: {
       allowEquivalentForms: !opts.requireSimplifiedForm,
       requireExactForm: !!opts.requireSimplifiedForm,
@@ -82,19 +65,6 @@ function buildMarkInput(input: MarkMathAnswerInput): MarkAnswerInput {
       acceptedUnits: opts.acceptedUnits || (opts.requiredUnit ? [opts.requiredUnit] : []),
     },
   };
-}
-
-function methodForType(questionType?: string): MarkMethod {
-  const t = String(questionType || '').toLowerCase();
-  if (t === 'fraction' || t === 'percentage') return 'fraction_decimal';
-  if (t === 'ratio') return 'ratio';
-  if (t === 'set') return 'set';
-  if (t === 'interval') return 'interval';
-  if (t === 'expression' || t === 'equation') return 'expression_equivalence';
-  if (t === 'multiple_choice' || t === 'short_text') return 'normalized_text';
-  if (t === 'manual_review') return 'manual_review';
-  if (t === 'integer' || t === 'numeric') return 'numeric';
-  return 'numeric';
 }
 
 function feedbackFor(status: MarkStatus, opts?: MarkMathAnswerInput['options']): string {
@@ -119,7 +89,8 @@ export function markMathAnswer(input: MarkMathAnswerInput): MarkMathAnswerResult
   const expected = String(input.expectedAnswer ?? '');
   const normalizedStudentAnswer = normalizeForDisplay(student);
   const normalizedExpectedAnswer = normalizeForDisplay(expected);
-  const method = methodForType(input.questionType);
+  const resolvedType = resolveQuestionType(input.questionType, expected);
+  const method = methodForResolvedType(resolvedType, input.questionType) as MarkMethod;
 
   if (!student.trim()) {
     return {

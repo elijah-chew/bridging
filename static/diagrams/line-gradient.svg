@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-labelledby="t">
+  <title id="t">Straight line through (0, 1) and (3, 7)</title>
+  <rect width="480" height="320" fill="#f8fafc"/>
+  <g stroke="#e2e8f0" stroke-width="1">
+    <path d="M70 40 V270 M140 40 V270 M210 40 V270 M280 40 V270 M350 40 V270"/>
+    <path d="M60 242 H400 M60 214 H400 M60 186 H400 M60 158 H400 M60 130 H400 M60 102 H400 M60 74 H400 M60 46 H400"/>
+  </g>
+  <path d="M60 270 H410" stroke="#0a0a0a" stroke-width="2"/>
+  <path d="M60 280 V30" stroke="#0a0a0a" stroke-width="2"/>
+  <path d="M404 264 l6 6 l-6 6" fill="none" stroke="#0a0a0a" stroke-width="2"/>
+  <path d="M54 36 l6 -6 l6 6" fill="none" stroke="#0a0a0a" stroke-width="2"/>
+  <text x="416" y="276" font-family="Inter,Segoe UI,sans-serif" font-size="14" fill="#0a0a0a">x</text>
+  <text x="40" y="28" font-family="Inter,Segoe UI,sans-serif" font-size="14" fill="#0a0a0a">y</text>
+  <g font-family="Inter,Segoe UI,sans-serif" font-size="13" fill="#64748b">
+    <text x="66" y="292">0</text>
+    <text x="132" y="292">1</text>
+    <text x="202" y="292">2</text>
+    <text x="272" y="292">3</text>
+    <text x="342" y="292">4</text>
+    <text x="36" y="246">1</text>
+    <text x="36" y="190">3</text>
+    <text x="36" y="134">5</text>
+    <text x="36" y="78">7</text>
+  </g>
+  <path d="M60 242 L270 74" stroke="#2f62fd" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="60" cy="242" r="5" fill="#0a0a0a"/>
+  <circle cx="270" cy="74" r="5" fill="#0a0a0a"/>
+  <text x="70" y="236" font-family="Inter,Segoe UI,sans-serif" font-size="14" font-weight="600" fill="#0a0a0a">(0, 1)</text>
+  <text x="278" y="78" font-family="Inter,Segoe UI,sans-serif" font-size="14" font-weight="600" fill="#0a0a0a">(3, 7)</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-labelledby="t">
+  <title id="t">Cumulative frequency curve for 40 students</title>
+  <rect width="480" height="320" fill="#f8fafc"/>
+  <path d="M64 36 V268 H440" fill="none" stroke="#0a0a0a" stroke-width="2"/>
+  <path d="M434 262 l6 6 l-6 6" fill="none" stroke="#0a0a0a" stroke-width="2"/>
+  <path d="M58 42 l6 -6 l6 6" fill="none" stroke="#0a0a0a" stroke-width="2"/>
+  <text x="16" y="150" font-family="Inter,Segoe UI,sans-serif" font-size="12" fill="#64748b" transform="rotate(-90 16 150)">Cumulative frequency</text>
+  <text x="360" y="308" font-family="Inter,Segoe UI,sans-serif" font-size="13" fill="#64748b">Marks</text>
+  <g font-family="Inter,Segoe UI,sans-serif" font-size="12" fill="#64748b">
+    <text x="56" y="272">0</text>
+    <text x="118" y="286">20</text>
+    <text x="186" y="286">40</text>
+    <text x="250" y="286">60</text>
+    <text x="314" y="286">80</text>
+    <text x="370" y="286">100</text>
+    <text x="40" y="214">10</text>
+    <text x="40" y="156">20</text>
+    <text x="40" y="98">30</text>
+    <text x="40" y="44">40</text>
+  </g>
+  <path d="M64 268 C120 260 150 240 186 220 C214 196 230 168 239 152 C270 112 320 70 384 40" fill="none" stroke="#2f62fd" stroke-width="3" stroke-linecap="round"/>
+  <path d="M64 152 H239 V268" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <circle cx="239" cy="152" r="4.5" fill="#0a0a0a"/>
+  <text x="226" y="286" font-family="Inter,Segoe UI,sans-serif" font-size="13" font-weight="600" fill="#0a0a0a">55</text>
+</svg>
