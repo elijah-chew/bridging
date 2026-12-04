@@ -6,7 +6,7 @@
     var bar = document.createElement('a');
     bar.id = 'bridging-daily-banner';
     bar.href = '/today';
-    bar.innerHTML = '<span>Today’s daily E-Math question</span><strong>Try it today!</strong>';
+    bar.innerHTML = '<span data-nosnippet style="display:contents"><span>Today’s daily E-Math question</span><strong>Try it today!</strong></span>';
     document.body.insertBefore(bar, document.body.firstChild);
 
     var app = document.getElementById('app');

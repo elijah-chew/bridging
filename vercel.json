@@ -6,11 +6,31 @@
   "outputDirectory": "static",
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "www.bridging.lol" }],
+      "destination": "https://mybridging.com/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "bridging.lol" }],
+      "destination": "https://mybridging.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "www.bridging.lol" }],
-      "destination": "https://bridging.lol/:path*",
+      "destination": "https://mybridging.com/:path*",
       "permanent": true
-    }
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "bridging.lol" }],
+      "destination": "https://mybridging.com/:path*",
+      "permanent": true
+    },
+    { "source": "/elijah-chew", "destination": "https://mybridging.com/about", "permanent": true },
+    { "source": "/elijah-chew/", "destination": "https://mybridging.com/about", "permanent": true }
   ],
   "rewrites": [
     { "source": "/api/api/(.*)", "destination": "/api/$1" },
@@ -26,6 +46,8 @@
     { "source": "/api/questions/diagrams/batch", "destination": "/api/bridge?kind=diagrams" },
     { "source": "/api/questions/:action", "destination": "/api/bridge?kind=questions&action=:action" },
     { "source": "/api/auth/(.*)", "destination": "/api/auth/[...path]" },
+    { "source": "/auth/callback", "destination": "/auth/callback/index.html" },
+    { "source": "/auth/callback/", "destination": "/auth/callback/index.html" },
     { "source": "/today", "destination": "/today/index.html" },
     { "source": "/about", "destination": "/elijah-chew/index.html" },
     { "source": "/about/", "destination": "/elijah-chew/index.html" },
@@ -40,6 +62,12 @@
     { "source": "/((?!api/|today|elijah-chew|higher-education|l1r5-calculator|cut-off-points|home-mobile\\.css).*)", "destination": "/index.html" }
   ],
   "headers": [
+    {
+      "source": "/((?!api/|assets/|images/|fonts/|icons/).*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    },
     {
       "source": "/api/(.*)",
       "headers": [

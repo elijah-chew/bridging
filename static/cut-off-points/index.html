@@ -4,33 +4,36 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script src="/bridging-tab-title.js" defer></script>
-    <title>JC, Polytechnic, and ITE Historical Cut off points | Bridging</title>
+    <title>JAE Cut-off Points for JC, Poly and ITE | Bridging</title>
     <link rel="icon" href="/favicon.ico?v=8" sizes="32x32" />
     <link rel="icon" type="image/png" href="/favicon.png?v=8" sizes="64x64" />
     <meta
       name="title"
-      content="JC, Polytechnic, and ITE Historical Cut off points | Bridging"
+      content="JAE Cut-off Points for JC, Poly and ITE | Bridging"
     />
     <meta
       name="description"
-      content="Search 10+ years of Singapore JC L1R5 cut-off points, polytechnic ELR2B2 diploma ranges, and ITE Higher Nitec posting scores. Compare JAE history for JC, Poly, and ITE."
+      content="MOE JAE cut-off points for junior college, polytechnic and ITE. Compare L1R5, L1R4 and ELR2B2 net aggregates from 2014 to 2026."
     />
-    <link rel="canonical" href="https://bridging.lol/cut-off-points" />
+    <link rel="canonical" href="https://mybridging.com/cut-off-points" />
     <meta name="robots" content="index, follow" />
-    <meta property="og:title" content="JC, Polytechnic, and ITE Historical Cut off points | Bridging" />
+    <meta property="og:title" content="JAE Cut-off Points for JC, Poly and ITE | Bridging" />
     <meta
       property="og:description"
-      content="Historical JAE cut-off points for junior colleges, polytechnics, and ITE in Singapore."
+      content="MOE JAE cut-off points for JC, polytechnic and ITE, with L1R5 and ELR2B2 history from 2014 to 2026."
     />
-    <meta property="og:url" content="https://bridging.lol/cut-off-points" />
+    <meta property="og:url" content="https://mybridging.com/cut-off-points" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Bridging" />
-    <meta property="og:image" content="https://bridging.lol/brand/bridging-logo-full.png" />
+    <meta property="og:image" content="https://mybridging.com/favicon.png" />
+    <meta property="og:image:alt" content="Bridging" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="1024" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="JC, Polytechnic, and ITE Historical Cut off points | Bridging" />
+    <meta name="twitter:title" content="JAE Cut-off Points for JC, Poly and ITE | Bridging" />
     <meta
       name="twitter:description"
-      content="Search 10+ years of Singapore JAE net cut-off points for JC, polytechnic diplomas, and ITE Higher Nitec courses."
+      content="Search MOE JAE cut-off points for JC, polytechnic and ITE courses, including L1R5 and ELR2B2."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -38,15 +41,15 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@1,600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/brand/pages.css" />
+    <link rel="stylesheet" href="/brand/pages.css?v=3" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Dataset",
-        "name": "JC, Polytechnic, and ITE Historical Cut off points",
-        "url": "https://bridging.lol/cut-off-points",
-        "description": "Historical Singapore JAE net cut-off points for junior college, polytechnic, and ITE courses.",
-        "creator": { "@type": "Organization", "name": "Bridging", "url": "https://bridging.lol/" },
+        "name": "JAE Cut-off Points for JC, Poly and ITE",
+        "url": "https://mybridging.com/cut-off-points",
+        "description": "MOE Joint Admissions Exercise net cut-off points for junior college L1R5, polytechnic ELR2B2, and ITE courses.",
+        "creator": { "@type": "Organization", "name": "Bridging", "url": "https://mybridging.com/" },
         "spatialCoverage": "Singapore",
         "license": "https://data.gov.sg/open-data-licence"
       }
@@ -65,6 +68,7 @@
             <a href="/cut-off-points">Cut-off points</a>
             <a href="/today">Daily question</a>
             <a href="/about">About</a>
+            <a class="nav-practice" href="/dashboard">E-Math practice</a>
           </div>
           <div class="nav-auth">
             <a class="nav-cta ghost" href="/login?redirect=/cut-off-points">Sign in</a>
@@ -77,11 +81,11 @@
       <main>
         <section class="hero">
           <span class="eyebrow">JAE posting history · 2014–2026</span>
-          <h1>JC, Polytechnic, and ITE<br /><em>Historical</em> Cut off points</h1>
+          <h1>JAE cut-off points<br />for JC, poly and <em>ITE</em></h1>
           <p class="lede">
-            Net aggregate of the last student posted. Lower is more competitive. JC figures are
-            L1R5 (MI uses L1R4); polytechnic figures are ELR2B2. Empty cells mean no published
-            figure for that year.
+            MOE Joint Admissions Exercise net aggregates from 2014 to 2026. JC figures are L1R5
+            and Millennia Institute uses L1R4. Polytechnic figures are ELR2B2. ITE lists Higher
+            Nitec scores where MOE published them. Lower is more competitive.
           </p>
         </section>
 
@@ -98,6 +102,12 @@
                 <option value="jc">JC / MI / IP JC</option>
                 <option value="poly">Polytechnic</option>
                 <option value="ite">ITE</option>
+              </select>
+            </div>
+            <div class="field interest-field">
+              <label for="interest">Interest</label>
+              <select id="interest">
+                <option value="">Any interest</option>
               </select>
             </div>
             <div class="field grow-field">
