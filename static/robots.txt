@@ -24,7 +24,7 @@ Disallow: /analytics/
 Disallow: /admin
 Disallow: /admin/
 Disallow: /api/
-Disallow: /today
-Disallow: /today/
+Allow: /today
+Allow: /today/
 
-Sitemap: https://bridging.lol/sitemap.xml
+Sitemap: https://mybridging.com/sitemap.xml
