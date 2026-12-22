@@ -150,3 +150,8 @@
     gap: 32px;
   }
 }
+
+/* Homepage mobile menu: Start revising free is a pill, like the other nav buttons. */
+[data-ww-uid="66bca162-a889-4bc4-b2b1-19da4be060b3"] {
+  border-radius: 9999px !important;
+}
