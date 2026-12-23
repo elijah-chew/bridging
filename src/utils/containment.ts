@@ -1,23 +1,72 @@
 import { normalizeBasicText, stripOuterDelimiters } from '../normalizers/text.js';
 
-function escapeRegex(value: string): string {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const NUMBER = /^-?\d+(?:\.\d+)?$/;
+
+/**
+ * True when `needle` appears in `haystack` as a whole value rather than as a
+ * fragment of something longer. "16" is evident in "x = 16 marks" but not in
+ * "160", "1.16", "-16" or "q^16".
+ */
+function containsWhole(haystack: string, needle: string): boolean {
+  if (!needle) return false;
+  const startsWithDigit = /^\d/.test(needle);
+  const startsWithLetter = /^[a-z]/i.test(needle);
+  const endsWithDigit = /\d$/.test(needle);
+  const endsWithLetter = /[a-z]$/i.test(needle);
+  // A number or an expression, as opposed to a phrase such as "perfect squares".
+  const isMaths = /[\d^=+*/()]/.test(needle) && !/[a-z]{4,}/i.test(needle);
+
+  let from = 0;
+  for (;;) {
+    const at = haystack.indexOf(needle, from);
+    if (at < 0) return false;
+    from = at + 1;
+    const end = at + needle.length;
+
+    const before = haystack[at - 1] ?? '';
+    const beforeThat = haystack[at - 2] ?? '';
+    const after = haystack[end] ?? '';
+    const afterThat = haystack[end + 1] ?? '';
+
+    if (startsWithDigit) {
+      // Part of a longer number.
+      if (/\d/.test(before)) continue;
+      if (/[.,]/.test(before) && /\d/.test(beforeThat)) continue;
+    } else if (startsWithLetter && /[a-z0-9]/i.test(before)) {
+      continue;
+    }
+    if (endsWithDigit) {
+      if (/\d/.test(after)) continue;
+      if (/[.,]/.test(after) && /\d/.test(afterThat)) continue;
+    } else if (endsWithLetter && /[a-z0-9]/i.test(after)) {
+      continue;
+    }
+
+    if (isMaths) {
+      // An operand of something bigger (-16, q^16, 16/3, 16 + 4) is not the value on its own.
+      const left = haystack.slice(0, at).trimEnd().slice(-1);
+      const right = haystack.slice(end).trimStart().slice(0, 1);
+      if (/[-−+*×÷/^]/.test(left)) continue;
+      if (/[-−+*×÷/^(]/.test(right)) continue;
+    }
+    return true;
+  }
 }
 
 function evidentPart(studentNorm: string, canonicalNorm: string): boolean {
   if (!canonicalNorm) return false;
-  if (studentNorm.includes(canonicalNorm)) return true;
+
+  const numericCore = canonicalNorm.replace(/[£$€%]/g, '').trim();
+  if (NUMBER.test(numericCore)) {
+    return containsWhole(studentNorm, numericCore);
+  }
+
+  if (containsWhole(studentNorm, canonicalNorm)) return true;
 
   const studentCompact = studentNorm.replace(/\s+/g, '');
   const canonicalCompact = canonicalNorm.replace(/\s+/g, '');
-  if (canonicalCompact.length >= 2 && studentCompact.includes(canonicalCompact)) {
+  if (canonicalCompact.length >= 2 && containsWhole(studentCompact, canonicalCompact)) {
     return true;
-  }
-
-  const numericCore = canonicalNorm.replace(/[£$€%]/g, '').trim();
-  if (/^-?\d+(?:\.\d+)?$/.test(numericCore)) {
-    const pattern = new RegExp(`(?:^|[^0-9])${escapeRegex(numericCore)}(?:[^0-9]|$)`);
-    return pattern.test(studentNorm);
   }
 
   const withUnit = canonicalNorm.match(/^(.+?)\s+(s|sec|secs|seconds|min|mins|minutes|h|hr|hrs|hours|m|cm|mm|km|%)$/);

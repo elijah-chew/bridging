@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script src="/bridging-tab-title.js" defer></script>
+    <title>Diagnostic Test | Bridging</title>
+    <meta name="description" content="A ten-question O-Level E-Math diagnostic that sets your predicted grade on Bridging." />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="/favicon.ico?v=8" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/favicon.png?v=8" sizes="64x64" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/pwa/apple-touch-icon.png?v=8" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+    <link rel="stylesheet" href="/brand/pages.css" />
+    <style>
+      [hidden] { display: none !important; }
+
+      /* ---------- App shell: the same sidebar, top bar and phone tab bar as the dashboard ---------- */
+      body { line-height: 1.5; }
+      .dx-shell { display: flex; align-items: stretch; min-height: 100vh; background: #fff; }
+      .dx-side {
+        position: sticky; top: 0; align-self: flex-start; flex: 0 0 240px;
+        display: flex; flex-direction: column; gap: 24px;
+        width: 240px; height: 100vh; padding: 24px; overflow-y: auto;
+        background: #fff; border-right: 1px solid rgba(0, 0, 0, 0.06);
+      }
+      .dx-logo { display: block; width: 155px; height: 36px; margin: 0 0 16px; line-height: 0; border-radius: 12px; }
+      .dx-logo img { display: block; width: 155px; height: 36px; object-fit: contain; }
+      .dx-navcol { display: flex; flex-direction: column; gap: 4px; flex: 1 1 auto; margin-top: 8px; }
+      .dx-navlabel { display: block; padding: 16px 14px 6px; color: #94a3b8; font: 600 11px/1.4 Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
+      .dx-navlabel:first-child { padding-top: 0; }
+      .dx-navlink {
+        display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px;
+        color: #6b6b6b; font: 500 14px/20px Inter, sans-serif; letter-spacing: 0; text-decoration: none;
+        transition: background 0.18s ease, color 0.18s ease;
+      }
+      .dx-navlink svg { width: 18px; height: 18px; flex: 0 0 auto; }
+      .dx-navlink:hover { background: #f4f4f5; color: #0a0a0a; }
+      .dx-navlink.is-active { background: rgba(59, 130, 246, 0.1); color: #2f62fd; font-weight: 600; }
+      .dx-he {
+        display: flex; flex-direction: column; align-items: flex-start; gap: 2px; margin-top: 12px; padding: 11px 14px;
+        border-radius: 14px; border: 1px solid rgba(0, 0, 0, 0.08); background: #fff; color: #0a0a0a;
+        font: 500 13px/1.2 Inter, sans-serif; letter-spacing: -0.01em; text-decoration: none;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03); transition: border-color 0.18s ease, transform 0.18s ease;
+      }
+      .dx-he:hover { border-color: rgba(0, 0, 0, 0.22); transform: translateY(-1px); }
+      .dx-he small { display: block; font: 500 11px/1.3 Inter, sans-serif; color: #94a3b8; white-space: nowrap; }
+      button.dx-signout {
+        display: block; width: 100%; margin-top: 8px; padding: 10px 14px; border-radius: 14px;
+        border: 1px solid rgba(0, 0, 0, 0.08); background: #fff; color: #0a0a0a;
+        font: 600 13px/1.2 Inter, sans-serif; letter-spacing: 0; text-align: left; box-shadow: none;
+      }
+      button.dx-signout:hover { transform: none; box-shadow: none; border-color: rgba(0, 0, 0, 0.2); }
+      .dx-profile {
+        display: block; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(0, 0, 0, 0.08); background: #fff;
+        color: #0a0a0a; font: 500 13px/18px Inter, sans-serif; letter-spacing: 0; text-decoration: none;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03); overflow-wrap: anywhere;
+      }
+      .dx-profile:hover { border-color: rgba(0, 0, 0, 0.2); }
+
+      .dx-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+      .dx-topbar {
+        display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 32px;
+        background: rgba(255, 255, 255, 0.86); border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      }
+      .dx-topbar .titles { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+      .dx-topbar h1 { margin: 0; font: 600 28px/1.1 Inter, sans-serif; letter-spacing: -0.045em; color: #0a0a0a; }
+      .dx-topbar p { margin: 0; color: #6b6b6b; font: 400 14px/1.5 Inter, sans-serif; letter-spacing: 0; }
+      .dx-bluechip {
+        display: inline-flex; align-items: center; align-self: flex-start; gap: 8px; margin-top: 8px; padding: 5px 10px;
+        border-radius: 9999px; background: rgba(59, 130, 246, 0.08); border: 1px solid rgba(59, 130, 246, 0.18);
+        font: 500 13px/18px Inter, sans-serif; letter-spacing: 0;
+      }
+      .dx-bluechip span:first-child { color: #64748b; }
+      .dx-bluechip span:last-child { color: #3b82f6; }
+      .dx-chip {
+        flex: 0 0 auto; padding: 8px 16px; border-radius: 9999px; background: #fafafa; border: 1px solid rgba(0, 0, 0, 0.08);
+        color: #6b6b6b; font: 500 14px/18px Inter, sans-serif; letter-spacing: 0; white-space: nowrap;
+      }
+      .dx-content { padding: 32px 40px 48px; }
+      .dx-content main { max-width: 860px; padding: 0; }
+
+      .dx-tabbar { display: none; }
+
+      @media (max-width: 767px) {
+        .dx-side { display: none; }
+        .dx-topbar { flex-direction: column; align-items: stretch; gap: 12px; padding: 12px 16px; }
+        .dx-topbar h1 { font-size: 22px; }
+        .dx-chip { display: none; }
+        .dx-content { padding: 16px 16px calc(88px + env(safe-area-inset-bottom, 0px)); }
+        .dx-tabbar {
+          position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+          display: flex; align-items: center; justify-content: space-around; gap: 8px;
+          padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+          background: rgba(255, 255, 255, 0.92); border-top: 1px solid rgba(0, 0, 0, 0.06);
+          -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.04);
+        }
+        .dx-tabbar a {
+          flex: 1 1 0; min-width: 0; padding: 8px 4px; border-radius: 10px; text-align: center; text-decoration: none;
+          color: #6b6b6b; font: 500 13px/18px Inter, sans-serif; letter-spacing: 0;
+        }
+        .dx-tabbar a.is-active { background: rgba(59, 130, 246, 0.1); color: #2f62fd; font-weight: 600; }
+      }
+
+      /* ---------- Page content ---------- */
+      .dx-state { text-align: center; color: var(--body); padding: 40px 24px; }
+      .dx-state p { margin: 0 0 16px; }
+
+      .dx-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+      .dx-actions .spacer { flex: 1 1 auto; }
+      .dx-msg { margin: 16px 0 0; padding: 12px 14px; border-radius: 14px; font-size: 14px; letter-spacing: -0.01em; }
+      .dx-msg.bad { background: rgba(220, 38, 38, 0.08); color: var(--bad); }
+      .dx-msg.info { background: rgba(59, 130, 246, 0.08); color: var(--blue-deep); }
+      .dx-msg a { font-weight: 600; }
+
+      /* Step 1: school results */
+      .dx-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0 0 16px; }
+      .dx-facts div { padding: 14px 16px; border-radius: 16px; background: var(--tint); border: 1px solid var(--line-soft); }
+      .dx-facts strong { display: block; font: 600 18px/1.2 var(--font); letter-spacing: -0.03em; }
+      .dx-facts span { color: var(--body); font-size: 13px; }
+      .dx-psle { max-width: 280px; margin-bottom: 14px; }
+      .dx-year { border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+      .dx-year + .dx-year { margin-top: 8px; }
+      .dx-year summary {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        padding: 14px 16px; cursor: pointer; list-style: none;
+        font: 600 15px/1.2 var(--font); letter-spacing: -0.02em;
+      }
+      .dx-year summary::-webkit-details-marker { display: none; }
+      .dx-year summary::after {
+        content: ""; width: 8px; height: 8px; flex: 0 0 auto;
+        border-right: 2px solid var(--mid); border-bottom: 2px solid var(--mid);
+        transform: rotate(45deg); transition: transform 0.18s ease; margin-right: 4px;
+      }
+      .dx-year[open] summary::after { transform: rotate(-135deg); }
+      .dx-year summary small { margin-left: auto; color: var(--mid); font: 500 12.5px/1 var(--font); letter-spacing: 0; }
+      .dx-terms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 0 16px 16px; }
+      .dx-terms .field label { white-space: nowrap; }
+
+      /* Step 2: questions */
+      .dx-progress { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+      .dx-progress strong { font: 600 15px/1.2 var(--font); letter-spacing: -0.02em; }
+      .dx-bar { height: 6px; border-radius: 999px; background: rgba(15, 23, 42, 0.07); overflow: hidden; margin-bottom: 22px; }
+      .dx-bar i { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--blue); transition: width 0.25s ease; }
+      .dx-prompt { margin: 0 0 20px; font: 500 19px/1.5 var(--font); letter-spacing: -0.02em; white-space: pre-line; overflow-wrap: anywhere; }
+      .dx-answer label.lbl { display: block; margin-bottom: 8px; }
+      .dx-hint { margin: 8px 0 0; color: var(--mid); font-size: 13px; }
+      .dx-blank { margin: 18px 0 0; padding: 14px 16px; border-radius: 14px; background: rgba(245, 158, 11, 0.1); color: #92400e; font-size: 14px; }
+      .dx-blank .jump { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+      .dx-blank .jump button { padding: 7px 12px; font-size: 13px; }
+
+      /* Step 3: results */
+      .dx-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .dx-stat { padding: 20px; border-radius: 18px; background: var(--tint); border: 1px solid var(--line-soft); }
+      .dx-stat .big { display: block; margin: 4px 0; font: 600 40px/1.05 var(--font); letter-spacing: -0.05em; }
+      .dx-stat .sub { color: var(--body); font-size: 14px; }
+      .dx-areas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+      .dx-area { padding: 14px 16px; border-radius: 16px; border: 1px solid var(--line); background: #fff; }
+      .dx-area strong { display: block; font: 600 20px/1.2 var(--font); letter-spacing: -0.03em; }
+      .dx-area span { color: var(--body); font-size: 13px; }
+      .dx-area em { display: block; margin-top: 6px; font: 600 11px/1.25 var(--font); font-style: normal; letter-spacing: 0.04em; text-transform: uppercase; }
+      .dx-area.best em { color: var(--ok); }
+      .dx-area.worst em { color: var(--bad); }
+      .dx-review { list-style: none; margin: 0; padding: 0; }
+      .dx-review li { padding: 18px 0; border-top: 1px solid var(--line-soft); }
+      .dx-review li:first-child { border-top: 0; padding-top: 4px; }
+      .dx-review .head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; color: var(--mid); font-size: 13px; }
+      .dx-tag { display: inline-block; padding: 4px 10px; border-radius: 999px; font: 600 11px/1.3 var(--font); letter-spacing: 0.06em; text-transform: uppercase; }
+      .dx-tag.ok { background: rgba(5, 150, 105, 0.1); color: var(--ok); }
+      .dx-tag.no { background: rgba(220, 38, 38, 0.09); color: var(--bad); }
+      .dx-review .q { margin: 0 0 10px; font: 500 16px/1.5 var(--font); letter-spacing: -0.015em; white-space: pre-line; overflow-wrap: anywhere; }
+      .dx-review dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0; font-size: 14.5px; }
+      .dx-review dt { color: var(--mid); }
+      .dx-review dd { margin: 0; overflow-wrap: anywhere; }
+      .dx-review details { margin-top: 10px; font-size: 14.5px; color: #2b2b2b; }
+      .dx-review summary { cursor: pointer; color: var(--blue-deep); font-weight: 600; font-size: 14px; }
+      .dx-review details p { margin: 8px 0 0; white-space: pre-line; overflow-wrap: anywhere; }
+
+      @media (max-width: 980px) {
+        .dx-areas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .dx-topbar { align-items: flex-start; }
+        .dx-chip { margin-top: 4px; }
+      }
+      @media (max-width: 640px) {
+        .dx-facts { grid-template-columns: 1fr; }
+        .dx-terms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .dx-summary { grid-template-columns: 1fr; }
+        .dx-areas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .dx-prompt { font-size: 17.5px; }
+        .dx-actions button, .dx-actions .btn { flex: 1 1 140px; }
+        .dx-actions .spacer { display: none; }
+        .dx-review dl { grid-template-columns: 1fr; gap: 2px; }
+        .dx-review dd { margin-bottom: 6px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="dx-shell">
+      <aside class="dx-side" aria-label="E-Math navigation">
+        <a class="dx-logo" href="/dashboard" aria-label="Bridging dashboard">
+          <img src="/images/3.png?_wwcv=100" alt="bridging" width="155" height="36" />
+        </a>
+        <nav class="dx-navcol" aria-label="Primary">
+          <span class="dx-navlabel">Learn</span>
+          <a class="dx-navlink" href="/dashboard">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1" /><rect width="7" height="7" x="14" y="3" rx="1" /><rect width="7" height="7" x="14" y="14" rx="1" /><rect width="7" height="7" x="3" y="14" rx="1" /></svg>
+            <span>Dashboard</span>
+          </a>
+          <a class="dx-navlink" href="/notes">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h4" /><path d="M2 10h4" /><path d="M2 14h4" /><path d="M2 18h4" /><rect width="16" height="20" x="4" y="2" rx="2" /><path d="M9.5 8h5" /><path d="M9.5 12H16" /><path d="M9.5 16H14" /></svg>
+            <span>Notes</span>
+          </a>
+          <a class="dx-navlink" href="/topics">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></svg>
+            <span>Topics</span>
+          </a>
+          <span class="dx-navlabel">Practice</span>
+          <a class="dx-navlink" href="/practice">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="M12 11h4" /><path d="M12 16h4" /><path d="M8 11h.01" /><path d="M8 16h.01" /></svg>
+            <span>Practice</span>
+          </a>
+          <a class="dx-navlink is-active" href="/diagnostic" aria-current="page">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4" /><path d="M3.34 19a10 10 0 1 1 17.32 0" /></svg>
+            <span>Diagnostic</span>
+          </a>
+          <span class="dx-navlabel">Insights</span>
+          <a class="dx-navlink" href="/analytics">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M7 16h8" /><path d="M7 11h12" /><path d="M7 6h3" /></svg>
+            <span>Analytics</span>
+          </a>
+          <a class="dx-he" href="/higher-education">Higher Education<small>Calculator and cut-offs</small></a>
+          <button type="button" class="dx-signout" id="dxSignOut">Sign out</button>
+        </nav>
+        <a class="dx-profile" href="/account" id="dxProfile">O-Level E-Math</a>
+      </aside>
+
+      <div class="dx-main">
+        <header class="dx-topbar">
+          <div class="titles">
+            <h1>Diagnostic</h1>
+            <p id="dxLede">Ten questions across Number, Algebra, Geometry and Statistics to set your predicted grade.</p>
+            <div class="dx-bluechip"><span>Diagnostic test</span><span>10 questions</span></div>
+          </div>
+          <div class="dx-chip">Counts as practice</div>
+        </header>
+
+        <div class="dx-content">
+          <main>
+            <section class="panel dx-state" id="dxLoading" aria-live="polite">
+              <p>Loading your diagnostic…</p>
+            </section>
+
+            <section class="panel dx-state" id="dxError" hidden>
+              <p id="dxErrorText">Something went wrong.</p>
+              <button type="button" id="dxRetry">Try again</button>
+            </section>
+
+            <!-- Step 1: optional school results -->
+            <section id="dxScores" hidden>
+              <div class="dx-facts" id="dxFacts">
+                <div><strong>10 questions</strong><span>One at a time, no timer</span></div>
+                <div><strong>About 15 minutes</strong><span>You can stop and come back</span></div>
+                <div><strong>Counts as practice</strong><span>Feeds your dashboard and analytics</span></div>
+              </div>
+              <form class="panel" id="dxScoresForm" novalidate>
+                <span class="overline" id="dxScoresStep">Step 1 of 2 · Optional</span>
+                <h2 class="panel-title">Your school maths results</h2>
+                <p class="panel-sub">Add any results you remember, as percentages. They make your predicted grade steadier while you build up practice. Leave everything blank if you prefer.</p>
+
+                <div class="field dx-psle" style="margin-top: 18px">
+                  <label for="dxPsle">PSLE Maths (optional)</label>
+                  <select id="dxPsle" name="psle">
+                    <option value="">Not entered</option>
+                    <option value="AL1">AL1</option>
+                    <option value="AL2">AL2</option>
+                    <option value="AL3">AL3</option>
+                    <option value="AL4">AL4</option>
+                    <option value="AL5">AL5</option>
+                    <option value="AL6">AL6</option>
+                    <option value="AL7">AL7</option>
+                    <option value="AL8">AL8</option>
+                  </select>
+                </div>
+
+                <div id="dxYears"></div>
+
+                <div class="dx-msg bad" id="dxScoresMsg" role="alert" hidden></div>
+
+                <div class="dx-actions">
+                  <button type="submit" id="dxScoresPrimary">Save and start the test</button>
+                  <button type="button" class="ghost" id="dxScoresSecondary">Skip this step</button>
+                </div>
+              </form>
+            </section>
+
+            <!-- Step 2: one question at a time -->
+            <section class="panel" id="dxTest" hidden>
+              <div class="dx-progress">
+                <strong id="dxCount">Question 1 of 10</strong>
+                <span class="meta" id="dxMeta"></span>
+              </div>
+              <div class="dx-bar" aria-hidden="true"><i id="dxBarFill"></i></div>
+              <p class="dx-prompt" id="dxPrompt"></p>
+              <form class="dx-answer" id="dxAnswerForm" autocomplete="off" novalidate>
+                <label class="lbl" for="dxAnswer">Your answer</label>
+                <input type="text" id="dxAnswer" name="answer" maxlength="300" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type your answer" />
+                <p class="dx-hint">Type powers with ^ (x^2) and fractions with / (3/4). Leave it blank if you are not sure.</p>
+                <div class="dx-blank" id="dxBlank" hidden>
+                  <span id="dxBlankText"></span>
+                  <div class="jump" id="dxBlankJump"></div>
+                </div>
+                <div class="dx-msg bad" id="dxTestMsg" role="alert" hidden></div>
+                <div class="dx-actions">
+                  <button type="button" class="ghost" id="dxBack">Back</button>
+                  <span class="spacer"></span>
+                  <button type="submit" id="dxNext">Next</button>
+                </div>
+              </form>
+            </section>
+
+            <!-- Step 3: results -->
+            <section id="dxResults" hidden>
+              <div class="dx-msg info" id="dxResultsMsg" hidden style="margin: 0 0 16px"></div>
+              <div class="panel">
+                <span class="overline" id="dxResultsWhen">Your result</span>
+                <div class="dx-summary">
+                  <div class="dx-stat">
+                    <span class="overline">Score</span>
+                    <span class="big" id="dxScore">0 / 10</span>
+                    <span class="sub" id="dxScoreSub"></span>
+                  </div>
+                  <div class="dx-stat">
+                    <span class="overline">Predicted grade</span>
+                    <span class="big" id="dxGrade">Not yet</span>
+                    <span class="sub" id="dxGradeSub"></span>
+                  </div>
+                </div>
+                <div class="dx-areas" id="dxAreas"></div>
+                <p class="note">Your predicted grade is an estimate from your practice and school results, not an official prediction. It moves as you practise.</p>
+                <div class="dx-actions">
+                  <a class="btn" href="/dashboard">Go to dashboard</a>
+                  <a class="btn btn-light" href="/practice">Practise now</a>
+                  <span class="spacer"></span>
+                  <button type="button" class="ghost" id="dxEditScores">Update my school scores</button>
+                  <button type="button" class="ghost" id="dxRetake">Retake</button>
+                </div>
+                <div class="dx-msg bad" id="dxResultsErr" role="alert" hidden></div>
+              </div>
+              <div class="panel">
+                <span class="overline">Question by question</span>
+                <ol class="dx-review" id="dxReview"></ol>
+              </div>
+            </section>
+          </main>
+        </div>
+      </div>
+    </div>
+
+    <nav class="dx-tabbar" aria-label="E-Math">
+      <a href="/dashboard">Dashboard</a>
+      <a href="/topics">Topics</a>
+      <a href="/notes">Notes</a>
+      <a class="is-active" href="/practice">Practice</a>
+    </nav>
+
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script>
+    <script src="/diagnostic/diagnostic.js?v=2" defer></script>
+  </body>
+</html>

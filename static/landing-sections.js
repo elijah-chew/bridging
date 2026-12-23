@@ -43,6 +43,9 @@
     "#bl-hiw .bl-copy ul{margin:18px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}",
     "#bl-hiw .bl-copy li{display:flex;align-items:center;gap:10px;font:500 14px/1.4 Inter,sans-serif;color:#0a0a0a;letter-spacing:-.01em}",
     "#bl-hiw .bl-copy li:before{content:'';width:16px;height:16px;border-radius:50%;flex:none;background:#0a0a0a url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5'/%3E%3C/svg%3E\") center/10px no-repeat}",
+    "#bl-hiw .bl-dx{margin-top:22px}",
+    "a.bl-hero-dx{display:inline-flex;align-items:center;justify-content:center;padding:16px 24px;border-radius:9999px;background:#fff;color:#0a0a0a;border:4px solid #f8f8f8;font:600 15px/20px Inter,sans-serif;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}",
+    "@media (max-width:760px){a.bl-hero-dx{width:100%;box-sizing:border-box}}",
     /* mock cards */
     ".bl .mock{position:relative;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:20px;box-shadow:0 8px 32px rgba(0,0,0,.04),0 1px 0 rgba(255,255,255,.6) inset;padding:22px 24px;transition:transform .25s ease,box-shadow .25s ease}",
     ".bl .mock:hover{transform:translateY(-3px);box-shadow:0 18px 48px rgba(15,23,42,.10)}",
@@ -174,8 +177,9 @@
     '</div>' +
     '<div class="bl-copy"><span class="bl-num"><b>01</b> Diagnose</span>' +
       '<h3>Start from your <em>real</em> baseline.</h3>' +
-      '<p>A short adaptive diagnostic, built from past O-Level papers, returns a readiness score and the exact topics costing you marks.</p>' +
-      '<ul><li>20 questions, about 15 minutes</li><li>Projected grade, not a vague percentage</li></ul>' +
+      '<p>Ten questions across Number, Algebra, Geometry and Statistics. Your answers set a predicted grade and show which area to practise first.</p>' +
+      '<ul><li>10 questions, about 15 minutes</li><li>Predicted grade, and where to practise first</li></ul>' +
+      '<a class="bl-btn bl-dx" href="/diagnostic">Take the diagnostic &rarr;</a>' +
     '</div></div>' +
 
     /* step 2 */
@@ -231,8 +235,8 @@
   var ctaHTML = glows + '<div class="bl-wrap"><div class="bl-card">' +
     '<p class="bl-eyebrow">Get started</p>' +
     '<h2>Ready to bridge your <em>math gaps</em>?</h2>' +
-    '<p class="bl-sub">Take the diagnostic, see your projected grade, and get a plan for the weeks that matter. Free for every Singapore student.</p>' +
-    '<div class="bl-actions"><a class="bl-btn" href="/signup">Start revising free &rarr;</a><a class="bl-btn ghost" href="/today">Try today&rsquo;s question</a></div>' +
+    '<p class="bl-sub">Take the diagnostic, see your predicted grade, and start practising the topics that need it. Free for every Singapore student.</p>' +
+    '<div class="bl-actions"><a class="bl-btn" href="/diagnostic">Take the diagnostic &rarr;</a><a class="bl-btn ghost" href="/signup">Start revising free</a><a class="bl-btn ghost" href="/today">Try today&rsquo;s question</a></div>' +
     '<div class="bl-fine"><span>No credit card</span><span>No locked features</span><span>SEAB 4052 E-Math</span></div>' +
     '</div></div>';
 
@@ -288,6 +292,27 @@
     obs.observe(document.documentElement, { childList: true, subtree: true });
   }
 
+  function paintHeroDiagnostic() {
+    if (!onHome()) return;
+    var dash = document.querySelector('[data-ww-uid="da13b780-d543-49ed-9b6a-24dbd2a727e2"]');
+    if (!dash || !dash.parentElement || dash.parentElement.querySelector("a.bl-hero-dx")) return;
+    var link = document.createElement("a");
+    link.className = "bl-hero-dx";
+    link.href = "/diagnostic";
+    link.textContent = "Take the diagnostic";
+    dash.parentElement.insertBefore(link, dash.nextSibling);
+    fitHeroDiagnostic(link, dash);
+  }
+
+  function fitHeroDiagnostic(link, dash) {
+    link = link || document.querySelector("a.bl-hero-dx");
+    dash = dash || document.querySelector('[data-ww-uid="da13b780-d543-49ed-9b6a-24dbd2a727e2"]');
+    if (!link || !dash) return;
+    var width = Math.round(dash.getBoundingClientRect().width);
+    if (width > 40) link.style.width = width + "px";
+    link.style.boxSizing = "border-box";
+  }
+
   function paintSignedInCta() {
     fetch("/api/auth/get-session", { credentials: "include" })
       .then(function (res) { return res.json(); })
@@ -304,11 +329,16 @@
   }
 
   arm();
+  paintHeroDiagnostic();
   paintSignedInCta();
-  setTimeout(paintSignedInCta, 800);
+  setTimeout(function () { paintHeroDiagnostic(); paintSignedInCta(); }, 800);
+  setTimeout(paintHeroDiagnostic, 2000);
+  new MutationObserver(function () { paintHeroDiagnostic(); fitHeroDiagnostic(); }).observe(document.documentElement, { childList: true, subtree: true });
+  window.addEventListener("resize", function () { fitHeroDiagnostic(); });
   window.addEventListener("bridging:route", function () {
     if (obs) { obs.disconnect(); obs = null; }
     arm();
+    paintHeroDiagnostic();
     paintSignedInCta();
   });
 })();

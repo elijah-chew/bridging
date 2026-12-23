@@ -1,6 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { handleAdminAnalytics, requireAdmin } from './admin-analytics.js';
 import { runMark } from '../practice/mark.js';
+import { clearDiagnosticResult, handleDiagnostic } from './diagnostic.js';
 import {
   bridgingClient,
   bridgingServiceClient,
@@ -166,9 +167,16 @@ async function resetProgress(req: VercelRequest, res: VercelResponse): Promise<v
     sendJson(res, 401, { error: 'Sign in required' });
     return;
   }
-  const { error } = await bridgingClient(session.token).from('attempts').delete().eq('user_id', session.user.id);
+  const db = bridgingClient(session.token);
+  const { error } = await db.from('attempts').delete().eq('user_id', session.user.id);
   if (error) {
     sendJson(res, 400, { error: error.message });
+    return;
+  }
+  // The diagnostic result goes with the attempts it was built from. School scores stay.
+  const diagnosticError = await clearDiagnosticResult(db, session.user.id);
+  if (diagnosticError) {
+    sendJson(res, 400, { error: diagnosticError });
     return;
   }
   sendJson(res, 200, { ok: true });
@@ -181,7 +189,7 @@ async function deleteAccount(req: VercelRequest, res: VercelResponse): Promise<v
     return;
   }
   const db = bridgingClient(session.token);
-  for (const table of ['he_saved_items', 'attempts', 'mock_tests', 'analytics_events', 'user_settings', 'registered_users']) {
+  for (const table of ['he_saved_items', 'attempts', 'mock_tests', 'diagnostics', 'analytics_events', 'user_settings', 'registered_users']) {
     const { error } = await db.from(table).delete().eq('user_id', session.user.id);
     if (error) {
       sendJson(res, 400, { error: error.message });
@@ -400,6 +408,10 @@ export async function handleBridge(req: VercelRequest, res: VercelResponse): Pro
     }
     if (kind === 'mock') {
       await saveMock(req, res);
+      return;
+    }
+    if (kind === 'diagnostic') {
+      await handleDiagnostic(req, res);
       return;
     }
     if (kind === 'analytics') {

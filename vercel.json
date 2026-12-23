@@ -47,6 +47,7 @@
     { "source": "/api/ww/workflows/:id", "destination": "/api/bridge?kind=workflow&id=:id" },
     { "source": "/api/account/:action", "destination": "/api/bridge?kind=account&action=:action" },
     { "source": "/api/practice/mock-tests", "destination": "/api/bridge?kind=mock" },
+    { "source": "/api/practice/diagnostic", "destination": "/api/bridge?kind=diagnostic" },
     { "source": "/api/analytics/events", "destination": "/api/bridge?kind=analytics" },
     { "source": "/api/admin/:action", "destination": "/api/bridge?kind=admin&action=:action" },
     { "source": "/api/questions/diagrams/batch", "destination": "/api/bridge?kind=diagrams" },
@@ -55,6 +56,8 @@
     { "source": "/auth/callback", "destination": "/auth/callback/index.html" },
     { "source": "/auth/callback/", "destination": "/auth/callback/index.html" },
     { "source": "/today", "destination": "/today/index.html" },
+    { "source": "/diagnostic", "destination": "/diagnostic/index.html" },
+    { "source": "/diagnostic/", "destination": "/diagnostic/index.html" },
     { "source": "/about", "destination": "/elijah-chew/index.html" },
     { "source": "/about/", "destination": "/elijah-chew/index.html" },
     { "source": "/elijah-chew", "destination": "/elijah-chew/index.html" },
@@ -77,7 +80,7 @@
     { "source": "/ite-cut-off-points/", "destination": "/ite-cut-off-points/index.html" },
     { "source": "/pathway-matcher", "destination": "/pathway-matcher/index.html" },
     { "source": "/pathway-matcher/", "destination": "/pathway-matcher/index.html" },
-    { "source": "/((?!api/|today|elijah-chew|higher-education|l1r5-calculator|l1r4-calculator|elr2b2-calculator|cut-off-points|jc-cut-off-points|poly-cut-off-points|ite-cut-off-points|pathway-matcher|home-mobile\\.css).*)", "destination": "/index.html" }
+    { "source": "/((?!api/|today|diagnostic|elijah-chew|higher-education|l1r5-calculator|l1r4-calculator|elr2b2-calculator|cut-off-points|jc-cut-off-points|poly-cut-off-points|ite-cut-off-points|pathway-matcher|home-mobile\\.css).*)", "destination": "/index.html" }
   ],
   "headers": [
     {
@@ -140,6 +143,14 @@
     },
     {
       "source": "/analytics/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/diagnostic",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/diagnostic/(.*)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
     {

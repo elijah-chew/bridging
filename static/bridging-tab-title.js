@@ -19,6 +19,7 @@
     '/about': 'About Bridging | Free O-Level E-Math Practice',
     '/elijah-chew': 'About Bridging | Free O-Level E-Math Practice',
     '/today': 'Daily O-Level E-Math Question | Bridging',
+    '/diagnostic': 'Diagnostic Test | Bridging',
   };
 
   function path() {

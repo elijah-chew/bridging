@@ -1,6 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { createClient } from '@supabase/supabase-js';
 import { markMathAnswer } from '../../src/markMathAnswer.js';
+import { MARK_COLUMNS, markQuestion, type MarkableQuestion } from '../../src/markQuestion.js';
 import { FALLBACK_DAILY } from './dailyBank.js';
 
 type MarkBody = {
@@ -60,9 +61,7 @@ export async function runMark(
 
   const { data: question, error } = await supabase
     .from('questions')
-    .select(
-      'id, model_answer, question_type, answer_tolerance, accepted_answers, case_sensitive, require_simplified_form, require_units, required_unit, accepted_units, marking_notes, metadata',
-    )
+    .select(MARK_COLUMNS)
     .eq('id', questionId)
     .maybeSingle();
 
@@ -74,27 +73,7 @@ export async function runMark(
     return { status: 404, body: { error: 'Question not found' } };
   }
 
-  const meta = (question.metadata as Record<string, unknown>) || {};
-  const questionType =
-    question.question_type ||
-    (meta.question_type as string) ||
-    (meta.marking as Record<string, string> | undefined)?.questionType;
-
-  const mark = markMathAnswer({
-    studentAnswer,
-    expectedAnswer: question.model_answer,
-    questionType: questionType as string | undefined,
-    tolerance: question.answer_tolerance ?? undefined,
-    acceptedAnswers: question.accepted_answers ?? undefined,
-    options: {
-      caseSensitive: question.case_sensitive ?? undefined,
-      requireSimplifiedForm: question.require_simplified_form ?? undefined,
-      requireUnits: question.require_units ?? undefined,
-      requiredUnit: question.required_unit ?? undefined,
-      acceptedUnits: question.accepted_units ?? undefined,
-      markingNotes: question.marking_notes ?? undefined,
-    },
-  });
+  const mark = markQuestion(question as unknown as MarkableQuestion, studentAnswer);
 
   const header = Array.isArray(authHeader) ? authHeader[0] : authHeader;
   let attemptId: string | null = null;

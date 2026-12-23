@@ -29,6 +29,8 @@ Disallow: /analytics
 Disallow: /analytics/
 Disallow: /admin
 Disallow: /admin/
+Disallow: /diagnostic
+Disallow: /diagnostic/
 Disallow: /api/
 Allow: /today
 Allow: /today/
