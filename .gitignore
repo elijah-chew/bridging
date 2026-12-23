@@ -11,3 +11,7 @@ tmp-*.txt
 tmp-*.mjs
 tmp-*.cjs
 
+.env*
+
+content/grail/raw/
+content/grail/ocr/

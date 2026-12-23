@@ -4,6 +4,7 @@ import { recordAllUser } from '../lib/bridging.js';
 
 const SESSION_COOKIE = 'better-auth.session_token';
 const REFRESH_COOKIE = 'bridging.refresh_token';
+const PKCE_COOKIE = 'bridging.pkce';
 
 type AuthBody = {
   email?: string;
@@ -13,10 +14,15 @@ type AuthBody = {
   image?: string;
   callbackURL?: string;
   provider?: string;
+  from?: string;
+  code?: string;
   rememberMe?: boolean;
   currentPassword?: string;
+  current_password?: string;
   newPassword?: string;
   token?: string;
+  access_token?: string;
+  refresh_token?: string;
   otp?: string;
   type?: string;
   redirectTo?: string;
@@ -52,8 +58,29 @@ function readCookies(req: VercelRequest): Record<string, string> {
   return out;
 }
 
+function requestHost(req: VercelRequest): string {
+  const forwarded = String(req.headers['x-forwarded-host'] ?? '').split(',')[0].trim();
+  return (forwarded || String(req.headers.host ?? 'mybridging.com')).split(':')[0].toLowerCase();
+}
+
+function publicOrigin(req: VercelRequest): string {
+  const host = requestHost(req);
+  if (
+    !host ||
+    host === 'mybridging.com' ||
+    host === 'www.mybridging.com' ||
+    host === 'bridging.lol' ||
+    host === 'www.bridging.lol'
+  ) {
+    return 'https://mybridging.com';
+  }
+  const proto = String(req.headers['x-forwarded-proto'] ?? 'https').split(',')[0].trim() || 'https';
+  return `${proto}://${host}`;
+}
+
 function cookieDomain(req: VercelRequest): string | null {
-  const host = String(req.headers.host ?? '').split(':')[0].toLowerCase();
+  const host = requestHost(req);
+  if (host === 'mybridging.com' || host.endsWith('.mybridging.com')) return '.mybridging.com';
   if (host === 'bridging.lol' || host.endsWith('.bridging.lol')) return '.bridging.lol';
   return null;
 }
@@ -102,6 +129,124 @@ function jwtRole(token: string): string | null {
   } catch {
     return null;
   }
+}
+
+type PkceBag = { storage: Record<string, string>; from: 'login' | 'signup'; next: string };
+
+function pkceStorage(initial: Record<string, string>) {
+  const data: Record<string, string> = { ...initial };
+  return {
+    data,
+    storage: {
+      getItem: (key: string) => (Object.prototype.hasOwnProperty.call(data, key) ? data[key] : null),
+      setItem: (key: string, value: string) => {
+        data[key] = value;
+      },
+      removeItem: (key: string) => {
+        delete data[key];
+      },
+    },
+  };
+}
+
+function readPkce(req: VercelRequest): PkceBag {
+  const raw = readCookies(req)[PKCE_COOKIE];
+  if (!raw) return { storage: {}, from: 'login', next: '/dashboard' };
+  try {
+    const parsed = JSON.parse(raw) as Partial<PkceBag>;
+    const storage =
+      parsed.storage && typeof parsed.storage === 'object' ? (parsed.storage as Record<string, string>) : {};
+    return {
+      storage,
+      from: parsed.from === 'signup' ? 'signup' : 'login',
+      next: safeNext(parsed.next),
+    };
+  } catch {
+    return { storage: {}, from: 'login', next: '/dashboard' };
+  }
+}
+
+function safeNext(value: unknown): string {
+  const next = String(value ?? '').trim();
+  if (next.startsWith('/') && !next.startsWith('//') && !next.includes('\\')) return next;
+  return '/dashboard';
+}
+
+function verifierFromStorage(storage: Record<string, string>): string {
+  const keys = Object.keys(storage);
+  const legacy = keys.find((key) => key.endsWith('code-verifier') && !key.includes('-flow-') && !key.includes('-flows-'));
+  const slot = keys.find((key) => key.includes('-flow-') && key.endsWith('-code-verifier'));
+  const raw = (legacy && storage[legacy]) || (slot && storage[slot]) || '';
+  if (!raw) return '';
+  try {
+    const parsed = JSON.parse(raw) as unknown;
+    return typeof parsed === 'string' ? parsed : '';
+  } catch {
+    return raw;
+  }
+}
+
+async function exchangePkce(storage: Record<string, string>, code: string): Promise<{ session: Session | null; error: string | null }> {
+  if (!code) return { session: null, error: 'Missing Google sign-in code' };
+  if (!verifierFromStorage(storage)) return { session: null, error: 'Google sign-in verifier missing' };
+  const bag = pkceStorage(storage);
+  const { data, error } = await oauthClient(bag.storage).auth.exchangeCodeForSession(code);
+  if (error || !data.session?.user) {
+    return { session: null, error: error?.message || 'Google sign-in could not be confirmed' };
+  }
+  return { session: data.session, error: null };
+}
+
+async function ensureBridgingAccount(user: User): Promise<void> {
+  void recordAllUser(user).catch(() => {});
+  const url = (process.env.SUPABASE_URL ?? process.env.VITE_SUPABASE_URL ?? '').trim();
+  const service = (process.env.SUPABASE_SERVICE_ROLE_KEY ?? '').trim();
+  if (!url || jwtRole(service) !== 'service_role' || !user.id) return;
+  const meta = (user.user_metadata ?? {}) as Record<string, unknown>;
+  const fullName =
+    (typeof meta.full_name === 'string' && meta.full_name) ||
+    (typeof meta.name === 'string' && meta.name) ||
+    (user.email ? user.email.split('@')[0] : null);
+  const admin = createClient(url, service, {
+    db: { schema: 'bridging' },
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+  await admin.from('profiles').upsert(
+    {
+      id: user.id,
+      full_name: fullName,
+      role: String(user.email ?? '').trim().toLowerCase() === '3lijahzhou@gmail.com' ? 'admin' : 'student',
+    },
+    { onConflict: 'id', ignoreDuplicates: true },
+  );
+}
+
+function oauthClient(storage: {
+  getItem: (key: string) => string | null;
+  setItem: (key: string, value: string) => void;
+  removeItem: (key: string) => void;
+}) {
+  const url = (process.env.SUPABASE_URL ?? process.env.VITE_SUPABASE_URL ?? '').trim();
+  const anon = (process.env.SUPABASE_ANON_KEY ?? process.env.VITE_SUPABASE_ANON_KEY ?? '').trim();
+  if (!url || !anon) throw new Error('Supabase env not configured');
+  return createClient(url, anon, {
+    auth: {
+      // persistSession must stay on, or this client ignores custom storage and
+      // the PKCE verifier never reaches the cookie.
+      persistSession: true,
+      autoRefreshToken: false,
+      detectSessionInUrl: false,
+      flowType: 'pkce',
+      storage,
+    },
+  });
+}
+
+function appendSetCookie(res: VercelResponse, value: string): void {
+  const current = res.getHeader('Set-Cookie');
+  const list = current == null ? [] : Array.isArray(current) ? current.map(String) : [String(current)];
+  list.push(value);
+  res.setHeader('Set-Cookie', list);
 }
 
 function supabaseClients() {
@@ -230,23 +375,37 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     }
 
     if (path === 'callback' && req.method === 'GET') {
-      const { anonClient } = supabaseClients();
       const code = typeof req.query.code === 'string' ? req.query.code : '';
-      const origin = `https://${String(req.headers.host ?? 'bridging.lol').split(':')[0]}`;
-      if (!code) {
-        res.redirect(302, `${origin}/login`);
+      const oauthError = typeof req.query.error === 'string' ? req.query.error : '';
+      const origin = publicOrigin(req);
+      const pkce = readPkce(req);
+      if (oauthError || !code) {
+        appendSetCookie(res, clearCookie(PKCE_COOKIE, cookieDomain(req)));
+        res.redirect(302, `${origin}/${pkce.from}?error=google`);
         return;
       }
-      const exchanged = await anonClient.auth.exchangeCodeForSession(code);
-      if (exchanged.error || !exchanged.data.session) {
-        res.redirect(302, `${origin}/login?error=google`);
+      const exchanged = await exchangePkce(pkce.storage, code);
+      if (exchanged.session?.user) {
+        setSessionCookies(req, res, exchanged.session, true);
+        appendSetCookie(res, clearCookie(PKCE_COOKIE, cookieDomain(req)));
+        await ensureBridgingAccount(exchanged.session.user);
+        res.redirect(302, `${origin}${pkce.next}`);
         return;
       }
-      setSessionCookies(req, res, exchanged.data.session, true);
-      if (exchanged.data.user) {
-        void recordAllUser(exchanged.data.user).catch(() => {});
+      const next = new URLSearchParams({ code });
+      if (exchanged.error) next.set('reason', 'exchange');
+      res.redirect(302, `${origin}/auth/callback?${next.toString()}`);
+      return;
+    }
+
+    if (path === 'config' && req.method === 'GET') {
+      const url = (process.env.SUPABASE_URL ?? process.env.VITE_SUPABASE_URL ?? '').trim();
+      const anon = (process.env.SUPABASE_ANON_KEY ?? process.env.VITE_SUPABASE_ANON_KEY ?? '').trim();
+      if (!url || !anon) {
+        authError(res, 500, 'Supabase env not configured');
+        return;
       }
-      res.redirect(302, `${origin}/practice`);
+      sendJson(res, 200, { url, anon });
       return;
     }
 
@@ -350,23 +509,133 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       return;
     }
 
+    if (path === 'change-password' || path === 'update-password') {
+      const { session, user } = await resolveSession(req);
+      const currentPassword = String(body.currentPassword ?? body.current_password ?? '');
+      const newPassword = String(body.newPassword ?? body.password ?? '');
+      if (!session || !user?.email) {
+        authError(res, 401, 'Sign in required', 'UNAUTHORIZED');
+        return;
+      }
+      if (!currentPassword || !newPassword) {
+        authError(res, 400, 'Current password and new password are required');
+        return;
+      }
+      const checked = await anonClient.auth.signInWithPassword({
+        email: user.email,
+        password: currentPassword,
+      });
+      if (checked.error || !checked.data.session) {
+        authError(res, 401, 'Current password is incorrect', 'INVALID_PASSWORD');
+        return;
+      }
+      const client = createClient(
+        process.env.SUPABASE_URL ?? process.env.VITE_SUPABASE_URL ?? '',
+        process.env.SUPABASE_ANON_KEY ?? process.env.VITE_SUPABASE_ANON_KEY ?? '',
+        {
+          auth: { persistSession: false, autoRefreshToken: false },
+        },
+      );
+      const attached = await client.auth.setSession({
+        access_token: checked.data.session.access_token,
+        refresh_token: checked.data.session.refresh_token,
+      });
+      if (attached.error) {
+        authError(res, 401, attached.error.message, 'UNAUTHORIZED');
+        return;
+      }
+      const { error } = await client.auth.updateUser({ password: newPassword });
+      if (error) {
+        authError(res, 400, error.message);
+        return;
+      }
+      const refreshed = await anonClient.auth.signInWithPassword({
+        email: user.email,
+        password: newPassword,
+      });
+      if (refreshed.data.session) setSessionCookies(req, res, refreshed.data.session, true);
+      else setSessionCookies(req, res, checked.data.session, true);
+      sendJson(res, 200, { status: true });
+      return;
+    }
+
     if (path === 'sign-in/social') {
       const provider = body.provider === 'google' ? 'google' : null;
       if (!provider) {
         authError(res, 400, 'Only Google is enabled on this host.', 'PROVIDER_NOT_ENABLED');
         return;
       }
-      const origin = req.headers.origin || `https://${req.headers.host}`;
-      const redirectTo = `${origin}/api/auth/callback`;
-      const { data, error } = await anonClient.auth.signInWithOAuth({
+      const redirectTo = `${publicOrigin(req)}/api/auth/callback`;
+      const bag = pkceStorage({});
+      const { data, error } = await oauthClient(bag.storage).auth.signInWithOAuth({
         provider,
-        options: { redirectTo, queryParams: { access_type: 'offline', prompt: 'consent' } },
+        options: {
+          redirectTo,
+          skipBrowserRedirect: true,
+          queryParams: { access_type: 'offline', prompt: 'select_account' },
+        },
       });
       if (error || !data.url) {
         authError(res, 400, error?.message || 'Google sign-in is not configured', 'SOCIAL_FAILED');
         return;
       }
-      sendJson(res, 200, { url: data.url, redirect: true });
+      const from = body.from === 'signup' ? 'signup' : 'login';
+      const next = safeNext(body.callbackURL || body.redirectTo);
+      appendSetCookie(
+        res,
+        cookie(PKCE_COOKIE, JSON.stringify({ storage: bag.data, from, next }), 60 * 10, cookieDomain(req))
+      );
+      sendJson(res, 200, { url: data.url, redirect: true, handoff: bag.data });
+      return;
+    }
+
+    if (path === 'session') {
+      const access = String(body.access_token ?? '').trim();
+      const refresh = String(body.refresh_token ?? '').trim();
+      if (!access) {
+        authError(res, 400, 'Missing session');
+        return;
+      }
+      const checked = await anonClient.auth.getUser(access);
+      if (checked.error || !checked.data.user) {
+        authError(res, 401, 'Google sign-in could not be confirmed', 'SESSION_INVALID');
+        return;
+      }
+      setSessionCookies(
+        req,
+        res,
+        {
+          access_token: access,
+          refresh_token: refresh,
+          token_type: 'bearer',
+          expires_in: 3600,
+          expires_at: Math.floor(Date.now() / 1000) + 3600,
+          user: checked.data.user,
+        },
+        true
+      );
+      await ensureBridgingAccount(checked.data.user);
+      sendJson(res, 200, { ok: true, user: toBetterUser(checked.data.user) });
+      return;
+    }
+
+    if (path === 'pkce') {
+      const code = String(body.code ?? body.token ?? '').trim();
+      const pkce = readPkce(req);
+      const verifier = verifierFromStorage(pkce.storage);
+      if (!code || !verifier) {
+        authError(res, 400, 'Google sign-in could not be confirmed', 'PKCE_MISSING');
+        return;
+      }
+      const exchanged = await exchangePkce(pkce.storage, code);
+      if (!exchanged.session?.user) {
+        authError(res, 401, exchanged.error || 'Google sign-in could not be confirmed', 'PKCE_FAILED');
+        return;
+      }
+      setSessionCookies(req, res, exchanged.session, true);
+      appendSetCookie(res, clearCookie(PKCE_COOKIE, cookieDomain(req)));
+      await ensureBridgingAccount(exchanged.session.user);
+      sendJson(res, 200, { ok: true, next: pkce.next, user: toBetterUser(exchanged.session.user) });
       return;
     }
 
@@ -376,9 +645,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
         authError(res, 400, 'Email is required');
         return;
       }
-      const origin = req.headers.origin || `https://${req.headers.host}`;
       const { error } = await anonClient.auth.resetPasswordForEmail(email, {
-        redirectTo: `${origin}/forgot-password`,
+        redirectTo: `${publicOrigin(req)}/forgot-password`,
       });
       if (error) {
         authError(res, 400, error.message);

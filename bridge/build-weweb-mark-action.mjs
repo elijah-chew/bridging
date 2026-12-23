@@ -4,9 +4,11 @@ const marker = fs.readFileSync(new URL('./weweb-compact-marker.js', import.meta.
 
 const infer = `
 function inferQuestionType(modelAnswer, metadata, row) {
-  if (row && row.question_type) return row.question_type;
+  const weak = { open: 1, 'open-ended': 1, openended: 1, unknown: 1, auto: 1 };
+  const rowType = row && row.question_type;
+  if (rowType && !weak[String(rowType).toLowerCase()]) return rowType;
   const marking = (metadata && metadata.marking) || {};
-  if (marking.questionType) return marking.questionType;
+  if (marking.questionType && !weak[String(marking.questionType).toLowerCase()]) return marking.questionType;
   const s = String(modelAnswer || '').trim();
   if (/^\\{\\s*.*\\s*\\}$/.test(s)) return 'set';
   if (/^\\(\\s*[^,)]+,\\s*[^)]+\\s*\\)$/.test(s)) return 'coordinate';

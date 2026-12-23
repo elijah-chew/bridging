@@ -1,7 +1,9 @@
 /* Rebuilds the How it Works, FAQ and Get Started sections on the landing
    page so they share the hero / Higher Education aesthetic. */
 (function landingSections() {
-  if (location.pathname !== "/" && location.pathname !== "/index.html") return;
+  function onHome() {
+    return location.pathname === "/" || location.pathname === "/index.html";
+  }
 
   var HIW = "35fa4ab0-66a8-4da6-b8ff-6cdb71aed16b";
   var FAQ = "f9d9c27b-da5f-4e1d-b868-17a802ad6161";
@@ -221,7 +223,8 @@
     '<a class="bl-more" href="/about">Read about Bridging &rarr;</a></div>' +
     '<div class="bl-acc">' +
     '<details open><summary>Is Bridging really free?<i></i></summary><div class="bl-a"><p>Yes. Every feature is free with nothing locked behind a tier. Bridging was built for Singapore students who deserve premium revision tools without the tuition-centre price tag.</p></div></details>' +
-    '<details><summary>Is it aligned with the latest SEAB syllabus?<i></i></summary><div class="bl-a"><p>Yes. Every question and diagnostic maps to the SEAB 4048 E-Math syllabus and is drawn from school prelim papers. Bridging is designed to build strong foundations first, not for brute-force drilling.</p></div></details>' +
+    '<details><summary>Is it aligned with the latest SEAB syllabus?<i></i></summary><div class="bl-a"><p>Yes. Every question and diagnostic maps to the SEAB 4052 O-Level E-Math syllabus and is drawn from school prelim papers. Bridging is designed to build strong foundations first, not for brute-force drilling.</p></div></details>' +
+    '<details><summary>Can I check my L1R5 and JAE cut-off points?<i></i></summary><div class="bl-a"><p>Yes. The <a href="/l1r5-calculator">L1R5 calculator</a> works out JC L1R5 and L1R4, polytechnic ELR2B2, and ITE aggregates from G3, G2 and G1 grades. The <a href="/cut-off-points">JAE cut-off points</a> page compares MOE posting scores for JC, polytechnic and ITE from 2014 to 2026.</p></div></details>' +
     '<details><summary>Why was Bridging built?<i></i></summary><div class="bl-a"><p>I was a secondary school student who struggled to find free, high-quality resources for building a solid base in math. After graduating in 2025, I built the tool I wished I had: a simple, reliable set of questions and lessons that help students learn faster.</p></div></details>' +
     '</div></div></div>';
 
@@ -230,7 +233,7 @@
     '<h2>Ready to bridge your <em>math gaps</em>?</h2>' +
     '<p class="bl-sub">Take the diagnostic, see your projected grade, and get a plan for the weeks that matter. Free for every Singapore student.</p>' +
     '<div class="bl-actions"><a class="bl-btn" href="/signup">Start revising free &rarr;</a><a class="bl-btn ghost" href="/today">Try today&rsquo;s question</a></div>' +
-    '<div class="bl-fine"><span>No credit card</span><span>No locked features</span><span>Aligned to SEAB 4048</span></div>' +
+    '<div class="bl-fine"><span>No credit card</span><span>No locked features</span><span>SEAB 4052 E-Math</span></div>' +
     '</div></div>';
 
   /* ---------------------------------------------------------------- apply */
@@ -271,10 +274,41 @@
     return done;
   }
 
-  if (tryAll()) return;
-  var obs = new MutationObserver(function () {
-    if (tryAll()) obs.disconnect();
+  var obs = null;
+  function arm() {
+    if (!onHome()) return;
+    if (tryAll()) return;
+    if (obs) return;
+    obs = new MutationObserver(function () {
+      if (tryAll() && obs) {
+        obs.disconnect();
+        obs = null;
+      }
+    });
+    obs.observe(document.documentElement, { childList: true, subtree: true });
+  }
+
+  function paintSignedInCta() {
+    fetch("/api/auth/get-session", { credentials: "include" })
+      .then(function (res) { return res.json(); })
+      .then(function (session) {
+        if (!(session && session.user && (session.user.id || session.user.email))) return;
+        document.querySelectorAll('a[href="/signup"], a[href="/signup/"], a[href="signup"]').forEach(function (link) {
+          var text = (link.textContent || "").replace(/\s+/g, " ").trim();
+          if (!/start revising/i.test(text)) return;
+          link.setAttribute("href", "/practice");
+          link.textContent = text.indexOf("→") >= 0 || text.indexOf("\u2192") >= 0 ? "Continue practice →" : "Continue practice";
+        });
+      })
+      .catch(function () {});
+  }
+
+  arm();
+  paintSignedInCta();
+  setTimeout(paintSignedInCta, 800);
+  window.addEventListener("bridging:route", function () {
+    if (obs) { obs.disconnect(); obs = null; }
+    arm();
+    paintSignedInCta();
   });
-  obs.observe(document.documentElement, { childList: true, subtree: true });
-  setTimeout(function () { obs.disconnect(); }, 20000);
 })();

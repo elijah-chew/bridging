@@ -8,32 +8,20 @@ type MarkBody = {
   questionId?: string;
 };
 
+type MarkPayload = Record<string, unknown>;
+
 function sendJson(res: VercelResponse, status: number, body: unknown): void {
   res.status(status).setHeader('Content-Type', 'application/json');
   res.end(JSON.stringify(body));
 }
 
-export default async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
-  if (req.method === 'OPTIONS') {
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
-    res.status(204).end();
-    return;
-  }
-
-  if (req.method !== 'POST') {
-    sendJson(res, 405, { error: 'Method not allowed' });
-    return;
-  }
-
-  const body = (typeof req.body === 'string' ? JSON.parse(req.body) : req.body) as MarkBody;
-  const studentAnswer = String(body.studentAnswer ?? '');
-  const questionId = String(body.questionId ?? '');
-
+export async function runMark(
+  questionId: string,
+  studentAnswer: string,
+  authHeader?: string | string[],
+): Promise<{ status: number; body: MarkPayload }> {
   if (!studentAnswer || !questionId) {
-    sendJson(res, 400, { error: 'studentAnswer and questionId are required' });
-    return;
+    return { status: 400, body: { error: 'studentAnswer and questionId are required' } };
   }
 
   const fallback = FALLBACK_DAILY.find((item) => item.id === questionId);
@@ -44,24 +32,25 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       questionType: fallback.question_type,
       options: { requireSimplifiedForm: true },
     });
-    sendJson(res, 200, {
-      isCorrect: mark.isCorrect,
-      verdict: mark.status,
-      questionId,
-      feedback: mark.feedback,
-      method: mark.method,
-      normalizedStudentAnswer: mark.normalizedStudentAnswer,
-      attemptId: null,
-    });
-    return;
+    return {
+      status: 200,
+      body: {
+        isCorrect: mark.isCorrect,
+        verdict: mark.status,
+        questionId,
+        feedback: mark.feedback,
+        method: mark.method,
+        normalizedStudentAnswer: mark.normalizedStudentAnswer,
+        attemptId: null,
+      },
+    };
   }
 
   const supabaseUrl = process.env.SUPABASE_URL ?? process.env.VITE_SUPABASE_URL;
   const anonKey = process.env.SUPABASE_ANON_KEY ?? process.env.VITE_SUPABASE_ANON_KEY;
 
   if (!supabaseUrl || !anonKey) {
-    sendJson(res, 500, { error: 'Supabase env not configured on API' });
-    return;
+    return { status: 500, body: { error: 'Supabase env not configured on API' } };
   }
 
   const supabase = createClient(supabaseUrl, anonKey, {
@@ -72,19 +61,17 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
   const { data: question, error } = await supabase
     .from('questions')
     .select(
-      'id, model_answer, question_type, answer_tolerance, accepted_answers, case_sensitive, require_simplified_form, require_units, required_unit, accepted_units, marking_notes, metadata'
+      'id, model_answer, question_type, answer_tolerance, accepted_answers, case_sensitive, require_simplified_form, require_units, required_unit, accepted_units, marking_notes, metadata',
     )
     .eq('id', questionId)
     .maybeSingle();
 
   if (error) {
-    sendJson(res, 500, { error: error.message });
-    return;
+    return { status: 500, body: { error: error.message } };
   }
 
   if (!question) {
-    sendJson(res, 404, { error: 'Question not found' });
-    return;
+    return { status: 404, body: { error: 'Question not found' } };
   }
 
   const meta = (question.metadata as Record<string, unknown>) || {};
@@ -109,39 +96,65 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     },
   });
 
-  const authHeader = req.headers.authorization;
+  const header = Array.isArray(authHeader) ? authHeader[0] : authHeader;
   let attemptId: string | null = null;
 
-  if (authHeader?.startsWith('Bearer ') && anonKey) {
-    const userClient = createClient(supabaseUrl, anonKey!, {
-      global: { headers: { Authorization: authHeader } },
+  if (header?.startsWith('Bearer ') && anonKey) {
+    const userClient = createClient(supabaseUrl, anonKey, {
+      global: { headers: { Authorization: header } },
       db: { schema: 'bridging' },
     });
     const {
       data: { user },
-    } = await userClient.auth.getUser(authHeader.replace('Bearer ', ''));
+    } = await userClient.auth.getUser(header.replace('Bearer ', ''));
 
     if (user) {
-      const { data: inserted } = await userClient.from('attempts').insert({
-        user_id: user.id,
-        question_id: questionId,
-        student_answer: studentAnswer,
-        normalized_submitted_answer: mark.normalizedStudentAnswer,
-        is_correct: mark.isCorrect,
-        status: mark.status,
-        marking_method: mark.method,
-      }).select('id').maybeSingle();
+      const { data: inserted } = await userClient
+        .from('attempts')
+        .insert({
+          user_id: user.id,
+          question_id: questionId,
+          student_answer: studentAnswer,
+          normalized_submitted_answer: mark.normalizedStudentAnswer,
+          is_correct: mark.isCorrect,
+          status: mark.status,
+          marking_method: mark.method,
+        })
+        .select('id')
+        .maybeSingle();
       attemptId = inserted?.id ?? null;
     }
   }
 
-  sendJson(res, 200, {
-    isCorrect: mark.isCorrect,
-    verdict: mark.status,
-    questionId,
-    feedback: mark.feedback,
-    method: mark.method,
-    normalizedStudentAnswer: mark.normalizedStudentAnswer,
-    attemptId,
-  });
+  return {
+    status: 200,
+    body: {
+      isCorrect: mark.isCorrect,
+      verdict: mark.status,
+      questionId,
+      feedback: mark.feedback,
+      method: mark.method,
+      normalizedStudentAnswer: mark.normalizedStudentAnswer,
+      attemptId,
+    },
+  };
+}
+
+export default async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
+  if (req.method === 'OPTIONS') {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+    res.status(204).end();
+    return;
+  }
+
+  if (req.method !== 'POST') {
+    sendJson(res, 405, { error: 'Method not allowed' });
+    return;
+  }
+
+  const body = (typeof req.body === 'string' ? JSON.parse(req.body) : req.body) as MarkBody;
+  const result = await runMark(String(body?.questionId ?? ''), String(body?.studentAnswer ?? ''), req.headers.authorization);
+  sendJson(res, result.status, result.body);
 }

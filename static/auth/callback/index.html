@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Bridging</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=Source+Serif+4:ital,wght@1,600&display=swap" rel="stylesheet" />
+  <style>
+    html, body { margin: 0; min-height: 100%; background: #fff; color: #0a0a0a; font-family: Inter, sans-serif; }
+    body { display: flex; align-items: center; justify-content: center; padding: 32px 20px; }
+    .glow { position: fixed; border-radius: 50%; pointer-events: none; filter: blur(90px); }
+    .glow.a { width: 420px; height: 420px; left: -120px; top: -80px; background: rgba(59,130,246,.18); }
+    .glow.b { width: 380px; height: 380px; right: -140px; bottom: -80px; background: rgba(6,182,212,.14); }
+    .card { position: relative; width: min(420px, 100%); text-align: center; }
+    h1 { margin: 0 0 8px; font: 600 32px/1.1 Inter, sans-serif; letter-spacing: -.04em; }
+    h1 em { font-family: "Source Serif 4", Georgia, serif; font-style: italic; font-weight: 600; }
+    p { margin: 0; color: #6b6b6b; font: 500 15px/1.5 Inter, sans-serif; }
+    a { color: #3b82f6; }
+    .err { display: none; margin-top: 14px; color: #b91c1c; }
+  </style>
+</head>
+<body>
+  <div class="glow a"></div>
+  <div class="glow b"></div>
+  <div class="card">
+    <h1>Signing you <em>in</em></h1>
+    <p id="status">Finishing your Google sign-in.</p>
+    <p class="err" id="err"></p>
+  </div>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var code = params.get('code') || '';
+      var saved = null;
+      try { saved = JSON.parse(sessionStorage.getItem('bridging.pkce') || 'null'); } catch (e) {}
+      var from = saved && saved.from === 'signup' ? 'signup' : 'login';
+      var back = '/' + from;
+
+      function fail(message) {
+        document.getElementById('status').textContent = message || "Google sign-in didn't finish.";
+        var err = document.getElementById('err');
+        err.style.display = 'block';
+        err.innerHTML = '<a href="' + back + '">Try again</a>';
+      }
+
+      function safeNext(value) {
+        return value && value.charAt(0) === '/' && value.indexOf('//') === -1 ? value : '/dashboard';
+      }
+
+      function finish(next) {
+        try { sessionStorage.removeItem('bridging.pkce'); } catch (e) {}
+        var dest = safeNext(next);
+        try {
+          var stored = sessionStorage.getItem('bridging_redirect');
+          if (stored && stored.charAt(0) === '/' && stored.indexOf('//') === -1) dest = stored;
+          sessionStorage.removeItem('bridging_redirect');
+        } catch (e) {}
+        location.replace(dest);
+      }
+
+      function verifierOf(storage) {
+        if (!storage) return '';
+        var keys = Object.keys(storage);
+        var key = keys.filter(function (k) {
+          return k.slice(-13) === 'code-verifier' && k.indexOf('-flow-') === -1 && k.indexOf('-flows-') === -1;
+        })[0] || keys.filter(function (k) {
+          return k.indexOf('-flow-') !== -1 && k.slice(-14) === '-code-verifier';
+        })[0];
+        if (!key) return '';
+        try {
+          var parsed = JSON.parse(storage[key]);
+          return typeof parsed === 'string' ? parsed : '';
+        } catch (e) {
+          return storage[key] || '';
+        }
+      }
+
+      function sessionReady() {
+        return fetch('/api/auth/get-session', { credentials: 'same-origin' })
+          .then(function (r) { return r.json(); })
+          .then(function (session) {
+            return Boolean(session && session.user && (session.user.id || session.user.email));
+          })
+          .catch(function () { return false; });
+      }
+
+      function finishWithCookie() {
+        if (!code) return Promise.resolve(false);
+        return fetch('/api/auth/pkce', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code: code })
+        }).then(function (r) {
+          return r.json().then(function (j) { return { ok: r.ok, body: j }; });
+        }).then(function (res) {
+          if (!res.ok) return false;
+          finish(res.body && res.body.next);
+          return true;
+        }).catch(function () { return false; });
+      }
+
+      function finishWithStorage() {
+        var verifier = verifierOf(saved && saved.storage);
+        if (!code || !verifier) return Promise.resolve(false);
+        return fetch('/api/auth/config', { credentials: 'same-origin' })
+          .then(function (r) { return r.json(); })
+          .then(function (cfg) {
+            return fetch(cfg.url + '/auth/v1/token?grant_type=pkce', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                apikey: cfg.anon,
+                Authorization: 'Bearer ' + cfg.anon
+              },
+              body: JSON.stringify({ auth_code: code, code_verifier: verifier })
+            }).then(function (r) {
+              return r.json().then(function (j) { return { ok: r.ok, body: j }; });
+            });
+          })
+          .then(function (res) {
+            var token = res.body && (res.body.access_token || (res.body.session && res.body.session.access_token));
+            var refresh = res.body && (res.body.refresh_token || (res.body.session && res.body.session.refresh_token));
+            if (!res.ok || !token) return false;
+            return fetch('/api/auth/session', {
+              method: 'POST',
+              credentials: 'same-origin',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ access_token: token, refresh_token: refresh || '' })
+            }).then(function (r) {
+              if (!r.ok) return false;
+              finish('/dashboard');
+              return true;
+            });
+          })
+          .catch(function () { return false; });
+      }
+
+      sessionReady().then(function (ready) {
+        if (ready) {
+          finish('/dashboard');
+          return;
+        }
+        return finishWithCookie().then(function (done) {
+          if (done) return;
+          return finishWithStorage().then(function (stored) {
+            if (!stored) fail(params.get('reason') === 'exchange' ? "Google sign-in didn't finish. Try again." : "Google sign-in didn't finish. Try again.");
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

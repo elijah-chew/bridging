@@ -91,6 +91,7 @@ export function checkUnits(studentRaw: string, constraints: AnswerConstraints): 
 }
 
 export function extractValuePart(input: string, constraints: AnswerConstraints): string {
-  if (!constraints.requireUnits) return input;
-  return splitValueAndUnit(input).value;
+  const { value, unit } = splitValueAndUnit(input);
+  if (constraints.requireUnits) return value;
+  return unit ? value : input;
 }

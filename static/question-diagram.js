@@ -1,7 +1,9 @@
 /* Shows an original figure under the practice prompt when the question has one. */
 (function questionDiagram() {
-  var path = (location.pathname || "/").replace(/\/+$/, "") || "/";
-  if (path !== "/practice") return;
+  function onPractice() {
+    var path = (location.pathname || "/").replace(/\/+$/, "") || "/";
+    return path === "/practice";
+  }
 
   var PROMPT = '[data-ww-uid="cb1a6e43-05fe-4831-8dc5-bed0b06045a5"]';
   var items = [];
@@ -31,6 +33,11 @@
   }
 
   function sync() {
+    if (!onPractice()) {
+      var gone = document.querySelector("[data-bridging-diagram]");
+      if (gone) gone.remove();
+      return;
+    }
     var host = promptEl();
     var hit = host ? match(norm(host.textContent)) : null;
     var fig = document.querySelector("[data-bridging-diagram]");
@@ -75,11 +82,14 @@
     .then(function (data) {
       items = Array.isArray(data) ? data : [];
       schedule();
-      new MutationObserver(schedule).observe(document.body, {
-        childList: true,
-        subtree: true,
-        characterData: true,
-      });
+      if (onPractice()) {
+        new MutationObserver(schedule).observe(document.body, {
+          childList: true,
+          subtree: true,
+          characterData: true,
+        });
+      }
+      window.addEventListener("bridging:route", schedule);
     })
     .catch(function () {});
 })();

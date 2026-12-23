@@ -7,7 +7,7 @@ import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 const dir = dirname(fileURLToPath(import.meta.url));
 const projectId = 'bcf230cd-e5b1-4fde-814b-0ddd71a314f0';
 const workflowId = '76a75cf3-a89f-4e2a-a0ab-e833a43bc43b';
-const addTrackingCode = fs.readFileSync(join(dir, 'admin-analytics-add-tracking.js'), 'utf8');
+const addTrackingCode = fs.readFileSync(join(dir, 'admin-analytics-add-tracking.mjs'), 'utf8');
 
 const transport = new StdioClientTransport({
   command: 'npx',

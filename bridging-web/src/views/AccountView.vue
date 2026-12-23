@@ -39,7 +39,7 @@ async function save() {
 
 async function signOut() {
   await supabase.auth.signOut();
-  router.push('/home');
+  router.push('/');
 }
 </script>
 

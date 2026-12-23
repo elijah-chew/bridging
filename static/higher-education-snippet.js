@@ -1,5 +1,7 @@
 (function injectHigherEducationSnippet() {
-  if (location.pathname !== "/" && location.pathname !== "/index.html") return;
+  function onHome() {
+    return location.pathname === "/" || location.pathname === "/index.html";
+  }
 
   var FAQ_UID = "f9d9c27b-da5f-4e1d-b868-17a802ad6161";
   var ID = "bridging-he-snippet";
@@ -62,6 +64,7 @@
   }
 
   function mount() {
+    if (!onHome()) return false;
     if (document.getElementById(ID)) return true;
     var faq = document.querySelector('[data-section-uid="' + FAQ_UID + '"]');
     if (!faq) return false;
@@ -82,12 +85,23 @@
     document.head.appendChild(font);
   }
 
-  if (mount()) return;
-  var obs = new MutationObserver(function () {
-    if (mount()) obs.disconnect();
+  var obs = null;
+  function arm() {
+    if (!onHome()) return;
+    if (mount()) return;
+    if (obs) return;
+    obs = new MutationObserver(function () {
+      if (mount() && obs) {
+        obs.disconnect();
+        obs = null;
+      }
+    });
+    obs.observe(document.documentElement, { childList: true, subtree: true });
+  }
+
+  arm();
+  window.addEventListener("bridging:route", function () {
+    if (obs) { obs.disconnect(); obs = null; }
+    arm();
   });
-  obs.observe(document.documentElement, { childList: true, subtree: true });
-  setTimeout(function () {
-    obs.disconnect();
-  }, 20000);
 })();

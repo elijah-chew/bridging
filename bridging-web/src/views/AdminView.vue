@@ -6,22 +6,32 @@ type Legacy = { id: string; email: string; source: string | null; created_at: st
 
 const rows = ref<Legacy[]>([]);
 const error = ref('');
+const supabaseAuthCount = ref<number | null>(null);
+const legacyWewebCount = ref<number | null>(null);
 
 onMounted(async () => {
-  const { data, error: err } = await supabase
-    .from('legacy_users')
-    .select('id, email, source, created_at')
-    .order('created_at', { ascending: false })
-    .limit(200);
-  if (err) error.value = err.message;
-  else rows.value = data || [];
+  const [legacy, registered, weweb] = await Promise.all([
+    supabase
+      .from('legacy_users')
+      .select('id, email, source, created_at')
+      .order('created_at', { ascending: false })
+      .limit(500),
+    supabase.from('registered_users').select('user_id', { count: 'exact', head: true }),
+    supabase.from('legacy_users').select('id', { count: 'exact', head: true }).eq('source', 'weweb'),
+  ]);
+  if (legacy.error) error.value = legacy.error.message;
+  else rows.value = legacy.data || [];
+  supabaseAuthCount.value = registered.count ?? 0;
+  legacyWewebCount.value = weweb.count ?? 0;
 });
 </script>
 
 <template>
   <h1>Admin</h1>
   <p style="color: var(--muted)">
-    Legacy WeWeb emails (proof list only). Users must sign up fresh on Supabase.
+    Supabase sign-ups: <strong>{{ supabaseAuthCount ?? '…' }}</strong>
+    · WeWeb legacy emails: <strong>{{ legacyWewebCount ?? '…' }}</strong>
+    (historical list; logins are Supabase only).
   </p>
   <p v-if="error" class="error">{{ error }}</p>
   <table v-else class="admin-table">

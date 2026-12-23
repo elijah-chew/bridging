@@ -1,6 +1,6 @@
 /* Shared Bridging account on Higher Education pages: sign in/up, saved schools/courses. */
 (function heAuth() {
-  var HE_PATHS = ["/higher-education", "/l1r5-calculator", "/cut-off-points"];
+  var HE_PATHS = ["/higher-education", "/l1r5-calculator", "/l1r4-calculator", "/elr2b2-calculator", "/cut-off-points", "/jc-cut-off-points", "/poly-cut-off-points", "/ite-cut-off-points", "/pathway-matcher"];
   var path = (location.pathname || "/").replace(/\/+$/, "") || "/";
   if (HE_PATHS.indexOf(path) < 0) return;
 
@@ -54,8 +54,10 @@
     if (!host) return;
     var next = encodeURIComponent(location.pathname + location.search);
     if (session) {
+      // The E-Math practice button in the nav already goes to the dashboard, so do not repeat it here.
+      var hasPractice = !!document.querySelector(".nav-links .nav-practice");
       host.innerHTML =
-        '<a class="nav-cta ghost" href="/dashboard">E-Math dashboard</a>' +
+        (hasPractice ? "" : '<a class="nav-cta ghost" href="/dashboard">E-Math dashboard</a>') +
         '<a class="nav-cta" href="/higher-education#he-saved">Saved</a>';
     } else {
       host.innerHTML =

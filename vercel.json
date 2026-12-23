@@ -7,6 +7,12 @@
   "redirects": [
     {
       "source": "/",
+      "has": [{ "type": "query", "key": "code" }],
+      "destination": "/api/auth/callback",
+      "permanent": false
+    },
+    {
+      "source": "/",
       "has": [{ "type": "host", "value": "www.bridging.lol" }],
       "destination": "https://mybridging.com/",
       "permanent": true
@@ -57,9 +63,21 @@
     { "source": "/higher-education/", "destination": "/higher-education/index.html" },
     { "source": "/l1r5-calculator", "destination": "/l1r5-calculator/index.html" },
     { "source": "/l1r5-calculator/", "destination": "/l1r5-calculator/index.html" },
+    { "source": "/l1r4-calculator", "destination": "/l1r4-calculator/index.html" },
+    { "source": "/l1r4-calculator/", "destination": "/l1r4-calculator/index.html" },
+    { "source": "/elr2b2-calculator", "destination": "/elr2b2-calculator/index.html" },
+    { "source": "/elr2b2-calculator/", "destination": "/elr2b2-calculator/index.html" },
     { "source": "/cut-off-points", "destination": "/cut-off-points/index.html" },
     { "source": "/cut-off-points/", "destination": "/cut-off-points/index.html" },
-    { "source": "/((?!api/|today|elijah-chew|higher-education|l1r5-calculator|cut-off-points|home-mobile\\.css).*)", "destination": "/index.html" }
+    { "source": "/jc-cut-off-points", "destination": "/jc-cut-off-points/index.html" },
+    { "source": "/jc-cut-off-points/", "destination": "/jc-cut-off-points/index.html" },
+    { "source": "/poly-cut-off-points", "destination": "/poly-cut-off-points/index.html" },
+    { "source": "/poly-cut-off-points/", "destination": "/poly-cut-off-points/index.html" },
+    { "source": "/ite-cut-off-points", "destination": "/ite-cut-off-points/index.html" },
+    { "source": "/ite-cut-off-points/", "destination": "/ite-cut-off-points/index.html" },
+    { "source": "/pathway-matcher", "destination": "/pathway-matcher/index.html" },
+    { "source": "/pathway-matcher/", "destination": "/pathway-matcher/index.html" },
+    { "source": "/((?!api/|today|elijah-chew|higher-education|l1r5-calculator|l1r4-calculator|elr2b2-calculator|cut-off-points|jc-cut-off-points|poly-cut-off-points|ite-cut-off-points|pathway-matcher|home-mobile\\.css).*)", "destination": "/index.html" }
   ],
   "headers": [
     {

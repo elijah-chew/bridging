@@ -7,6 +7,6 @@ export default function handler(_req: VercelRequest, res: VercelResponse): void 
     mark: '/api/practice/mark',
     daily: '/api/practice/daily',
     auth: '/api/auth',
-    app: 'https://www.bridging.lol/',
+    app: 'https://mybridging.com/',
   });
 }

@@ -23,11 +23,15 @@ export function validateRatio(ctx: ValidationContext): boolean {
   const cB = parseRational(cb);
   if (!sA || !sB || !cA || !cB) return false;
 
-  if (constraints.ordered) {
-    return rationalsEqual(sA, cA) && rationalsEqual(sB, cB);
+  if (rationalsEqual(sA, cA) && rationalsEqual(sB, cB)) return true;
+
+  if (constraints.allowEquivalentForms !== false) {
+    // a:b = c:d  <=>  (a/b) = (c/d)  <=>  a*d = b*c
+    const left = sA.numerator * sB.denominator * cA.denominator * cB.numerator;
+    const right = sA.denominator * sB.numerator * cA.numerator * cB.denominator;
+    if (left === right) return true;
   }
 
-  const direct = rationalsEqual(sA, cA) && rationalsEqual(sB, cB);
-  const swapped = rationalsEqual(sA, cB) && rationalsEqual(sB, cA);
-  return direct || swapped;
+  if (constraints.ordered) return false;
+  return rationalsEqual(sA, cB) && rationalsEqual(sB, cA);
 }

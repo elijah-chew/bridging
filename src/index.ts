@@ -1,5 +1,6 @@
 export { markAnswer, markAnswer as default } from './markAnswer.js';
 export { markMathAnswer } from './markMathAnswer.js';
+export { resolveQuestionType, inferQuestionTypeFromAnswer } from './inferQuestionType.js';
 export type {
   MarkMathAnswerInput,
   MarkMathAnswerResult,

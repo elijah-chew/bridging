@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en" class="cutoffs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="/bridging-tab-title.js?v=2" defer></script>
+    <title>Pathway Matcher for JC, Poly and ITE | Bridging</title>
+    <link rel="icon" href="/favicon.ico?v=8" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/favicon.png?v=8" sizes="64x64" />
+    <meta
+      name="title"
+      content="Pathway Matcher for JC, Poly and ITE | Bridging"
+    />
+    <meta
+      name="description"
+      content="Free pathway matcher for Singapore students after O-Levels. Enter your grades, answer 12 quick questions, and see JC, polytechnic and ITE courses ranked by interest and checked against past JAE cut-off points."
+    />
+    <meta
+      name="keywords"
+      content="pathway matcher, JC or poly, course finder, JAE, L1R5, ELR2B2, polytechnic courses, ITE Higher Nitec, cut-off points, O-Level"
+    />
+    <link rel="canonical" href="https://mybridging.com/pathway-matcher" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:title" content="Pathway Matcher for JC, Poly and ITE | Bridging" />
+    <meta
+      property="og:description"
+      content="Enter your grades and answer 12 quick questions. See JC, polytechnic and ITE courses ranked by interest and checked against past JAE cut-off points."
+    />
+    <meta property="og:url" content="https://mybridging.com/pathway-matcher" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bridging" />
+    <meta property="og:image" content="https://mybridging.com/favicon.png" />
+    <meta property="og:image:alt" content="Bridging" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="1024" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Pathway Matcher for JC, Poly and ITE | Bridging" />
+    <meta
+      name="twitter:description"
+      content="Match your O-Level grades and interests to JC, polytechnic and ITE courses, using past JAE cut-off points."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@1,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/brand/pages.css?v=4" />
+    <link rel="stylesheet" href="/higher-education/he.css?v=2" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Pathway Matcher for JC, Poly and ITE",
+        "url": "https://mybridging.com/pathway-matcher",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "SGD" },
+        "description": "Matches O-Level grades and interests to junior college, polytechnic and ITE courses using past MOE JAE cut-off points.",
+        "audience": { "@type": "EducationalAudience", "educationalRole": "student" },
+        "isPartOf": { "@type": "WebSite", "name": "Bridging", "url": "https://mybridging.com/" }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="wrap">
+        <nav class="nav nav-he" aria-label="Primary">
+          <a class="nav-brand" href="/" aria-label="Bridging home">
+            <img src="/brand/bridging-logo-full.png" alt="bridging" width="184" height="30" />
+          </a>
+          <div class="nav-links">
+            <a href="/higher-education">Higher Education</a>
+            <a href="/l1r5-calculator">Calculator</a>
+            <a href="/cut-off-points">Cut-off points</a>
+            <a href="/pathway-matcher">Pathway matcher</a>
+            <a href="/today">Daily question</a>
+            <a href="/about">About</a>
+            <a class="nav-practice" href="/dashboard">E-Math practice</a>
+          </div>
+          <div class="nav-auth">
+            <a class="nav-cta ghost" href="/login?redirect=/pathway-matcher">Sign in</a>
+            <a class="nav-cta" href="/signup?redirect=/pathway-matcher">Sign up</a>
+          </div>
+        </nav>
+      </div>
+    </div>
+    <div class="wrap">
+      <main>
+        <section class="hero">
+          <span class="eyebrow">Pathway matcher · JC · Poly · ITE</span>
+          <h1>Find the courses<br />that <em>fit</em> you</h1>
+          <p class="lede">
+            Enter your grades and answer 12 quick questions. You get JC, polytechnic and ITE
+            courses ranked by your interests and checked against past JAE cut-off points.
+          </p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <span class="overline">Step 1</span>
+              <h2 class="panel-title">Your grades</h2>
+              <p class="panel-sub">
+                Pick each subject, its level, and the grade you got or expect. Matches use current
+                JAE rules, so G3 grades are the ones that count.
+              </p>
+            </div>
+          </div>
+
+          <div class="subjects-sheet">
+            <div class="subjects-head" aria-hidden="true">
+              <span>Subject</span>
+              <span>Level</span>
+              <span>Grade</span>
+              <span class="sr-only">Remove</span>
+            </div>
+            <div id="subjects" class="subjects"></div>
+          </div>
+          <div class="toolbar add-row">
+            <button type="button" class="ghost" id="add-subject">+ Add subject</button>
+          </div>
+
+          <div class="bonus matcher-bonus">
+            <div class="field">
+              <label for="cca">CCA grade</label>
+              <select id="cca">
+                <option value="0">None</option>
+                <option value="1">Good (1 point)</option>
+                <option value="2">Excellent (2 points)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="affiliated-jc">Affiliated JC</label>
+              <select id="affiliated-jc">
+                <option value="">None</option>
+              </select>
+            </div>
+            <label class="check"><input type="checkbox" id="hmtl-pass" /> Passed Higher Mother Tongue</label>
+            <label class="check"><input type="checkbox" id="lep" /> Language Elective Programme</label>
+          </div>
+          <p class="meta matcher-note">
+            Bonus points follow the same MOE caps as the calculator. Affiliation points are applied
+            only at the JC you pick.
+          </p>
+        </section>
+
+        <section class="panel" id="quiz">
+          <div class="panel-head">
+            <div>
+              <span class="overline">Step 2</span>
+              <h2 class="panel-title">Interest quiz</h2>
+              <p class="panel-sub">Twelve quick questions. There are no right answers, and you can change any of them.</p>
+            </div>
+          </div>
+
+          <div class="quiz-group">
+            <h3>What you enjoy</h3>
+            <p class="panel-sub">How much would you enjoy spending your time on each of these?</p>
+            <div id="quiz-enjoy"></div>
+          </div>
+
+          <div class="quiz-group">
+            <h3>How you like to learn</h3>
+            <p class="panel-sub">These shape the pathway suggestion, not which courses you can enter.</p>
+            <div id="quiz-style"></div>
+          </div>
+
+          <div class="quiz-foot">
+            <a class="btn" href="#matches-panel">See my matches</a>
+            <button type="button" class="ghost" id="quiz-reset">Clear quiz answers</button>
+            <span class="meta" id="quiz-progress"></span>
+          </div>
+        </section>
+
+        <section class="panel" id="matches-panel">
+          <div class="panel-head">
+            <div>
+              <span class="overline">Step 3</span>
+              <h2 class="panel-title">Your <em>matches</em></h2>
+            </div>
+          </div>
+          <div id="matches"></div>
+        </section>
+
+        <section style="margin-top: 40px">
+          <span class="overline">Read this first</span>
+          <h2>What the matcher can and cannot tell you</h2>
+          <p class="panel-sub" style="margin: 0 0 16px">It is a starting point for your own research, not a posting result.</p>
+          <ul class="aggregate-help">
+            <li>
+              <strong>Past cut-offs are not a guarantee</strong>
+              Each match compares your net aggregate with the latest published cut-off for that
+              course. Posting depends on that year's applicants and your choice order.
+            </li>
+            <li>
+              <strong>Subject requirements are not checked</strong>
+              Many courses need a minimum grade in a specific subject. Confirm each course on
+              <a href="https://www.moe.gov.sg/coursefinder" target="_blank" rel="noopener noreferrer">MOE CourseFinder</a>
+              before you apply.
+            </li>
+            <li>
+              <strong>JC results are by stream</strong>
+              JC and MI matches show Arts, Science or IB. They do not cover subject combinations,
+              which each college decides.
+            </li>
+            <li>
+              <strong>The quiz is an interest guide</strong>
+              It sorts courses by the fields you said you enjoy. It is not a psychometric test and
+              does not measure ability.
+            </li>
+          </ul>
+          <p class="disclaimer">
+            Your grades and quiz answers stay in this browser. Bridging is not affiliated with MOE,
+            SEAB, or any JC, polytechnic, or ITE. Confirm the latest rules in the MOE JAE booklet.
+          </p>
+        </section>
+      </main>
+      <footer data-bridging-site-footer></footer>
+    </div>
+    <script src="/brand/site-chrome.js?v=authfix4" defer></script>
+    <script src="/he-auth.js?v=3" defer></script>
+    <script src="/he-aggregates.js?v=1" defer></script>
+    <script src="/he-interests.js?v=1" defer></script>
+    <script src="/pathway-matcher/matcher.js?v=1" defer></script>
+  </body>
+</html>

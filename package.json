@@ -37,7 +37,9 @@
     "@types/node": "^22.13.10",
     "@vercel/node": "^20.0.0",
     "esbuild": "^0.28.1",
+    "pdf-parse": "^2.4.5",
     "pg": "^8.23.1",
+    "tesseract.js": "^7.0.0",
     "tsx": "^4.19.3",
     "typescript": "^5.8.2",
     "vitest": "^3.0.9"

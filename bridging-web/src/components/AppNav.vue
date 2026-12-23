@@ -14,17 +14,17 @@ const links = [
   { to: '/topics', label: 'Topics' },
 ];
 
-const showAppLinks = computed(() => route.path !== '/home' && !route.meta.guest);
+const showAppLinks = computed(() => route.path !== '/' && !route.meta.guest && !route.meta.public);
 
 async function signOut() {
   await supabase.auth.signOut();
-  window.location.href = '/home';
+  window.location.href = '/';
 }
 </script>
 
 <template>
   <header class="nav">
-    <RouterLink to="/home" class="brand">Bridging</RouterLink>
+    <RouterLink to="/" class="brand">Bridging</RouterLink>
     <nav v-if="showAppLinks" class="nav-links">
       <RouterLink v-for="l in links" :key="l.to" :to="l.to">{{ l.label }}</RouterLink>
       <RouterLink to="/account">Account</RouterLink>

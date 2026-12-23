@@ -44,7 +44,7 @@ wf.actions.ADD_TRACKING = {
   type: 'custom-js',
   __wwdescription:
     'Merge events captured during the selected date range into the admin analytics response.',
-  code: readFileSync('bridge/admin-analytics-add-tracking.js', 'utf8'),
+  code: readFileSync('bridge/admin-analytics-add-tracking.mjs', 'utf8'),
 };
 
 wf.actions.RETURN_OK.args.body = {

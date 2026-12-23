@@ -4,8 +4,12 @@ import { supabase, getProfile } from '../lib/supabase';
 const router = createRouter({
   history: createWebHistory(),
   routes: [
-    { path: '/', redirect: '/home' },
-    { path: '/home', component: () => import('../views/HomeView.vue'), meta: { title: 'Bridging' } },
+    {
+      path: '/',
+      component: () => import('../views/HomeView.vue'),
+      meta: { title: 'Bridging', public: true },
+    },
+    { path: '/home', redirect: '/' },
     { path: '/login', component: () => import('../views/LoginView.vue'), meta: { guest: true } },
     { path: '/signup', component: () => import('../views/SignupView.vue'), meta: { guest: true } },
     { path: '/forgot-password', component: () => import('../views/ForgotPasswordView.vue'), meta: { guest: true } },
@@ -28,14 +32,18 @@ const router = createRouter({
       component: () => import('../views/AdminView.vue'),
       meta: { auth: true, admin: true },
     },
-    { path: '/about', component: () => import('../views/StaticPageView.vue'), props: { slug: 'about' } },
-    { path: '/privacy', component: () => import('../views/StaticPageView.vue'), props: { slug: 'privacy' } },
-    { path: '/terms', component: () => import('../views/StaticPageView.vue'), props: { slug: 'terms' } },
+    { path: '/about', component: () => import('../views/StaticPageView.vue'), props: { slug: 'about' }, meta: { public: true } },
+    { path: '/privacy', component: () => import('../views/StaticPageView.vue'), props: { slug: 'privacy' }, meta: { public: true } },
+    { path: '/terms', component: () => import('../views/StaticPageView.vue'), props: { slug: 'terms' }, meta: { public: true } },
     { path: '/:pathMatch(.*)*', component: () => import('../views/NotFoundView.vue') },
   ],
 });
 
 router.beforeEach(async (to) => {
+  document.title = 'Bridging';
+
+  if (!to.meta.auth && !to.meta.guest && !to.meta.admin) return;
+
   const {
     data: { session },
   } = await supabase.auth.getSession();
@@ -50,8 +58,6 @@ router.beforeEach(async (to) => {
     const profile = await getProfile();
     if (profile?.role !== 'admin') return { path: '/dashboard' };
   }
-  if (to.meta.title) document.title = `${to.meta.title as string} · Bridging`;
-  else document.title = 'Bridging';
 });
 
 export default router;

@@ -10,7 +10,7 @@
         <script src="/bridging-tab-title.js?v=route5" defer></script>
         <script src="/higher-education-nav.js?v=route5" defer></script>
         <script src="/higher-education-snippet.js?v=route5" defer></script>
-        <script src="/landing-sections.js?v=route5" defer></script>
+        <script src="/landing-sections.js?v=authfix7" defer></script>
         <title>Bridging</title>
 
 
@@ -523,15 +523,28 @@ window.bridgingRenderMathBurst = function (durationMs, intervalMs) {
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://mybridging.com/" />
         <meta property="og:url" content="https://mybridging.com/" />
+        <style>
+          #bridging-crawl {
+            position: absolute !important;
+            width: 1px !important;
+            height: 1px !important;
+            padding: 0 !important;
+            margin: -1px !important;
+            overflow: hidden !important;
+            clip: rect(0, 0, 0, 0) !important;
+            white-space: nowrap !important;
+            border: 0 !important;
+          }
+        </style>
         <script type="application/ld+json">
         {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://mybridging.com/#website","name":"Bridging","url":"https://mybridging.com/","description":"Bridging is free O-Level E-Math practice for Singapore students, founded by Elijah Chew. It includes an L1R5 calculator and MOE JAE cut-off points for JC, polytechnic and ITE.","publisher":{"@id":"https://mybridging.com/#organization"}},{"@type":"Organization","@id":"https://mybridging.com/#organization","name":"Bridging","url":"https://mybridging.com/","logo":{"@type":"ImageObject","url":"https://mybridging.com/favicon.png","width":1024,"height":1024},"description":"Free O-Level E-Math practice for Singapore secondary students, plus an L1R5 calculator and MOE JAE cut-off points for JC, polytechnic and ITE. Aligned to the SEAB 4052 E-Math syllabus.","foundingDate":"2026","foundingLocation":{"@type":"Place","name":"Singapore"},"sameAs":["https://www.linkedin.com/company/bridgingai","https://www.instagram.com/bridging.lol/","https://www.elijahchew.com/blog/introducing-bridging"],"founder":{"@id":"https://mybridging.com/about#elijah-chew"}},{"@type":"Person","@id":"https://mybridging.com/about#elijah-chew","name":"Elijah Chew","givenName":"Elijah","familyName":"Chew","url":"https://mybridging.com/about","jobTitle":"Founder","description":"Elijah Chew is a Year 5 IB student at ACS (International) in Singapore and the founder of Bridging, a free O-Level E-Math revision platform.","homeLocation":{"@type":"Place","name":"Singapore"},"alumniOf":{"@type":"EducationalOrganization","name":"ACS (International)"},"sameAs":["https://www.elijahchew.com/","https://www.linkedin.com/in/elijahchew","https://github.com/Elijah-Chew"],"worksFor":{"@id":"https://mybridging.com/#organization"}}]}
         </script>
            
-      <script src="/auth-gate.js?v=admin3"></script>
+      <script src="/auth-gate.js?v=authfix8"></script>
       <script src="/emath-sidebar.js?v=route5" defer></script>
-      <script src="/app-theme.js?v=route5" defer></script>
-            <script src="/auth-theme.js?v=route5" defer></script>
-      <script src="/question-diagram.js?v=route5" defer></script>
+      <script src="/app-theme.js?v=loopfix1" defer></script>
+            <script src="/auth-theme.js?v=authfix5" defer></script>
+      <script src="/question-diagram.js?v=authfix2" defer></script>
 <script type="module" crossorigin src="/assets/preload-helper-zJ_50EbN.js"></script>
       <script type="module" crossorigin src="/assets/prerenderBootstrap-Cl9dKDsY.js"></script>
       <script type="module" crossorigin src="/assets/entry-client-CsPA5kk8.js"></script>
@@ -540,7 +553,40 @@ window.bridgingRenderMathBurst = function (durationMs, intervalMs) {
         <noscript>
             <p>Bridging is free O-Level E-Math practice for Singapore students, founded by <a href="https://mybridging.com/about">Elijah Chew</a>. It includes an L1R5 calculator and MOE JAE cut-off points for JC, polytechnic and ITE.</p>
         </noscript>
+        <div id="bridging-crawl">
+            <h1>Bridge your foundations. Master O-Level mathematics.</h1>
+            <p>A premium, high-performance practice platform designed for Singapore secondary students.</p>
+            <p>
+              <a href="/higher-education">Higher Education</a>
+              <a href="/l1r5-calculator">L1R5 calculator</a>
+              <a href="/l1r4-calculator">L1R4 calculator</a>
+              <a href="/elr2b2-calculator">ELR2B2 calculator</a>
+              <a href="/cut-off-points">JAE cut-off points</a>
+              <a href="/jc-cut-off-points">JC cut-off points 2026</a>
+              <a href="/poly-cut-off-points">Polytechnic cut-off points</a>
+              <a href="/ite-cut-off-points">ITE cut-off points</a>
+              <a href="/today">Daily O-Level E-Math question</a>
+              <a href="/about">About Bridging</a>
+            </p>
+        </div>
         <div id="app" data-ww-app-mount="true"></div>
+        <script>
+          (function () {
+            var crawl = document.getElementById("bridging-crawl");
+            var app = document.getElementById("app");
+            if (!crawl || !app) return;
+            function clearCrawl() {
+              if (!app.childElementCount) return false;
+              crawl.remove();
+              return true;
+            }
+            if (clearCrawl()) return;
+            var obs = new MutationObserver(function () {
+              if (clearCrawl()) obs.disconnect();
+            });
+            obs.observe(app, { childList: true, subtree: true });
+          })();
+        </script>
         <style>
 .bridging-math {
   line-height: 1.75;

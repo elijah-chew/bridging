@@ -12,9 +12,13 @@ function yearsShown() {
   return btn.getAttribute("aria-pressed") === "true" ? ALL_YEARS : RECENT;
 }
 
-function matches(row, q, kind, school) {
+/* Interest areas live in /he-interests.js, shared with the pathway matcher. */
+const { INTERESTS, interestById, matchesInterest } = window.HeInterests;
+
+function matches(row, q, kind, school, interestId) {
   if (kind !== "all" && row.kind !== kind) return false;
   if (school && row.institution !== school) return false;
+  if (!matchesInterest(row, interestId)) return false;
   if (!q) return true;
   const hay = `${row.institution} ${row.course} ${row.code || ""} ${row.stream || ""} ${row.aggregate || ""}`.toLowerCase();
   return hay.includes(q);
@@ -35,10 +39,10 @@ function groupBySchool(rows) {
   return groups;
 }
 
-function fillSchools(rows, kind) {
+function fillSchools(rows, kind, interestId) {
   const select = document.getElementById("school");
   const current = select.value;
-  const names = [...new Set(rows.filter((r) => kind === "all" || r.kind === kind).map((r) => r.institution))].sort();
+  const names = [...new Set(rows.filter((r) => (kind === "all" || r.kind === kind) && matchesInterest(r, interestId)).map((r) => r.institution))].sort();
   select.innerHTML = `<option value="">All schools</option>` + names.map((n) => `<option value="${n.replace(/"/g, "&quot;")}">${n}</option>`).join("");
   if (names.includes(current)) select.value = current;
 }
@@ -47,11 +51,18 @@ function render(allRows) {
   const q = document.getElementById("q").value.trim().toLowerCase();
   const kind = document.getElementById("kind").value;
   const school = document.getElementById("school").value;
+  const interestId = document.getElementById("interest").value;
+  const interest = interestById(interestId);
   const years = yearsShown();
-  const filtered = allRows.filter((r) => matches(r, q, kind, school));
+  const filtered = allRows.filter((r) => matches(r, q, kind, school, interestId));
   const groups = groupBySchool(filtered);
   const nSchools = groups.length;
-  document.getElementById("count").textContent = `${filtered.length} courses · ${nSchools} ${nSchools === 1 ? "school" : "schools"}`;
+  const interestNote = interest ? ` related to ${interest.label}` : "";
+  document.getElementById("count").textContent = filtered.length
+    ? `${filtered.length} courses${interestNote} · ${nSchools} ${nSchools === 1 ? "school" : "schools"}`
+    : interest
+      ? `No courses sit near ${interest.label}. Try another interest, or clear it.`
+      : "No courses match these filters.";
 
   const yearHeads = years.map((y) => `<th class="yr">${y}</th>`).join("");
   const colCount = 3 + years.length;
@@ -91,11 +102,33 @@ fetch("/data/higher-ed-cutoffs.json")
       if (i) return i;
       return String(a.course).localeCompare(b.course);
     });
+    const interestSelect = document.getElementById("interest");
+    interestSelect.insertAdjacentHTML(
+      "beforeend",
+      INTERESTS.map((item) => `<option value="${item.id}">${item.label}</option>`).join("")
+    );
+    const params = new URLSearchParams(location.search);
+    const preset = params.get("interest");
+    if (interestById(preset)) interestSelect.value = preset;
+    const lockedKind = document.body.getAttribute("data-kind");
+    if (lockedKind) {
+      document.getElementById("kind").value = lockedKind;
+      const kindField = document.getElementById("kind").closest(".field");
+      if (kindField) kindField.hidden = true;
+    }
+    // Links from the pathway matcher and the saved list open on one course's history.
+    const presetQuery = (params.get("q") || "").trim();
+    if (presetQuery) document.getElementById("q").value = presetQuery;
     const redraw = () => render(rows);
-    fillSchools(rows, "all");
+    const refillSchools = () => fillSchools(rows, document.getElementById("kind").value, interestSelect.value);
+    refillSchools();
     document.getElementById("q").addEventListener("input", redraw);
     document.getElementById("kind").addEventListener("change", () => {
-      fillSchools(rows, document.getElementById("kind").value);
+      refillSchools();
+      redraw();
+    });
+    interestSelect.addEventListener("change", () => {
+      refillSchools();
       redraw();
     });
     document.getElementById("school").addEventListener("change", redraw);

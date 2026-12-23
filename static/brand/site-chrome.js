@@ -40,6 +40,29 @@
     });
   }
 
+  fetch("/api/auth/get-session", { credentials: "include" })
+    .then(function (res) { return res.json(); })
+    .then(function (session) {
+      if (!(session && session.user && (session.user.id || session.user.email))) return;
+      var name = String(session.user.name || session.user.email || "Signed in").trim();
+      if (name.indexOf("@") >= 0) name = name.split("@")[0];
+      document.querySelectorAll("a[href]").forEach(function (link) {
+        var href = (link.getAttribute("href") || "").replace(/\/+$/, "");
+        var text = (link.textContent || "").replace(/\s+/g, " ").trim();
+        if (/start revising/i.test(text) || href === "/signup" || href.indexOf("/signup?") === 0) {
+          link.setAttribute("href", "/dashboard");
+          link.textContent = "Dashboard";
+          return;
+        }
+        if (/^sign in$/i.test(text) || href === "/login" || href.indexOf("/login?") === 0) {
+          link.setAttribute("href", "/dashboard");
+          link.textContent = name;
+          link.setAttribute("aria-label", "Signed in as " + name);
+        }
+      });
+    })
+    .catch(function () {});
+
   // Footer (landing-style: wordmark, copy, links).
   var mount = document.querySelector("footer[data-bridging-site-footer]");
   if (!mount) return;

@@ -18,9 +18,15 @@ function markAnswerCompact(input) {
   function normText(s) {
     return String(s || '')
       .trim()
+      .replace(/\\\(|\\\)|\\\[|\\\]/g, '')
+      .replace(/\^\{([^{}]+)\}/g, '^$1')
       .replace(/[\u2212\u2013\u2014]/g, '-')
       .replace(/[×·∙]/g, '*')
       .replace(/√/g, 'sqrt')
+      .replace(/(\d),(\d{3})\b/g, '$1$2')
+      .replace(/(-?\d+(?:\.\d+)?)\s*[xX*]\s*10\s*\^\s*([+-]?\d+)/g, '$1*10^$2')
+      .replace(/^[£$€]\s*/, '')
+      .replace(/[.;,]+$/g, '')
       .replace(/\s+/g, ' ')
       .toLowerCase();
   }
@@ -151,12 +157,30 @@ function markAnswerCompact(input) {
       return false;
     }
 
+    if (questionType === 'ratio') {
+      var sRatio = normText(sRaw).split(':');
+      var cRatio = normText(cRaw).split(':');
+      if (sRatio.length === 2 && cRatio.length === 2) {
+        var s0 = parseFraction(sRatio[0]);
+        var s1 = parseFraction(sRatio[1]);
+        var c0 = parseFraction(cRatio[0]);
+        var c1 = parseFraction(cRatio[1]);
+        if (s0 !== null && s1 !== null && c0 !== null && c1 !== null) {
+          if (numsEqual(s0, c0, null) && numsEqual(s1, c1, null)) return true;
+          if (constraints.allowEquivalentForms !== false && numsEqual(s0 * c1, s1 * c0, 1e-12)) return true;
+        }
+      }
+    }
+
     // numeric, fraction, decimal, percentage, ratio, matrix default numeric path
     var stripMoney = function (x) { return x.replace(/[£$€]/g, '').trim(); };
-    var sn = parseFraction(stripMoney(sRaw.replace(/%|percent/gi, '')));
-    var cn = parseFraction(stripMoney(cRaw.replace(/%|percent/gi, '')));
+    var stripUnit = function (x) {
+      return stripMoney(x).replace(/\s*(cm\^?[23]?|mm\^?[23]?|km\^?[23]?|m\^?[23]?|kg|g|ml|l|s|min|h|°)\s*$/i, '').trim();
+    };
+    var sn = parseFraction(stripUnit(sRaw.replace(/%|percent/gi, '')));
+    var cn = parseFraction(stripUnit(cRaw.replace(/%|percent/gi, '')));
     if (sn === null || cn === null) {
-      return normText(sRaw) === normText(cRaw);
+      return normText(sRaw) === normText(cRaw) || normText(stripUnit(sRaw)) === normText(stripUnit(cRaw));
     }
     return numsEqual(sn, cn, constraints.tolerance);
   }
@@ -219,10 +243,52 @@ function markAnswerCompact(input) {
     return 'x^2' + (c1 >= 0 ? '+' + c1 : c1) + 'x' + (c0 >= 0 ? '+' + c0 : c0);
   }
 
+  function assignmentsEqual(student, canonical) {
+    var split = function (x) {
+      return String(x).split(/\s*(?:,|;|\band\b)\s*/i).map(function (p) { return p.trim(); }).filter(Boolean);
+    };
+    var sp = split(student);
+    var cp = split(canonical);
+    if (sp.length < 2 || cp.length < 2) return false;
+    var parseMap = function (parts) {
+      var map = {};
+      for (var i = 0; i < parts.length; i++) {
+        var m = parts[i].match(/^([A-Za-z])\s*=\s*(.+)$/);
+        if (!m) return null;
+        var n = parseFraction(m[2]);
+        if (n === null) return null;
+        map[m[1].toLowerCase()] = n;
+      }
+      return map;
+    };
+    var sm = parseMap(sp);
+    var cm = parseMap(cp);
+    if (!sm || !cm) return false;
+    var keys = Object.keys(cm);
+    if (keys.length !== Object.keys(sm).length) return false;
+    return keys.every(function (key) {
+      return sm[key] != null && numsEqual(sm[key], cm[key], constraints.tolerance);
+    });
+  }
+
   if (checkPair(studentAnswer, canonicalAnswer)) return verdict(true);
   for (var i = 0; i < acceptedAnswers.length; i++) {
     if (acceptedAnswers[i] && checkPair(studentAnswer, acceptedAnswers[i])) return verdict(true);
   }
+
+  if (assignmentsEqual(studentAnswer, canonicalAnswer)) return verdict(true);
+
+  var originalType = questionType;
+  var fallbacks = ['numeric', 'algebraic-expression', 'text-exact'];
+  for (var f = 0; f < fallbacks.length; f++) {
+    if (fallbacks[f] === originalType) continue;
+    questionType = fallbacks[f];
+    if (checkPair(studentAnswer, canonicalAnswer)) {
+      questionType = originalType;
+      return verdict(true);
+    }
+  }
+  questionType = originalType;
 
   if (!constraints.requireExactForm && !constraints.requiredForm) {
     if (evidentInAnswer(studentAnswer, canonicalAnswer)) return verdict(true);
@@ -274,30 +340,48 @@ function feedbackFor(status, opts) {
   return 'Not quite. Check your working and try again.';
 }
 
-function mapQuestionType(raw) {
-  var key = String(raw || 'numeric').toLowerCase();
+function inferTypeFromAnswer(expected) {
+  var s = String(expected || '').trim();
+  if (/^\{.+\}$/.test(s)) return 'set';
+  if (/^\(\s*[^,)]+,\s*[^)]+\s*\)$/.test(s)) return 'coordinate';
+  if (/%/.test(s)) return 'percentage';
+  if (/^-?\d+(?:\.\d+)?\s*:\s*-?\d+(?:\.\d+)?$/.test(s)) return 'ratio';
+  if (/[a-zA-Z]/.test(s) && (/[\^()]/.test(s) || /[a-zA-Z]\s*[+\-]/.test(s))) return 'algebraic-expression';
+  if (/^yes$|^no$/i.test(s)) return 'text-exact';
+  if (/^[£$]?\d/.test(s) || /^-?\d/.test(s) || /\//.test(s)) return 'numeric';
+  return 'text-exact';
+}
+
+function mapQuestionType(raw, expected) {
+  var key = String(raw || '').toLowerCase();
   var map = {
     numeric: 'numeric',
     integer: 'numeric',
     fraction: 'fraction',
+    decimal: 'numeric',
     percentage: 'percentage',
     ratio: 'ratio',
     expression: 'algebraic-expression',
+    'algebraic-expression': 'algebraic-expression',
     equation: 'equation',
     set: 'set',
     interval: 'interval',
+    coordinate: 'coordinate',
+    matrix: 'numeric',
     multiple_choice: 'text-exact',
     short_text: 'text-exact',
+    'text-exact': 'text-exact',
     manual_review: 'text-exact',
   };
-  return map[key] || 'text-exact';
+  if (map[key]) return map[key];
+  return inferTypeFromAnswer(expected || '');
 }
 
 function markMathAnswerCompact(input) {
   var student = String((input && input.studentAnswer) || '');
   var expected = String((input && input.expectedAnswer) || '');
   var opts = (input && input.options) || {};
-  var questionType = mapQuestionType(input && input.questionType);
+  var questionType = mapQuestionType(input && input.questionType, expected);
   var method = methodForType(input && input.questionType);
   var normalizedStudentAnswer = normDisplay(student);
   var normalizedExpectedAnswer = normDisplay(expected);

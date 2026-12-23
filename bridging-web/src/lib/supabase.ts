@@ -22,13 +22,24 @@ export type Profile = {
   level: string | null;
 };
 
+const ADMIN_EMAIL = '3lijahzhou@gmail.com';
+
+export function isAdminEmail(email?: string | null): boolean {
+  return String(email ?? '').trim().toLowerCase() === ADMIN_EMAIL;
+}
+
 export async function getProfile(): Promise<Profile | null> {
   const {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) return null;
   const { data } = await supabase.from('profiles').select('id, role, full_name, level').eq('id', user.id).maybeSingle();
-  return data as Profile | null;
+  const profile = data as Profile | null;
+  if (!profile) return null;
+  return {
+    ...profile,
+    role: isAdminEmail(user.email) ? 'admin' : 'student',
+  };
 }
 
 export const markApiUrl =

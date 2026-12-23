@@ -1,2 +1,89 @@
-/* Legacy path, the shared page system now lives in /brand/pages.css. */
-@import url("/brand/pages.css");
+/* Pathway matcher. Loaded after /brand/pages.css and built only from its tokens:
+   same ink, greys, blue tints, borders, radii and type as the rest of the Higher Education pages. */
+
+.matcher-bonus {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-soft);
+}
+.matcher-note { margin: 14px 0 0; }
+
+/* Quiz */
+.quiz-group + .quiz-group { margin-top: 28px; }
+.quiz-group h3 { margin: 0 0 2px; }
+.quiz-group .panel-sub { margin: 0 0 12px; }
+.quiz-q {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 20px;
+  padding: 13px 0;
+  border-top: 1px solid var(--line-soft);
+}
+.quiz-q p {
+  margin: 0;
+  color: var(--ink);
+  font: 500 15px/1.4 var(--font);
+  letter-spacing: -0.015em;
+}
+.quiz-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.quiz-opt { padding: 9px 14px; font-size: 13.5px; }
+.quiz-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 6px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-soft);
+}
+
+/* Matches */
+#matches-panel { scroll-margin-top: 96px; }
+.lean-line { margin: 0; max-width: 760px; }
+.pathway-strip { margin: 18px 0 22px; }
+.pathway-strip .fact { background: var(--tint); }
+.pathway-strip .fact.is-suggested {
+  border-color: rgba(59, 130, 246, 0.45);
+  background: rgba(59, 130, 246, 0.07);
+}
+.pathway-strip .fact strong { margin-bottom: 6px; }
+.pathway-strip .fact strong .badge { margin: 0 0 0 6px; vertical-align: middle; }
+.pathway-strip .fact > span { display: block; }
+.pathway-strip .fact > .meta { margin-top: 6px; font-size: 13px; }
+.pathway-tabs { margin: 0 0 12px; align-items: center; }
+.pathway-tabs button { padding: 10px 16px; font-size: 14px; }
+
+html.cutoffs td.course .fit { margin-top: 3px; font-size: 12.5px; }
+/* On phones the school and aggregate type fold into the course cell so cut-off and net stay in view. */
+html.cutoffs td.course .where { display: none; margin-top: 3px; font-size: 12.5px; color: var(--slate); }
+html.cutoffs .school-row td { white-space: normal; }
+html.cutoffs .school-row .band-note { color: var(--mid); font-weight: 500; }
+html.cutoffs tr.more-row td { padding: 10px; white-space: normal; }
+html.cutoffs tbody tr.more-row:hover td { background: transparent; }
+.more-row button { padding: 8px 14px; font-size: 13px; }
+.match-link {
+  color: var(--blue-deep);
+  font-weight: 600;
+  text-decoration: none;
+}
+.match-link:hover { text-decoration: underline; }
+.aggregate-help a { color: var(--blue-deep); }
+
+@media (max-width: 640px) {
+  .quiz-q { grid-template-columns: 1fr; }
+  .quiz-opt { flex: 1 1 auto; }
+  .pathway-tabs button { flex: 1 1 auto; }
+  #matches .col-wide { display: none; }
+  html.cutoffs td.course .where { display: block; }
+  #matches td.course,
+  #matches th.course { min-width: 0; }
+  #matches table { width: 100%; }
+  #matches th,
+  #matches td { padding: 8px 6px; }
+  #matches th:first-child,
+  #matches td:first-child { padding-left: 10px; }
+  #matches th.yr { white-space: normal; letter-spacing: 0.04em; line-height: 1.2; }
+  #matches th.yr,
+  #matches td.yr { min-width: 0; width: 46px; }
+}

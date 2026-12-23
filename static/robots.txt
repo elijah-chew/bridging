@@ -8,7 +8,13 @@ Allow: /terms
 Allow: /elijah-chew
 Allow: /higher-education
 Allow: /l1r5-calculator
+Allow: /l1r4-calculator
+Allow: /elr2b2-calculator
 Allow: /cut-off-points
+Allow: /jc-cut-off-points
+Allow: /poly-cut-off-points
+Allow: /ite-cut-off-points
+Allow: /pathway-matcher
 Disallow: /dashboard
 Disallow: /dashboard/
 Disallow: /practice

@@ -282,7 +282,7 @@ describe('markAnswer – ratio, percentage, matrix, text', () => {
         questionType: 'ratio',
         answerConstraints: { allowEquivalentForms: true },
       })
-    ).toEqual(wrong);
+    ).toEqual(correct);
   });
 
   it('accepts exact ratio match', () => {

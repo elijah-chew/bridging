@@ -3,17 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script src="/bridging-tab-title.js" defer></script>
-    <title>L1R5 Calculator for JC, Poly and ITE | Bridging</title>
+    <script src="/bridging-tab-title.js?v=3" defer></script>
+    <title>L1R5 Calculator | Bridging</title>
     <link rel="icon" href="/favicon.ico?v=8" sizes="32x32" />
     <link rel="icon" type="image/png" href="/favicon.png?v=8" sizes="64x64" />
     <meta
       name="title"
-      content="L1R5 Calculator for JC, Poly and ITE | Bridging"
+      content="L1R5 Calculator | Bridging"
     />
     <meta
       name="description"
-      content="Free L1R5 calculator for the MOE JAE. Work out JC L1R5 and L1R4, polytechnic ELR2B2, and ITE ELB4, ELR1B3, ELR2B2 and ELMAB3 from G3, G2 or G1 grades."
+      content="Free L1R5 calculator for Singapore O-Level results. Work out JC L1R5, plus L1R4, polytechnic ELR2B2, and ITE aggregates from G3, G2 or G1 grades."
     />
     <meta
       name="keywords"
@@ -21,10 +21,10 @@
     />
     <link rel="canonical" href="https://mybridging.com/l1r5-calculator" />
     <meta name="robots" content="index, follow" />
-    <meta property="og:title" content="L1R5 Calculator for JC, Poly and ITE | Bridging" />
+    <meta property="og:title" content="L1R5 Calculator | Bridging" />
     <meta
       property="og:description"
-      content="Calculate JC L1R5/L1R4, polytechnic ELR2B2, and ITE aggregates (ELB4, ELR1B3, ELR2B2, ELMAB3) from G3, G2, and G1 grades."
+      content="Free L1R5 calculator for JC posting, with L1R4, ELR2B2, and ITE aggregates from G3, G2, and G1 grades."
     />
     <meta property="og:url" content="https://mybridging.com/l1r5-calculator" />
     <meta property="og:type" content="website" />
@@ -34,10 +34,10 @@
     <meta property="og:image:width" content="1024" />
     <meta property="og:image:height" content="1024" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="L1R5 Calculator for JC, Poly and ITE | Bridging" />
+    <meta name="twitter:title" content="L1R5 Calculator | Bridging" />
     <meta
       name="twitter:description"
-      content="Free JC, polytechnic, and ITE aggregate calculator for Singapore students, L1R5, L1R4, ELR2B2, ELMAB3, and more."
+      content="Free L1R5 calculator for Singapore students, with L1R4, ELR2B2, and ITE aggregates."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -45,14 +45,14 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@1,600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/brand/pages.css?v=3" />
+    <link rel="stylesheet" href="/brand/pages.css?v=5" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
           {
             "@type": "WebApplication",
-            "name": "L1R5 Calculator for JC, Poly and ITE",
+            "name": "L1R5 Calculator",
             "alternateName": ["L1R5 calculator", "L1R4 calculator", "ELR2B2 calculator", "ELMAB3 calculator"],
             "url": "https://mybridging.com/l1r5-calculator",
             "applicationCategory": "EducationalApplication",
@@ -106,7 +106,7 @@
   <body class="he-calc">
     <div class="topbar">
       <div class="wrap">
-        <nav class="nav" aria-label="Primary">
+        <nav class="nav nav-he" aria-label="Primary">
           <a class="nav-brand" href="/" aria-label="Bridging home">
             <img src="/brand/bridging-logo-full.png" alt="bridging" width="184" height="30" />
           </a>
@@ -114,6 +114,7 @@
             <a href="/higher-education">Higher Education</a>
             <a href="/l1r5-calculator">Calculator</a>
             <a href="/cut-off-points">Cut-off points</a>
+            <a href="/pathway-matcher">Pathway matcher</a>
             <a href="/today">Daily question</a>
             <a href="/about">About</a>
             <a class="nav-practice" href="/dashboard">E-Math practice</a>
@@ -134,6 +135,10 @@
             Free aggregate calculator for the MOE Joint Admissions Exercise. Enter each subject as
             G3, G2, or G1. One sheet gives you JC L1R5 and L1R4, polytechnic ELR2B2-A to D, and
             ITE ELB4, ELR1B3, ELR2B2 and ELMAB3.
+          </p>
+          <p class="related-links">
+            <a href="/l1r4-calculator">L1R4 calculator</a> ·
+            <a href="/elr2b2-calculator">ELR2B2 calculator</a>
           </p>
         </section>
 
@@ -192,6 +197,10 @@
 
         <div id="results" class="results" aria-live="polite"></div>
         <p id="breakdown" class="meta"></p>
+        <div class="toolbar" style="margin-top: 18px; align-items: center">
+          <a class="btn" href="/pathway-matcher">Find matching courses</a>
+          <span class="meta">Your grades carry over to the pathway matcher.</span>
+        </div>
 
         <section style="margin-top: 40px">
           <span class="overline">Reference</span>
@@ -224,8 +233,9 @@
       </main>
       <footer data-bridging-site-footer></footer>
     </div>
-    <script src="/brand/site-chrome.js" defer></script>
-    <script src="/he-auth.js" defer></script>
-    <script src="/l1r5-calculator/calculator.js" defer></script>
+    <script src="/brand/site-chrome.js?v=authfix4" defer></script>
+    <script src="/he-auth.js?v=3" defer></script>
+    <script src="/he-aggregates.js?v=1" defer></script>
+    <script src="/l1r5-calculator/calculator.js?v=3" defer></script>
   </body>
 </html>

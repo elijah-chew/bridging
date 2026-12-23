@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script src="/bridging-tab-title.js" defer></script>
+    <script src="/bridging-tab-title.js?v=2" defer></script>
     <title>JAE Tools: L1R5 and Cut-off Points | Bridging</title>
     <link rel="icon" href="/favicon.ico?v=8" sizes="32x32" />
     <link rel="icon" type="image/png" href="/favicon.png?v=8" sizes="64x64" />
@@ -40,7 +40,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@1,600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/brand/pages.css?v=3" />
+    <link rel="stylesheet" href="/brand/pages.css?v=4" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -66,6 +66,11 @@
             "@type": "WebPage",
             "name": "JC, Polytechnic, and ITE Historical Cut off points",
             "url": "https://mybridging.com/cut-off-points"
+          },
+          {
+            "@type": "WebApplication",
+            "name": "Pathway Matcher for JC, Poly and ITE",
+            "url": "https://mybridging.com/pathway-matcher"
           }
         ]
       }
@@ -74,7 +79,7 @@
   <body>
     <div class="topbar">
       <div class="wrap">
-        <nav class="nav" aria-label="Primary">
+        <nav class="nav nav-he" aria-label="Primary">
           <a class="nav-brand" href="/" aria-label="Bridging home">
             <img src="/brand/bridging-logo-full.png" alt="bridging" width="184" height="30" />
           </a>
@@ -82,6 +87,7 @@
             <a href="/higher-education">Higher Education</a>
             <a href="/l1r5-calculator">Calculator</a>
             <a href="/cut-off-points">Cut-off points</a>
+            <a href="/pathway-matcher">Pathway matcher</a>
             <a href="/today">Daily question</a>
             <a href="/about">About</a>
             <a class="nav-practice" href="/dashboard">E-Math practice</a>
@@ -99,12 +105,14 @@
           <span class="eyebrow">Singapore post-secondary · JAE</span>
           <h1>JAE tools for your <em>next step</em>.</h1>
           <p class="lede">
-            Calculate L1R5 for JC, poly and ITE, then compare MOE cut-off points.
+            Calculate L1R5 for JC, poly and ITE, compare MOE cut-off points, and find the courses
+            that fit you.
           </p>
           <div class="hero-actions">
             <a class="btn btn-light btn-sm" href="/l1r5-calculator">Calculate my aggregate</a>
             <a class="btn btn-main" data-he-hero-cta href="/signup?redirect=/higher-education">Sign up</a>
             <a class="btn btn-light btn-sm" href="/cut-off-points">Browse cut-off points</a>
+            <a class="btn btn-light btn-sm hero-wide" href="/pathway-matcher">Match me to courses</a>
           </div>
         </section>
 
@@ -127,6 +135,16 @@
             </p>
             <span class="cta">Explore cut-offs</span>
           </a>
+          <a class="tool-card wide" href="/pathway-matcher">
+            <span class="overline">New · Pathway matcher</span>
+            <h2>Find the JC, poly and ITE courses that fit you</h2>
+            <p>
+              Enter your grades, answer 12 quick questions about what you enjoy, and see courses
+              ranked by interest and grouped as Likely, Possible or Reach against the latest
+              cut-off points.
+            </p>
+            <span class="cta">Start matching</span>
+          </a>
         </div>
 
         <div class="fact-strip" aria-label="What is covered">
@@ -138,7 +156,7 @@
         <section class="panel" id="he-saved">
           <span class="overline">Your list</span>
           <h2 class="panel-title">Saved schools and <em>courses</em></h2>
-          <p class="panel-sub">One Bridging account works for E-Math revision and Higher Education. Save a school or course on the cut-off explorer, then return here.</p>
+          <p class="panel-sub">One Bridging account works for E-Math revision and Higher Education. Save a school or course on the cut-off explorer or the pathway matcher, then return here.</p>
           <div id="he-saved-list"></div>
         </section>
 
@@ -150,7 +168,7 @@
       </main>
       <footer data-bridging-site-footer></footer>
     </div>
-    <script src="/brand/site-chrome.js" defer></script>
-    <script src="/he-auth.js" defer></script>
+    <script src="/brand/site-chrome.js?v=authfix4" defer></script>
+    <script src="/he-auth.js?v=3" defer></script>
   </body>
 </html>

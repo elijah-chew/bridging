@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" class="cutoffs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="/bridging-tab-title.js?v=3" defer></script>
+    <title>Polytechnic Cut-off Points 2026 | Bridging</title>
+    <link rel="icon" href="/favicon.ico?v=8" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/favicon.png?v=8" sizes="64x64" />
+    <meta
+      name="title"
+      content="Polytechnic Cut-off Points 2026 | Bridging"
+    />
+    <meta
+      name="description"
+      content="Polytechnic cut-off points 2026 for Singapore courses. Compare JAE ELR2B2 net aggregates from 2014 to 2026."
+    />
+    <link rel="canonical" href="https://mybridging.com/poly-cut-off-points" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:title" content="Polytechnic Cut-off Points 2026 | Bridging" />
+    <meta
+      property="og:description"
+      content="Polytechnic cut-off points 2026, with JAE ELR2B2 history from 2014 to 2026."
+    />
+    <meta property="og:url" content="https://mybridging.com/poly-cut-off-points" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bridging" />
+    <meta property="og:image" content="https://mybridging.com/favicon.png" />
+    <meta property="og:image:alt" content="Bridging" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="1024" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Polytechnic Cut-off Points 2026 | Bridging" />
+    <meta
+      name="twitter:description"
+      content="Search polytechnic cut-off points 2026 and ELR2B2 posting scores by course."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@1,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/brand/pages.css?v=5" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        "name": "Polytechnic Cut-off Points 2026",
+        "url": "https://mybridging.com/poly-cut-off-points",
+        "description": "MOE Joint Admissions Exercise net cut-off points for Singapore polytechnic courses using ELR2B2.",
+        "creator": { "@type": "Organization", "name": "Bridging", "url": "https://mybridging.com/" },
+        "spatialCoverage": "Singapore",
+        "license": "https://data.gov.sg/open-data-licence"
+      }
+    </script>
+  </head>
+  <body data-kind="poly">
+    <div class="topbar">
+      <div class="wrap">
+        <nav class="nav nav-he" aria-label="Primary">
+          <a class="nav-brand" href="/" aria-label="Bridging home">
+            <img src="/brand/bridging-logo-full.png" alt="bridging" width="184" height="30" />
+          </a>
+          <div class="nav-links">
+            <a href="/higher-education">Higher Education</a>
+            <a href="/l1r5-calculator">Calculator</a>
+            <a href="/cut-off-points">Cut-off points</a>
+            <a href="/pathway-matcher">Pathway matcher</a>
+            <a href="/today">Daily question</a>
+            <a href="/about">About</a>
+            <a class="nav-practice" href="/dashboard">E-Math practice</a>
+          </div>
+          <div class="nav-auth">
+            <a class="nav-cta ghost" href="/login?redirect=/poly-cut-off-points">Sign in</a>
+            <a class="nav-cta" href="/signup?redirect=/poly-cut-off-points">Sign up</a>
+          </div>
+        </nav>
+      </div>
+    </div>
+    <div class="wrap wrap-wide">
+      <main>
+        <section class="hero">
+          <span class="eyebrow">Polytechnic cut-off points · 2014–2026</span>
+          <h1>Polytechnic cut-off points<br />for 2026 <em>JAE</em></h1>
+          <p class="lede">MOE Joint Admissions Exercise net aggregates for Singapore polytechnic courses from 2014 to 2026. Polytechnic figures are ELR2B2. Lower is more competitive.</p>
+          <p class="related-links"><a href="/cut-off-points">All JAE cut-off points</a> · <a href="/jc-cut-off-points">JC cut-off points 2026</a> · <a href="/ite-cut-off-points">ITE cut-off points</a></p>
+        </section>
+
+        <section class="panel">
+          <div class="toolbar filters">
+            <div class="field grow-field">
+              <label for="q">Search</label>
+              <input class="search" id="q" type="search" placeholder="School, course, or code" />
+            </div>
+            <div class="field">
+              <label for="kind">Pathway</label>
+              <select id="kind">
+                <option value="all">All</option>
+                <option value="jc">JC / MI / IP JC</option>
+                <option value="poly">Polytechnic</option>
+                <option value="ite">ITE</option>
+              </select>
+            </div>
+            <div class="field interest-field">
+              <label for="interest">Interest</label>
+              <select id="interest">
+                <option value="">Any interest</option>
+              </select>
+            </div>
+            <div class="field grow-field">
+              <label for="school">School</label>
+              <select id="school">
+                <option value="">All schools</option>
+              </select>
+            </div>
+            <button type="button" class="ghost" id="expand-years" aria-pressed="false">
+              Show 2014–2022
+            </button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <p id="count" class="meta count"></p>
+          <div class="table-wrap">
+            <table>
+              <thead id="head"></thead>
+              <tbody id="body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <p class="disclaimer">
+          JC 2014–2026 compiled from published JAE L1R5 tables. Polytechnic 2026 ranges from MOE
+          JAE course lists; Nanyang Polytechnic 2014–2026 and Ngee Ann Polytechnic selected years
+          from data.gov.sg. ITE lists 2026 JAE Higher Nitec net aggregates where published. Figures
+          are a guide only. Posting depends on that year’s applicants and your choice order.
+          Sources: MOE JAE, data.gov.sg (NYP, NP).
+        </p>
+      </main>
+      <footer data-bridging-site-footer></footer>
+    </div>
+    <script src="/brand/site-chrome.js?v=authfix4" defer></script>
+    <script src="/he-auth.js?v=3" defer></script>
+    <script src="/he-interests.js?v=1" defer></script>
+    <script src="/cut-off-points/explorer.js?v=3" defer></script>
+  </body>
+</html>

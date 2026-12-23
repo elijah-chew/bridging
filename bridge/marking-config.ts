@@ -1,10 +1,13 @@
 /**
  * Infer marking questionType from model answer when metadata.marking.questionType is absent.
  */
+const WEAK_TYPES = new Set(['', 'open', 'open-ended', 'openended', 'unknown', 'auto']);
+
 export function inferQuestionType(modelAnswer: string, metadata?: Record<string, unknown>): string {
   const marking = metadata?.marking as Record<string, unknown> | undefined;
-  if (marking?.questionType && typeof marking.questionType === 'string') {
-    return marking.questionType;
+  const markedType = marking?.questionType;
+  if (typeof markedType === 'string' && !WEAK_TYPES.has(markedType.toLowerCase())) {
+    return markedType;
   }
 
   const s = String(modelAnswer || '').trim();

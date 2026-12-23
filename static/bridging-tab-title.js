@@ -8,8 +8,14 @@
     '/login': 'Sign in | Bridging',
     '/privacy': 'Privacy Policy | Bridging',
     '/terms': 'Terms of Service | Bridging',
-    '/l1r5-calculator': 'L1R5 Calculator for JC, Poly and ITE | Bridging',
-    '/cut-off-points': 'JAE Cut-off Points for JC, Poly and ITE | Bridging',
+    '/l1r5-calculator': 'L1R5 Calculator | Bridging',
+    '/l1r4-calculator': 'L1R4 Calculator | Bridging',
+    '/elr2b2-calculator': 'ELR2B2 Calculator | Bridging',
+    '/cut-off-points': 'JAE Cut-off Points 2026 for JC, Poly and ITE | Bridging',
+    '/jc-cut-off-points': 'JC Cut-off Points 2026 | Bridging',
+    '/poly-cut-off-points': 'Polytechnic Cut-off Points 2026 | Bridging',
+    '/ite-cut-off-points': 'ITE Cut-off Points 2026 | Bridging',
+    '/pathway-matcher': 'Pathway Matcher for JC, Poly and ITE | Bridging',
     '/about': 'About Bridging | Free O-Level E-Math Practice',
     '/elijah-chew': 'About Bridging | Free O-Level E-Math Practice',
     '/today': 'Daily O-Level E-Math Question | Bridging',
@@ -32,6 +38,7 @@
   }
 
   notify();
+
 
   var titleEl = document.querySelector('title');
   if (titleEl) {
@@ -72,13 +79,15 @@
 
   function hardGo(next, replace) {
     var dest = next.pathname + next.search + next.hash;
+    var skipped = false;
     try {
       var stamp = sessionStorage.getItem('bridging-hard-nav') || '';
       var now = Date.now();
       var parts = stamp.split('|');
-      if (parts[0] === dest && now - Number(parts[1]) < 2500) return;
-      sessionStorage.setItem('bridging-hard-nav', dest + '|' + now);
+      if (parts[0] === dest && now - Number(parts[1]) < 2500) skipped = true;
+      if (!skipped) sessionStorage.setItem('bridging-hard-nav', dest + '|' + now);
     } catch (e) {}
+    if (skipped) return;
     if (replace) location.replace(dest);
     else location.assign(dest);
   }

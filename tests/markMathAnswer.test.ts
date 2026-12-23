@@ -114,4 +114,14 @@ describe('markMathAnswer', () => {
       })
     ).toMatchObject({ isCorrect: false, status: 'incorrect' });
   });
+
+  it('treats caret exponents and unicode superscripts as the same', () => {
+    expect(
+      markMathAnswer({
+        studentAnswer: '3ab^6',
+        expectedAnswer: '3ab⁶',
+        questionType: 'expression',
+      })
+    ).toMatchObject({ isCorrect: true, status: 'correct' });
+  });
 });

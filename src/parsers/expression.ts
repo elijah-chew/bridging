@@ -2,7 +2,7 @@ import nerdamer from 'nerdamer';
 import 'nerdamer/Algebra.js';
 import 'nerdamer/Calculus.js';
 import { math } from './rational.js';
-import { collapseSpacesInMath, normalizeBasicText } from '../normalizers/text.js';
+import { collapseSpacesInMath, normalizeBasicText, splitValueAndUnit } from '../normalizers/text.js';
 
 const IMPLICIT_MULTIPLICATION = [
   [/(\d)([a-zA-Z(])/g, '$1*$2'],
@@ -11,8 +11,10 @@ const IMPLICIT_MULTIPLICATION = [
 ];
 
 export function prepareExpression(input: string): string {
-  let s = normalizeBasicText(input);
+  const split = splitValueAndUnit(input);
+  let s = split.unit ? split.value : normalizeBasicText(input);
   s = s.replace(/\*\*/g, '^');
+  s = s.replace(/(-?\d+(?:\.\d+)?)\s*[xX*]\s*10\s*\^\s*([+-]?\d+)/g, '$1*10^$2');
   for (const [pattern, replacement] of IMPLICIT_MULTIPLICATION) {
     s = s.replace(pattern, replacement as string);
   }
@@ -50,13 +52,15 @@ function numericSampleEqual(a: string, b: string): boolean {
   try {
     const exprA = nerdamer(prepareExpression(a));
     const exprB = nerdamer(prepareExpression(b));
+    let compared = 0;
     for (const x of samples) {
       const valA = Number(exprA.evaluate({ x }).text());
       const valB = Number(exprB.evaluate({ x }).text());
       if (!Number.isFinite(valA) || !Number.isFinite(valB)) continue;
+      compared += 1;
       if (Math.abs(valA - valB) > 1e-9) return false;
     }
-    return true;
+    return compared > 0;
   } catch {
     return false;
   }

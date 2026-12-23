@@ -14,13 +14,14 @@ function series(valuesNewestFirst) {
 }
 
 function jc(institution, stream, values, code) {
+  const ib = stream === "International Baccalaureate";
   return {
     kind: "jc",
     institution,
     course: stream,
-    stream,
+    stream: ib ? "IB" : stream,
     code: code || "",
-    aggregate: stream === "IB" ? "IB" : stream.includes("MI") || institution.includes("Millennia") ? "L1R4" : "L1R5",
+    aggregate: stream.includes("MI") || institution.includes("Millennia") ? "L1R4" : "L1R5",
     cop: series(values),
   };
 }
@@ -61,8 +62,8 @@ const JC = [
   jc("Jurong Pioneer Junior College", "Science", [14, 14, 14, 14, 14, 15, 15, 15, null, null, null, null, null]),
   jc("Yishun Innova Junior College", "Science", [18, 20, 20, 19, 19, 20, 20, 19, null, null, null, null, null]),
   jc("Millennia Institute", "Science / L1R4", [20, 17, null, 17, 18, 18, 20, 20, 17, 20, 17, 18, 18]),
-  jc("Anglo-Chinese School (Independent)", "Science", [5, null, null, null, null, null, null, null, null, null, 5, null, null]),
-  jc("St. Joseph's Institution", "IB", [6, null, null, null, null, null, null, null, null, null, 6, null, null], "IB"),
+  jc("Anglo-Chinese School (Independent)", "International Baccalaureate", [5, 5, 4, 5, 5, 5, 5, 5, 6, 5, 5, 5, 5], "51I"),
+  jc("St. Joseph's Institution", "International Baccalaureate", [6, 6, 6, 7, 7, 8, 7, 7, 8, 7, 6, 6, 7], "52I"),
 ];
 
 const POLY_2026 = [
@@ -312,7 +313,9 @@ function upsertPoly(map, code, institution, course, aggregate, year, cop) {
   }
   const row = map.get(key);
   if (course) row.course = course;
-  if (aggregate) row.aggregate = aggregate;
+  // Historical feeds only say "ELR2B2"; keep the A to D type from the MOE course list when we have it.
+  const typed = /^ELR2B2-[A-D]$/.test(row.aggregate || "");
+  if (aggregate && !(typed && aggregate === "ELR2B2")) row.aggregate = aggregate;
   if (cop != null && !Number.isNaN(cop)) row.cop[year] = cop;
 }
 

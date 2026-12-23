@@ -1,8 +1,11 @@
 /* Landing-page aesthetic for the E-Math app pages. Pure styling: it tags
    existing elements by how they look and restyles them with CSS. */
 (function appTheme() {
-  var path = (location.pathname || "/").replace(/\/+$/, "") || "/";
-  if (!/^\/(dashboard|notes|topics|practice|analytics|account)(\/|$)/.test(path)) return;
+  function currentPath() {
+    return (location.pathname || "/").replace(/\/+$/, "") || "/";
+  }
+  var path = currentPath();
+  var APP = /^\/(dashboard|notes|topics|practice|analytics|account|admin)(\/|$)/;
 
   var INK = "#0a0a0a";
   var css =
@@ -21,7 +24,7 @@
     "html.bl-app h3,html.bl-app h4{font-weight:600!important}" +
     "html.bl-app [data-bl=hero]{font:600 clamp(28px,3vw,38px)/1.08 Inter,sans-serif!important;letter-spacing:-.05em!important;color:" + INK + "!important}" +
     "html.bl-app [data-bl=hero] em{font-family:'Source Serif 4',Georgia,serif;font-style:italic;font-weight:600;letter-spacing:-.05em;color:" + INK + "}" +
-    "html.bl-app [data-bl=stat]{font-weight:600!important;letter-spacing:-.045em!important;line-height:1.05!important}" +
+    "html.bl-app [data-bl=stat]{font-weight:500!important;letter-spacing:-.03em!important;line-height:1.05!important}" +
     "html.bl-app [data-bl=stat].ink{color:" + INK + "!important}" +
     "html.bl-app [data-bl=label]{color:#94a3b8!important;font:600 11px/1.4 Inter,sans-serif!important;letter-spacing:.08em!important;text-transform:uppercase}" +
     "html.bl-app [data-bl=muted]{color:#6b6b6b!important}" +
@@ -78,7 +81,6 @@
     "html.bl-app #app{position:relative;z-index:1}" +
     "a.bridging-he-side{border-radius:14px!important}";
 
-  document.documentElement.classList.add("bl-app");
   var style = document.createElement("style");
   style.id = "bl-app-theme";
   style.textContent = css;
@@ -297,14 +299,49 @@
     paintNav();
     fixTitle();
   }
+  var observer = null;
+  var scanning = false;
+  function watch() {
+    if (!observer || scanning) return;
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+  }
+  function ensureAppClass() {
+    var root = document.documentElement;
+    if (!root.classList.contains("bl-app")) root.classList.add("bl-app");
+  }
   function schedule() {
+    path = currentPath();
+    if (!APP.test(path) || scanning) return;
+    ensureAppClass();
     if (queued) return;
     queued = true;
     setTimeout(scan, 120);
   }
 
-  schedule();
-  new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "style"] });
+  function syncRoute() {
+    path = currentPath();
+    var on = APP.test(path);
+    var root = document.documentElement;
+    if (root.classList.contains("bl-app") !== on) root.classList.toggle("bl-app", on);
+    if (on) schedule();
+  }
+
+  var rawScan = scan;
+  scan = function () {
+    if (scanning) return;
+    scanning = true;
+    if (observer) observer.disconnect();
+    try { rawScan(); }
+    finally {
+      scanning = false;
+      watch();
+    }
+  };
+
+  syncRoute();
+  window.addEventListener("bridging:route", syncRoute);
+  observer = new MutationObserver(schedule);
+  watch();
   document.addEventListener("click", function () { setTimeout(schedule, 60); }, true);
   window.addEventListener("resize", function () {
     document.querySelectorAll('[data-bl="side"],[data-bl="main"],[data-bl="topbar"],[data-bl="tabbar"],[data-bl="tab"],[data-bl="navlink"]').forEach(function (el) {

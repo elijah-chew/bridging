@@ -159,6 +159,40 @@ export async function loadView(req: VercelRequest, viewId: string) {
     }
     return out;
   });
+  if (view.table === 'user_settings' && session) {
+    let profile: Record<string, unknown> | null = null;
+    try {
+      const result = await bridgingServiceClient()
+        .from('profiles')
+        .select('full_name,school,level,exam_track,avatar_url')
+        .eq('id', session.user.id)
+        .maybeSingle();
+      profile = (result.data as Record<string, unknown> | null) ?? null;
+    } catch {
+      profile = null;
+    }
+    if (profile) {
+      if (!rows.length) {
+        rows.push(
+          presentRow({
+            user_id: session.user.id,
+            full_name: profile.full_name,
+            school: profile.school,
+            level: profile.level,
+            exam_track: profile.exam_track,
+            avatar_url: profile.avatar_url,
+          }),
+        );
+      } else {
+        const row = rows[0];
+        if (!row.full_name && profile.full_name) row.full_name = profile.full_name;
+        if (!row.school && profile.school) row.school = profile.school;
+        if (!row.level && profile.level) row.level = profile.level;
+        if (!row.exam_track && profile.exam_track) row.exam_track = profile.exam_track;
+        if (!row.avatar_url && profile.avatar_url) row.avatar_url = profile.avatar_url;
+      }
+    }
+  }
   const offset = Number(req.query.offset ?? 0) || 0;
   const requested = Number(req.query.limit ?? 0) || 0;
   const page = requested > 0 ? rows.slice(offset, offset + requested) : rows.slice(offset);

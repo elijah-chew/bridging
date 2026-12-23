@@ -1,18 +1,19 @@
 /* Pin a Higher Education link at the bottom of the E-Math sidebar. */
 (function emathSidebar() {
   var app = /^\/(dashboard|practice|notes|topics|account|analytics|admin)(\/|$)/;
-  if (!app.test(location.pathname)) return;
 
-  try {
-    var bounce = sessionStorage.getItem("bridging_redirect");
-    if (bounce && bounce.charAt(0) === "/" && bounce.indexOf("//") === -1) {
-      sessionStorage.removeItem("bridging_redirect");
-      if (bounce !== location.pathname + location.search) {
-        location.replace(bounce);
-        return;
+  if (app.test(location.pathname)) {
+    try {
+      var bounce = sessionStorage.getItem("bridging_redirect");
+      if (bounce && bounce.charAt(0) === "/" && bounce.indexOf("//") === -1) {
+        sessionStorage.removeItem("bridging_redirect");
+        if (bounce !== location.pathname + location.search) {
+          location.replace(bounce);
+          return;
+        }
       }
-    }
-  } catch (e) {}
+    } catch (e) {}
+  }
 
   var CSS_ID = "bridging-he-side-css";
   if (!document.getElementById(CSS_ID)) {
@@ -61,10 +62,16 @@
     return true;
   }
 
-  if (inject()) return;
-  var obs = new MutationObserver(function () {
-    if (inject()) obs.disconnect();
-  });
-  obs.observe(document.documentElement, { childList: true, subtree: true });
-  setTimeout(function () { obs.disconnect(); inject(); }, 15000);
+  function tick() {
+    if (!app.test(location.pathname)) {
+      var old = document.querySelector("a.bridging-he-side");
+      if (old) old.remove();
+      return;
+    }
+    inject();
+  }
+
+  tick();
+  new MutationObserver(tick).observe(document.documentElement, { childList: true, subtree: true });
+  window.addEventListener("bridging:route", tick);
 })();

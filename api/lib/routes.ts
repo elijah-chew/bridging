@@ -1,7 +1,9 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { handleAdminAnalytics, requireAdmin } from './admin-analytics.js';
+import { runMark } from '../practice/mark.js';
 import {
   bridgingClient,
+  bridgingServiceClient,
   currentUser,
   loadView,
   presentRow,
@@ -10,6 +12,15 @@ import {
   sendJson,
   tablePayload,
 } from './bridging.js';
+
+function workflowBody(req: VercelRequest): Record<string, unknown> {
+  const body = readBody(req);
+  const nested = body.parameters;
+  if (nested && typeof nested === 'object' && !Array.isArray(nested)) {
+    return { ...body, ...(nested as Record<string, unknown>) };
+  }
+  return body;
+}
 
 const SETTINGS_FIELDS = [
   'full_name',
@@ -33,7 +44,7 @@ async function saveAttempt(req: VercelRequest, res: VercelResponse): Promise<voi
     sendJson(res, 401, { error: 'Sign in required' });
     return;
   }
-  const row = tablePayload(readBody(req), 'attempts');
+  const row = tablePayload(workflowBody(req), 'attempts');
   const db = bridgingClient(session.token);
   const { data, error } = await db
     .from('attempts')
@@ -64,7 +75,7 @@ async function saveSettings(req: VercelRequest, res: VercelResponse): Promise<vo
     sendJson(res, 401, { error: 'Sign in required' });
     return;
   }
-  const incoming = tablePayload(readBody(req), 'user_settings');
+  const incoming = tablePayload(workflowBody(req), 'user_settings');
   const patch: Record<string, unknown> = { user_id: session.user.id, updated_at: new Date().toISOString() };
   for (const field of SETTINGS_FIELDS) {
     if (incoming[field] !== undefined) patch[field] = incoming[field];
@@ -74,6 +85,15 @@ async function saveSettings(req: VercelRequest, res: VercelResponse): Promise<vo
   if (error) {
     sendJson(res, 400, { error: error.message });
     return;
+  }
+  const profilePatch: Record<string, unknown> = { updated_at: new Date().toISOString() };
+  for (const field of ['full_name', 'school', 'level', 'exam_track', 'avatar_url', 'preferred_difficulty', 'priority_topics', 'daily_question_goal', 'past_exam_results'] as const) {
+    if (patch[field] !== undefined) profilePatch[field] = patch[field];
+  }
+  try {
+    await bridgingServiceClient().from('profiles').update(profilePatch).eq('id', session.user.id);
+  } catch {
+    /* profile mirror is best-effort */
   }
   sendJson(res, 200, presentRow((data ?? patch) as Record<string, unknown>));
 }
@@ -86,13 +106,39 @@ async function ensureSettings(req: VercelRequest, res: VercelResponse): Promise<
   }
   const db = bridgingClient(session.token);
   const existing = await db.from('user_settings').select('*').eq('user_id', session.user.id).maybeSingle();
+  let profile: Record<string, unknown> | null = null;
+  try {
+    const result = await bridgingServiceClient()
+      .from('profiles')
+      .select('full_name,school,level,exam_track,avatar_url')
+      .eq('id', session.user.id)
+      .maybeSingle();
+    profile = (result.data as Record<string, unknown> | null) ?? null;
+  } catch {
+    profile = null;
+  }
   if (existing.data) {
-    sendJson(res, 200, presentRow(existing.data as Record<string, unknown>));
+    const row = { ...(existing.data as Record<string, unknown>) };
+    const patch: Record<string, unknown> = {};
+    if (!row.full_name && profile?.full_name) patch.full_name = profile.full_name;
+    if (!row.school && profile?.school) patch.school = profile.school;
+    if (!row.level && profile?.level) patch.level = profile.level;
+    if (!row.exam_track && profile?.exam_track) patch.exam_track = profile.exam_track;
+    if (Object.keys(patch).length) {
+      const updated = await db.from('user_settings').update(patch).eq('user_id', session.user.id).select('*').maybeSingle();
+      sendJson(res, 200, presentRow((updated.data ?? { ...row, ...patch }) as Record<string, unknown>));
+      return;
+    }
+    sendJson(res, 200, presentRow(row));
     return;
   }
   const created = {
     user_id: session.user.id,
-    full_name: String(session.user.user_metadata?.name ?? session.user.email ?? ''),
+    full_name: String(profile?.full_name || session.user.user_metadata?.name || session.user.user_metadata?.full_name || session.user.email || ''),
+    school: profile?.school ?? null,
+    level: profile?.level ?? 'Sec 4',
+    exam_track: profile?.exam_track ?? 'E-Math only',
+    avatar_url: profile?.avatar_url ?? null,
     notification_daily_reminder: true,
     notification_streak_alert: true,
     notification_announcements: true,
@@ -219,7 +265,7 @@ async function saveMock(req: VercelRequest, res: VercelResponse): Promise<void> 
     sendJson(res, 401, { error: 'Sign in required' });
     return;
   }
-  const row = tablePayload(readBody(req), 'mock_tests');
+  const row = tablePayload(workflowBody(req), 'mock_tests');
   const { data, error } = await bridgingClient(session.token)
     .from('mock_tests')
     .insert({
@@ -242,7 +288,7 @@ async function saveMock(req: VercelRequest, res: VercelResponse): Promise<void> 
 }
 
 async function recordEvent(req: VercelRequest, res: VercelResponse): Promise<void> {
-  const body = readBody(req);
+  const body = workflowBody(req);
   const session = await currentUser(req);
   const topicId = String(body.topicId ?? body.topic_id ?? '').trim();
   const noteId = String(body.noteId ?? body.note_id ?? '').trim();
@@ -284,6 +330,49 @@ export async function handleBridge(req: VercelRequest, res: VercelResponse): Pro
     if (kind === 'workflow') {
       if (id.startsWith('350350b2')) {
         await saveAttempt(req, res);
+        return;
+      }
+      if (id.startsWith('baabb281')) {
+        const body = workflowBody(req);
+        const session = await currentUser(req);
+        const result = await runMark(
+          String(body.questionId ?? body.question_id ?? ''),
+          String(body.studentAnswer ?? body.student_answer ?? ''),
+          session ? `Bearer ${session.token}` : req.headers.authorization,
+        );
+        sendJson(res, result.status, result.body);
+        return;
+      }
+      if (id.startsWith('9ffc7752')) {
+        await ensureSettings(req, res);
+        return;
+      }
+      if (id.startsWith('3f1554a7')) {
+        await saveSettings(req, res);
+        return;
+      }
+      if (id.startsWith('2dd96558')) {
+        await resetProgress(req, res);
+        return;
+      }
+      if (id.startsWith('53442c61')) {
+        await deleteAccount(req, res);
+        return;
+      }
+      if (id.startsWith('c2024413')) {
+        await recordEvent(req, res);
+        return;
+      }
+      if (id.startsWith('37acf89a')) {
+        await saveMock(req, res);
+        return;
+      }
+      if (id.startsWith('76a75cf3')) {
+        if (!(await requireAdmin(req))) {
+          sendJson(res, 403, { error: 'Admin access required' });
+          return;
+        }
+        sendJson(res, 200, await handleAdminAnalytics(req));
         return;
       }
       sendJson(res, 200, { ok: true });
