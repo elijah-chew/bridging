@@ -65,6 +65,22 @@
     { "source": "/elijah-chew/", "destination": "/elijah-chew/index.html" },
     { "source": "/higher-education", "destination": "/higher-education/index.html" },
     { "source": "/higher-education/", "destination": "/higher-education/index.html" },
+    { "source": "/higher-education/jc/:slug", "destination": "/higher-education/jc/:slug/index.html" },
+    { "source": "/higher-education/jc/:slug/", "destination": "/higher-education/jc/:slug/index.html" },
+    { "source": "/higher-education/poly/course/:slug", "destination": "/higher-education/poly/course/:slug/index.html" },
+    { "source": "/higher-education/poly/course/:slug/", "destination": "/higher-education/poly/course/:slug/index.html" },
+    { "source": "/higher-education/poly/:slug", "destination": "/higher-education/poly/:slug/index.html" },
+    { "source": "/higher-education/poly/:slug/", "destination": "/higher-education/poly/:slug/index.html" },
+    { "source": "/higher-education/l1r4-2028-jc-admission", "destination": "/higher-education/l1r4-2028-jc-admission/index.html" },
+    { "source": "/higher-education/l1r4-2028-jc-admission/", "destination": "/higher-education/l1r4-2028-jc-admission/index.html" },
+    { "source": "/higher-education/elmab3-pfp-calculator", "destination": "/higher-education/elmab3-pfp-calculator/index.html" },
+    { "source": "/higher-education/elmab3-pfp-calculator/", "destination": "/higher-education/elmab3-pfp-calculator/index.html" },
+    { "source": "/e-math/k310", "destination": "/e-math/k310/index.html" },
+    { "source": "/e-math/k310/", "destination": "/e-math/k310/index.html" },
+    { "source": "/e-math/k310/:topic", "destination": "/e-math/k310/:topic/index.html" },
+    { "source": "/e-math/k310/:topic/", "destination": "/e-math/k310/:topic/index.html" },
+    { "source": "/questions/:slug", "destination": "/questions/:slug/index.html" },
+    { "source": "/questions/:slug/", "destination": "/questions/:slug/index.html" },
     { "source": "/l1r5-calculator", "destination": "/l1r5-calculator/index.html" },
     { "source": "/l1r5-calculator/", "destination": "/l1r5-calculator/index.html" },
     { "source": "/l1r4-calculator", "destination": "/l1r4-calculator/index.html" },
@@ -97,7 +113,7 @@
     { "source": "/account/", "destination": "/account/index.html" },
     { "source": "/admin", "destination": "/admin/index.html" },
     { "source": "/admin/", "destination": "/admin/index.html" },
-    { "source": "/((?!api/|today|diagnostic|elijah-chew|higher-education|l1r5-calculator|l1r4-calculator|elr2b2-calculator|cut-off-points|jc-cut-off-points|poly-cut-off-points|ite-cut-off-points|pathway-matcher|home-mobile\\.css).*)", "destination": "/index.html" }
+    { "source": "/((?!api/|today|diagnostic|elijah-chew|higher-education|e-math|questions|l1r5-calculator|l1r4-calculator|elr2b2-calculator|cut-off-points|jc-cut-off-points|poly-cut-off-points|ite-cut-off-points|pathway-matcher|home-mobile\\.css).*)", "destination": "/index.html" }
   ],
   "headers": [
     {

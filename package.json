@@ -18,7 +18,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "demo": "tsx api/server.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "generate:seo": "node scripts/generate-seo-pages.mjs"
   },
   "keywords": [
     "math",

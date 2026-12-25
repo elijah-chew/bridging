@@ -1,0 +1,296 @@
+{
+  "jc": [
+    {
+      "href": "/higher-education/jc/anderson-serangoon-junior-college-arts",
+      "label": "Anderson Serangoon Junior College Arts"
+    },
+    {
+      "href": "/higher-education/jc/anderson-serangoon-junior-college-science",
+      "label": "Anderson Serangoon Junior College Science"
+    },
+    {
+      "href": "/higher-education/jc/anglo-chinese-junior-college-arts",
+      "label": "Anglo-Chinese Junior College Arts"
+    },
+    {
+      "href": "/higher-education/jc/anglo-chinese-junior-college-science",
+      "label": "Anglo-Chinese Junior College Science"
+    },
+    {
+      "href": "/higher-education/jc/anglo-chinese-school-independent-ib",
+      "label": "Anglo-Chinese School (Independent) IB"
+    },
+    {
+      "href": "/higher-education/jc/catholic-junior-college-arts",
+      "label": "Catholic Junior College Arts"
+    },
+    {
+      "href": "/higher-education/jc/catholic-junior-college-science",
+      "label": "Catholic Junior College Science"
+    },
+    {
+      "href": "/higher-education/jc/dunman-high-school-arts",
+      "label": "Dunman High School Arts"
+    },
+    {
+      "href": "/higher-education/jc/dunman-high-school-science",
+      "label": "Dunman High School Science"
+    },
+    {
+      "href": "/higher-education/jc/eunoia-junior-college-arts",
+      "label": "Eunoia Junior College Arts"
+    },
+    {
+      "href": "/higher-education/jc/eunoia-junior-college-science",
+      "label": "Eunoia Junior College Science"
+    },
+    {
+      "href": "/higher-education/jc/hwa-chong-institution-arts",
+      "label": "Hwa Chong Institution Arts"
+    },
+    {
+      "href": "/higher-education/jc/hwa-chong-institution-science",
+      "label": "Hwa Chong Institution Science"
+    },
+    {
+      "href": "/higher-education/jc/jurong-pioneer-junior-college-arts",
+      "label": "Jurong Pioneer Junior College Arts"
+    },
+    {
+      "href": "/higher-education/jc/jurong-pioneer-junior-college-science",
+      "label": "Jurong Pioneer Junior College Science"
+    },
+    {
+      "href": "/higher-education/jc/millennia-institute-arts-l1r4",
+      "label": "Millennia Institute Arts / L1R4"
+    },
+    {
+      "href": "/higher-education/jc/millennia-institute-science-l1r4",
+      "label": "Millennia Institute Science / L1R4"
+    },
+    {
+      "href": "/higher-education/jc/nanyang-junior-college-arts",
+      "label": "Nanyang Junior College Arts"
+    },
+    {
+      "href": "/higher-education/jc/nanyang-junior-college-science",
+      "label": "Nanyang Junior College Science"
+    },
+    {
+      "href": "/higher-education/jc/national-junior-college-arts",
+      "label": "National Junior College Arts"
+    },
+    {
+      "href": "/higher-education/jc/national-junior-college-science",
+      "label": "National Junior College Science"
+    },
+    {
+      "href": "/higher-education/jc/raffles-institution-arts",
+      "label": "Raffles Institution Arts"
+    },
+    {
+      "href": "/higher-education/jc/raffles-institution-science",
+      "label": "Raffles Institution Science"
+    },
+    {
+      "href": "/higher-education/jc/river-valley-high-school-arts",
+      "label": "River Valley High School Arts"
+    },
+    {
+      "href": "/higher-education/jc/river-valley-high-school-science",
+      "label": "River Valley High School Science"
+    },
+    {
+      "href": "/higher-education/jc/st-andrew-s-junior-college-arts",
+      "label": "St. Andrew's Junior College Arts"
+    },
+    {
+      "href": "/higher-education/jc/st-andrew-s-junior-college-science",
+      "label": "St. Andrew's Junior College Science"
+    },
+    {
+      "href": "/higher-education/jc/st-joseph-s-institution-ib",
+      "label": "St. Joseph's Institution IB"
+    },
+    {
+      "href": "/higher-education/jc/tampines-meridian-junior-college-arts",
+      "label": "Tampines Meridian Junior College Arts"
+    },
+    {
+      "href": "/higher-education/jc/tampines-meridian-junior-college-science",
+      "label": "Tampines Meridian Junior College Science"
+    },
+    {
+      "href": "/higher-education/jc/temasek-junior-college-arts",
+      "label": "Temasek Junior College Arts"
+    },
+    {
+      "href": "/higher-education/jc/temasek-junior-college-science",
+      "label": "Temasek Junior College Science"
+    },
+    {
+      "href": "/higher-education/jc/victoria-junior-college-arts",
+      "label": "Victoria Junior College Arts"
+    },
+    {
+      "href": "/higher-education/jc/victoria-junior-college-science",
+      "label": "Victoria Junior College Science"
+    },
+    {
+      "href": "/higher-education/jc/yishun-innova-junior-college-arts",
+      "label": "Yishun Innova Junior College Arts"
+    },
+    {
+      "href": "/higher-education/jc/yishun-innova-junior-college-science",
+      "label": "Yishun Innova Junior College Science"
+    }
+  ],
+  "poly": [
+    {
+      "href": "/higher-education/poly/nanyang-polytechnic",
+      "label": "Nanyang Polytechnic"
+    },
+    {
+      "href": "/higher-education/poly/ngee-ann-polytechnic",
+      "label": "Ngee Ann Polytechnic"
+    },
+    {
+      "href": "/higher-education/poly/republic-polytechnic",
+      "label": "Republic Polytechnic"
+    },
+    {
+      "href": "/higher-education/poly/singapore-polytechnic",
+      "label": "Singapore Polytechnic"
+    },
+    {
+      "href": "/higher-education/poly/temasek-polytechnic",
+      "label": "Temasek Polytechnic"
+    }
+  ],
+  "shared": [
+    {
+      "href": "/higher-education/poly/course/accountancy",
+      "label": "Accountancy"
+    },
+    {
+      "href": "/higher-education/poly/course/accountancy-and-finance",
+      "label": "Accountancy & Finance"
+    },
+    {
+      "href": "/higher-education/poly/course/aerospace-electronics",
+      "label": "Aerospace Electronics"
+    },
+    {
+      "href": "/higher-education/poly/course/aerospace-engineering",
+      "label": "Aerospace Engineering"
+    },
+    {
+      "href": "/higher-education/poly/course/applied-ai-and-analytics",
+      "label": "Applied Ai & Analytics"
+    },
+    {
+      "href": "/higher-education/poly/course/applied-chemistry",
+      "label": "Applied Chemistry"
+    },
+    {
+      "href": "/higher-education/poly/course/architecture",
+      "label": "Architecture"
+    },
+    {
+      "href": "/higher-education/poly/course/aviation-management",
+      "label": "Aviation Management"
+    },
+    {
+      "href": "/higher-education/poly/course/banking-and-finance",
+      "label": "Banking & Finance"
+    },
+    {
+      "href": "/higher-education/poly/course/biomedical-engineering",
+      "label": "Biomedical Engineering"
+    },
+    {
+      "href": "/higher-education/poly/course/biomedical-science",
+      "label": "Biomedical Science"
+    },
+    {
+      "href": "/higher-education/poly/course/business",
+      "label": "Business"
+    },
+    {
+      "href": "/higher-education/poly/course/common-business-programme",
+      "label": "Common Business Programme"
+    },
+    {
+      "href": "/higher-education/poly/course/common-engineering-programme",
+      "label": "Common Engineering Programme"
+    },
+    {
+      "href": "/higher-education/poly/course/common-ict-programme",
+      "label": "Common Ict Programme"
+    },
+    {
+      "href": "/higher-education/poly/course/common-science-programme",
+      "label": "Common Science Programme"
+    },
+    {
+      "href": "/higher-education/poly/course/computer-engineering",
+      "label": "Computer Engineering"
+    },
+    {
+      "href": "/higher-education/poly/course/cybersecurity-and-digital-forensics",
+      "label": "Cybersecurity & Digital Forensics"
+    },
+    {
+      "href": "/higher-education/poly/course/design",
+      "label": "Design"
+    },
+    {
+      "href": "/higher-education/poly/course/early-childhood-development-and-education",
+      "label": "Early Childhood Development & Education"
+    },
+    {
+      "href": "/higher-education/poly/course/electrical-and-electronic-engineering",
+      "label": "Electrical & Electronic Engineering"
+    },
+    {
+      "href": "/higher-education/poly/course/electronic-and-computer-engineering",
+      "label": "Electronic & Computer Engineering"
+    },
+    {
+      "href": "/higher-education/poly/course/hospitality-and-tourism-management",
+      "label": "Hospitality & Tourism Management"
+    },
+    {
+      "href": "/higher-education/poly/course/human-resource-management-with-psychology",
+      "label": "Human Resource Management With Psychology"
+    },
+    {
+      "href": "/higher-education/poly/course/information-technology",
+      "label": "Information Technology"
+    },
+    {
+      "href": "/higher-education/poly/course/marketing",
+      "label": "Marketing"
+    },
+    {
+      "href": "/higher-education/poly/course/mass-communication",
+      "label": "Mass Communication"
+    },
+    {
+      "href": "/higher-education/poly/course/mechanical-engineering",
+      "label": "Mechanical Engineering"
+    },
+    {
+      "href": "/higher-education/poly/course/nursing",
+      "label": "Nursing"
+    },
+    {
+      "href": "/higher-education/poly/course/optometry",
+      "label": "Optometry"
+    },
+    {
+      "href": "/higher-education/poly/course/pharmaceutical-science",
+      "label": "Pharmaceutical Science"
+    }
+  ]
+}

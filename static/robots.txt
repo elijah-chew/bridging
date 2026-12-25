@@ -7,6 +7,11 @@ Allow: /privacy
 Allow: /terms
 Allow: /elijah-chew
 Allow: /higher-education
+Allow: /higher-education/
+Allow: /e-math
+Allow: /e-math/
+Allow: /questions
+Allow: /questions/
 Allow: /l1r5-calculator
 Allow: /l1r4-calculator
 Allow: /elr2b2-calculator

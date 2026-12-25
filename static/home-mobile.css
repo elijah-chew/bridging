@@ -155,3 +155,10 @@
 [data-ww-uid="66bca162-a889-4bc4-b2b1-19da4be060b3"] {
   border-radius: 9999px !important;
 }
+
+/* Mock dashboard figures use the same face as the real dashboard stats. */
+.ww-e-dJF .ww-e-d24,
+.ww-e-dJF .ww-e-d22 {
+  font-family: helvetica, serif !important;
+  font-weight: 500 !important;
+}

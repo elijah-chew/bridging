@@ -1,0 +1,21 @@
+.seo-links {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--body);
+  line-height: 1.7;
+}
+.seo-links a { color: var(--blue-deep); text-decoration: none; }
+.seo-links a:hover { text-decoration: underline; }
+.worked { margin: 12px 0 0; padding-left: 0; list-style: none; }
+.worked li { margin: 0 0 8px; color: var(--ink); }
+.worked .mark {
+  display: inline-block;
+  min-width: 28px;
+  margin-right: 8px;
+  color: var(--blue-deep);
+  font-weight: 600;
+}
+.prompt { white-space: pre-wrap; color: var(--ink); font-size: 18px; line-height: 1.5; }
+details { margin-top: 14px; }
+details summary { cursor: pointer; color: var(--blue-deep); }
+.hub-grid { display: grid; gap: 10px; }

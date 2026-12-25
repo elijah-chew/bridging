@@ -30,7 +30,12 @@
   }
 
   function apply() {
-    var wanted = TITLES[path()] || TAB;
+    var p = path();
+    var wanted = TITLES[p];
+    if (!wanted) {
+      if (/^\/higher-education\/.+/.test(p) || /^\/e-math(\/|$)/.test(p) || /^\/questions(\/|$)/.test(p)) return;
+      wanted = TAB;
+    }
     if (document.title !== wanted) document.title = wanted;
   }
 
