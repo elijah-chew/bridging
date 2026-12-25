@@ -194,7 +194,7 @@
       '<h3>Start from your <em>real</em> baseline.</h3>' +
       '<p>Ten questions across Number, Algebra, Geometry and Statistics. Your answers set a predicted grade and show which area to practise first.</p>' +
       '<ul><li>10 questions, about 15 minutes</li><li>Predicted grade, and where to practise first</li></ul>' +
-      '<a class="bl-btn bl-dx" href="/diagnostic">Take the diagnostic &rarr;</a>' +
+      '<a class="bl-btn bl-dx" href="/diagnostic">See your predicted grade &rarr;</a>' +
     '</div></div>' +
 
     /* step 2 */
@@ -251,7 +251,7 @@
     '<p class="bl-eyebrow">Get started</p>' +
     '<h2>Ready to bridge your <em>math gaps</em>?</h2>' +
     '<p class="bl-sub">Take the diagnostic, see your predicted grade, and start practising the topics that need it. Free for every Singapore student.</p>' +
-    '<div class="bl-actions"><a class="bl-btn" href="/diagnostic">Take the diagnostic &rarr;</a><a class="bl-btn ghost" href="/signup">Start revising free</a><a class="bl-btn ghost" href="/today">Try today&rsquo;s question</a></div>' +
+    '<div class="bl-actions"><a class="bl-btn" href="/diagnostic">See your predicted grade &rarr;</a><a class="bl-btn ghost" href="/signup">Start revising free</a><a class="bl-btn ghost" href="/today">Try today&rsquo;s question</a></div>' +
     '<div class="bl-fine"><span>No credit card</span><span>No locked features</span><span>SEAB 4052 E-Math</span></div>' +
     '</div></div>';
 
@@ -373,7 +373,7 @@
         ["About", "/about"],
         ["Sign in", "/login"],
         ["Start revising free", "/signup"],
-        ["Take the diagnostic", "/diagnostic"]
+        ["See your predicted grade", "/diagnostic"]
       ].forEach(function (item) {
         var link = document.createElement("a");
         link.href = item[1];
@@ -401,11 +401,17 @@
   function paintHeroDiagnostic() {
     if (!onHome()) return;
     var dash = document.querySelector('[data-ww-uid="da13b780-d543-49ed-9b6a-24dbd2a727e2"]');
-    if (!dash || !dash.parentElement || dash.parentElement.querySelector("a.bl-hero-dx")) return;
+    if (!dash || !dash.parentElement) return;
+    var existing = dash.parentElement.querySelector("a.bl-hero-dx");
+    if (existing) {
+      if (existing.textContent !== "See your predicted grade") existing.textContent = "See your predicted grade";
+      fitHeroDiagnostic(existing, dash);
+      return;
+    }
     var link = document.createElement("a");
     link.className = "bl-hero-dx";
     link.href = "/diagnostic";
-    link.textContent = "Take the diagnostic";
+    link.textContent = "See your predicted grade";
     dash.parentElement.insertBefore(link, dash.nextSibling);
     fitHeroDiagnostic(link, dash);
   }
@@ -415,8 +421,9 @@
     dash = dash || document.querySelector('[data-ww-uid="da13b780-d543-49ed-9b6a-24dbd2a727e2"]');
     if (!link || !dash) return;
     var width = Math.round(dash.getBoundingClientRect().width);
-    if (width > 40) link.style.width = width + "px";
-    link.style.boxSizing = "border-box";
+    if (link.style.width) link.style.width = "";
+    if (width > 40 && link.style.minWidth !== width + "px") link.style.minWidth = width + "px";
+    if (link.style.boxSizing !== "border-box") link.style.boxSizing = "border-box";
   }
 
   function paintSignedInCta() {

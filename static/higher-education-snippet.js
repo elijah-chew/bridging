@@ -17,6 +17,7 @@
     "#" + ID + " h2 em{font-family:'Source Serif 4',Georgia,serif;font-style:italic;font-weight:600}" +
     "#" + ID + " .he-sub{max-width:620px;margin:16px auto 0;text-align:center;font:400 17px/1.45 Inter,sans-serif;letter-spacing:-.02em;color:#6b6b6b}" +
     "#" + ID + " .he-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:44px 0 0}" +
+    "#" + ID + " .he-card.wide{grid-column:1/-1}" +
     "#" + ID + " .he-card{position:relative;display:flex;flex-direction:column;gap:12px;padding:28px 28px 26px;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:20px;box-shadow:0 8px 32px rgba(0,0,0,.04);text-decoration:none;color:inherit;overflow:hidden;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}" +
     "#" + ID + " .he-card:hover{transform:translateY(-3px);box-shadow:0 18px 48px rgba(15,23,42,.10);border-color:rgba(0,0,0,.12)}" +
     "#" + ID + " .he-card:after{content:'';position:absolute;right:-90px;top:-90px;width:220px;height:220px;border-radius:50%;background:rgba(59,130,246,.12);filter:blur(50px);opacity:0;transition:opacity .25s ease}" +
@@ -43,7 +44,7 @@
       '<div class="he-in">' +
       '<span class="he-label">Higher Education</span>' +
       '<h2 id="' + ID + '-title">Know where your grades <em>can take you</em>.</h2>' +
-      '<p class="he-sub">Free JAE tools for after O-Levels: work out your aggregate, then see how JCs, polytechnics, and ITE have actually posted over the last decade.</p>' +
+      '<p class="he-sub">Free JAE tools for after O-Levels: work out your aggregate, compare cut-off points, and match to JC, polytechnic, and ITE courses.</p>' +
       '<div class="he-grid">' +
       '<a class="he-card" href="/l1r5-calculator">' +
       '<span class="he-pill">Aggregate calculator</span>' +
@@ -56,6 +57,12 @@
       "<h3>JC, Polytechnic, and ITE Historical Cut off points</h3>" +
       "<p>Search by school or course and compare JAE net cut-offs year by year, grouped by institution, so you can see where your aggregate has landed before.</p>" +
       '<span class="he-cta">Explore cut-offs <span>→</span></span>' +
+      "</a>" +
+      '<a class="he-card wide" href="/pathway-matcher">' +
+      '<span class="he-pill">New · Pathway matcher</span>' +
+      "<h3>Find the JC, poly and ITE courses that fit you</h3>" +
+      "<p>Enter your grades, answer 12 quick questions about what you enjoy, and see courses ranked by interest and grouped as Likely, Possible or Reach against the latest cut-off points.</p>" +
+      '<span class="he-cta">Start matching <span>→</span></span>' +
       "</a>" +
       "</div>" +
       '<div class="he-all"><a href="/higher-education">See the Higher Education hub <span aria-hidden="true">→</span></a></div>' +
