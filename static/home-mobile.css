@@ -151,16 +151,6 @@
   }
 }
 
-/* Tablet widths are too narrow for the full landing nav, so use the same menu as phones. */
-@media (min-width: 768px) and (max-width: 980px) {
-  [data-ww-uid="8790fcfb-fab7-490f-96c7-0e3e9f9c5108"] {
-    display: none !important;
-  }
-  [data-ww-uid="93008146-d7b2-4194-82cc-3531e70bf7aa"] {
-    display: flex !important;
-  }
-}
-
 /* Homepage mobile menu: Start revising free is a pill, like the other nav buttons. */
 [data-ww-uid="66bca162-a889-4bc4-b2b1-19da4be060b3"] {
   border-radius: 9999px !important;

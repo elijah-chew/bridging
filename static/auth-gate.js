@@ -28,16 +28,6 @@
     if (lockEl) lockEl.remove();
   }
 
-  function hasClientSessionHint() {
-    try {
-      for (var i = 0; i < localStorage.length; i++) {
-        var key = localStorage.key(i) || '';
-        if (/better-auth|supabase|session_token|bridging/i.test(key) && localStorage.getItem(key)) return true;
-      }
-    } catch (e) {}
-    return false;
-  }
-
   function supabaseSessionEmail() {
     try {
       for (var i = 0; i < localStorage.length; i++) {
@@ -82,17 +72,26 @@
     }
   }
 
+  function loginRedirect() {
+    var next = (location.pathname || '/') + (location.search || '');
+    return '/login?redirect=' + encodeURIComponent(next);
+  }
+
+  function readSession() {
+    return window.bridgingGetSession
+      ? window.bridgingGetSession()
+      : fetch('/api/auth/get-session', { credentials: 'include' }).then(function (res) { return res.json(); });
+  }
+
   function guard(attempt) {
     removeFloatingBrix();
     if (!gated.test(location.pathname)) {
+      checking = false;
       return;
     }
     if (checking && !attempt) return;
     checking = true;
-    fetch('/api/auth/get-session', { credentials: 'include' })
-      .then(function (res) {
-        return res.json();
-      })
+    readSession()
       .then(function (session) {
         if (adminPath.test(location.pathname)) {
           if (isAdminSession(session)) {
@@ -101,18 +100,13 @@
             removeFloatingBrix();
             return;
           }
-          if (sessionLooksValid(session) || hasClientSessionHint()) {
+          if (sessionLooksValid(session)) {
             checking = false;
             location.replace('/dashboard');
             return;
           }
-          var adminNext = (attempt || 0) + 1;
-          if (adminNext < 6) {
-            setTimeout(function () { guard(adminNext); }, 250);
-            return;
-          }
           checking = false;
-          location.replace('/login?redirect=/admin');
+          location.replace(loginRedirect());
           return;
         }
         if (sessionLooksValid(session)) {
@@ -120,21 +114,17 @@
           removeFloatingBrix();
           return;
         }
+        checking = false;
+        location.replace(loginRedirect());
+      })
+      .catch(function () {
         var next = (attempt || 0) + 1;
         if (next < 6) {
           setTimeout(function () { guard(next); }, 250);
           return;
         }
         checking = false;
-        if (hasClientSessionHint()) {
-          removeFloatingBrix();
-          return;
-        }
-        location.replace('/login');
-      })
-      .catch(function () {
-        checking = false;
-        removeFloatingBrix();
+        location.replace(loginRedirect());
       });
   }
 
@@ -155,8 +145,7 @@
     if (!target) return;
     event.preventDefault();
     event.stopPropagation();
-    fetch("/api/auth/get-session", { credentials: "include" })
-      .then(function (res) { return res.json(); })
+    (window.bridgingGetSession ? window.bridgingGetSession() : fetch("/api/auth/get-session", { credentials: "include" }).then(function (res) { return res.json(); }))
       .then(function (session) {
         location.assign(sessionLooksValid(session) ? "/dashboard" : "/login?redirect=/dashboard");
       })
@@ -177,8 +166,7 @@
   function rewriteSignedInCtas() {
     if (rewritingCtas) return;
     rewritingCtas = true;
-    fetch("/api/auth/get-session", { credentials: "include" })
-      .then(function (res) { return res.json(); })
+    (window.bridgingGetSession ? window.bridgingGetSession() : fetch("/api/auth/get-session", { credentials: "include" }).then(function (res) { return res.json(); }))
       .then(function (session) {
         if (!sessionLooksValid(session)) {
           rewritingCtas = false;
@@ -247,6 +235,7 @@
           if (key.indexOf("variable-") === 0 || key === "bridging-daily-streak") localStorage.removeItem(key);
         });
       } catch (e) {}
+      if (window.bridgingClearSession) window.bridgingClearSession();
       fetch("/api/auth/sign-out", { method: "POST", credentials: "include" })
         .catch(function () {})
         .then(function () { location.assign("/"); });
@@ -301,70 +290,6 @@
     });
   }, true);
 
-  var accountHydrated = false;
-  var accountHydrating = false;
-  function comboLabel(combo) {
-    return ((combo && combo.textContent) || "").replace(/\s+/g, " ").trim();
-  }
-  function clickMatchingOption(value) {
-    var options = document.querySelectorAll("[role=option]");
-    for (var i = 0; i < options.length; i++) {
-      if (((options[i].textContent || "").replace(/\s+/g, " ").trim()) === value) {
-        options[i].click();
-        return true;
-      }
-    }
-    return false;
-  }
-  function hydrateAccountSelects() {
-    if (appPath() !== "/account" || accountHydrated || accountHydrating) return;
-    var combos = document.querySelectorAll("[role=combobox]");
-    if (combos.length < 2) return;
-    accountHydrating = true;
-    fetch("/api/ww/table-views/e35cda4a-0218-44ea-80bd-4873baf9cd84", { credentials: "include" })
-      .then(function (res) { return res.json(); })
-      .then(function (payload) {
-        var row = payload && payload.data && payload.data[0];
-        if (!row) {
-          accountHydrating = false;
-          return;
-        }
-        var levelCombo = null;
-        var examCombo = null;
-        for (var i = 0; i < combos.length; i++) {
-          var label = comboLabel(combos[i]);
-          if (!levelCombo && (label === "Select level" || label === row.level)) levelCombo = combos[i];
-          if (!examCombo && (label === "Select exam track" || label === row.exam_track)) examCombo = combos[i];
-        }
-        var pending = 0;
-        function finishOne() {
-          pending -= 1;
-          if (pending <= 0) accountHydrated = true;
-        }
-        if (row.level && levelCombo && comboLabel(levelCombo) === "Select level") {
-          pending += 1;
-          levelCombo.click();
-          setTimeout(function () {
-            clickMatchingOption(row.level);
-            finishOne();
-          }, 80);
-        }
-        if (row.exam_track && examCombo && comboLabel(examCombo) === "Select exam track") {
-          pending += 1;
-          setTimeout(function () {
-            examCombo.click();
-            setTimeout(function () {
-              clickMatchingOption(row.exam_track);
-              finishOne();
-            }, 80);
-          }, 180);
-        }
-        if (!pending) accountHydrated = true;
-        accountHydrating = false;
-      })
-      .catch(function () { accountHydrating = false; });
-  }
-
   function clearStudentLocalState() {
     try {
       Object.keys(localStorage).forEach(function (key) {
@@ -372,8 +297,7 @@
       });
     } catch (e) {}
   }
-  fetch("/api/auth/get-session", { credentials: "include" })
-    .then(function (res) { return res.json(); })
+  (window.bridgingGetSession ? window.bridgingGetSession() : fetch("/api/auth/get-session", { credentials: "include" }).then(function (res) { return res.json(); }))
     .then(function (session) {
       var id = session && session.user && (session.user.id || session.user.email);
       if (!id) return;
@@ -385,19 +309,16 @@
     .catch(function () {});
 
   injectSignOut();
-  hydrateAccountSelects();
   rewriteSignedInCtas();
   setTimeout(rewriteSignedInCtas, 600);
   setTimeout(rewriteSignedInCtas, 1800);
   new MutationObserver(function () {
     injectSignOut();
-    hydrateAccountSelects();
     rewriteSignedInCtas();
   }).observe(document.documentElement, { childList: true, subtree: true });
   window.addEventListener("bridging:route", function () {
-    accountHydrated = false;
     injectSignOut();
-    hydrateAccountSelects();
     rewriteSignedInCtas();
+    guard(0);
   });
 })();

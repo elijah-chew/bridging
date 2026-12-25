@@ -84,6 +84,7 @@
       if (faq.nextElementSibling && faq.nextElementSibling.hasAttribute("data-bridging-he-nav")) continue;
       if ((faq.textContent || "").includes("Higher Education")) continue;
       if (faq.closest('[data-section-uid="f9d9c27b-da5f-4e1d-b868-17a802ad6161"]')) continue;
+      if (faq.closest(".bl-nav-panel")) continue;
       const mobile = textOf(faq) === "FAQ" && getComputedStyle(faq).fontSize >= "16px";
       const wide = mobile || faq.tagName === "P";
       const he = makeLink("/higher-education", "Higher Education", "data-bridging-he-nav", wide);

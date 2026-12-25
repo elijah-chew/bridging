@@ -114,7 +114,10 @@
     }
     if (res.status === 401 && !retried) {
       // The sign-in may only need refreshing. Do that once, then try again.
-      try { await fetch('/api/auth/get-session', { credentials: 'include', cache: 'no-store' }); } catch (e) { /* ignore */ }
+      try {
+        if (window.bridgingGetSession) await window.bridgingGetSession(true);
+        else await fetch('/api/auth/get-session', { credentials: 'include', cache: 'no-store' });
+      } catch (e) { /* ignore */ }
       return request(method, url, body, true);
     }
     var data = {};
@@ -510,8 +513,9 @@
 
   async function loadName() {
     try {
-      var res = await fetch('/api/auth/get-session', { credentials: 'include', cache: 'no-store' });
-      var session = await res.json();
+      var session = window.bridgingGetSession
+        ? await window.bridgingGetSession()
+        : await fetch('/api/auth/get-session', { credentials: 'include', cache: 'no-store' }).then(function (res) { return res.json(); });
       var name = String((session && session.user && (session.user.name || session.user.email)) || '').trim();
       if (name.indexOf('@') >= 0) name = name.split('@')[0];
       studentName = name;

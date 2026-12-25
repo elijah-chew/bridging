@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { handleAdminAnalytics, requireAdmin } from './admin-analytics.js';
 import { runMark } from '../practice/mark.js';
-import { clearDiagnosticResult, handleDiagnostic } from './diagnostic.js';
+import { clearDiagnosticResult, handleDiagnostic } from '../../src/diagnosticApi.js';
 import {
   bridgingClient,
   bridgingServiceClient,
@@ -383,6 +383,14 @@ export async function handleBridge(req: VercelRequest, res: VercelResponse): Pro
         sendJson(res, 200, await handleAdminAnalytics(req));
         return;
       }
+      if (id.startsWith('499be490')) {
+        if (!(await requireAdmin(req))) {
+          sendJson(res, 403, { error: 'Admin access required' });
+          return;
+        }
+        sendJson(res, 404, { error: 'Not found' });
+        return;
+      }
       sendJson(res, 200, { ok: true });
       return;
     }
@@ -418,17 +426,21 @@ export async function handleBridge(req: VercelRequest, res: VercelResponse): Pro
       await recordEvent(req, res);
       return;
     }
-    if (kind === 'admin' && action === 'analytics') {
-      if (req.method !== 'POST') {
-        sendJson(res, 405, { error: 'Method not allowed' });
-        return;
-      }
+    if (kind === 'admin') {
       if (!(await requireAdmin(req))) {
         sendJson(res, 403, { error: 'Admin access required' });
         return;
       }
-      const payload = await handleAdminAnalytics(req);
-      sendJson(res, 200, payload);
+      if (action === 'analytics') {
+        if (req.method !== 'POST') {
+          sendJson(res, 405, { error: 'Method not allowed' });
+          return;
+        }
+        const payload = await handleAdminAnalytics(req);
+        sendJson(res, 200, payload);
+        return;
+      }
+      sendJson(res, 404, { error: 'Not found' });
       return;
     }
     sendJson(res, 200, { ok: true });

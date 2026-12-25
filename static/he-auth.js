@@ -23,8 +23,7 @@
   }
 
   function loadSession() {
-    return fetch("/api/auth/get-session", { credentials: "include" })
-      .then(function (r) { return r.json(); })
+    return (window.bridgingGetSession ? window.bridgingGetSession() : fetch("/api/auth/get-session", { credentials: "include" }).then(function (r) { return r.json(); }))
       .then(function (payload) {
         if (payload && payload.user && (payload.user.id || payload.user.email)) {
           session = payload;

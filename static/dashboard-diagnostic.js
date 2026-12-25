@@ -306,7 +306,10 @@
     var res = await fetch(API, { credentials: 'include', cache: 'no-store' });
     if (res.status === 401) {
       // The sign-in may only need refreshing. Do that once, then try again.
-      try { await fetch('/api/auth/get-session', { credentials: 'include', cache: 'no-store' }); } catch (e) { /* ignore */ }
+      try {
+        if (window.bridgingGetSession) await window.bridgingGetSession(true);
+        else await fetch('/api/auth/get-session', { credentials: 'include', cache: 'no-store' });
+      } catch (e) { /* ignore */ }
       res = await fetch(API, { credentials: 'include', cache: 'no-store' });
     }
     return res;

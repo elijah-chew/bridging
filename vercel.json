@@ -4,6 +4,7 @@
   "installCommand": "npm install",
   "framework": null,
   "outputDirectory": "static",
+  "regions": ["hnd1"],
   "redirects": [
     {
       "source": "/",
@@ -80,6 +81,22 @@
     { "source": "/ite-cut-off-points/", "destination": "/ite-cut-off-points/index.html" },
     { "source": "/pathway-matcher", "destination": "/pathway-matcher/index.html" },
     { "source": "/pathway-matcher/", "destination": "/pathway-matcher/index.html" },
+    { "source": "/dashboard", "destination": "/dashboard/index.html" },
+    { "source": "/dashboard/", "destination": "/dashboard/index.html" },
+    { "source": "/practice", "destination": "/practice/index.html" },
+    { "source": "/practice/", "destination": "/practice/index.html" },
+    { "source": "/notes", "destination": "/notes/index.html" },
+    { "source": "/notes/", "destination": "/notes/index.html" },
+    { "source": "/notes/topic/:topic/:section", "destination": "/notes/topic/__param__param/index.html" },
+    { "source": "/notes/topic/:topic/:section/", "destination": "/notes/topic/__param__param/index.html" },
+    { "source": "/topics", "destination": "/topics/index.html" },
+    { "source": "/topics/", "destination": "/topics/index.html" },
+    { "source": "/analytics", "destination": "/analytics/index.html" },
+    { "source": "/analytics/", "destination": "/analytics/index.html" },
+    { "source": "/account", "destination": "/account/index.html" },
+    { "source": "/account/", "destination": "/account/index.html" },
+    { "source": "/admin", "destination": "/admin/index.html" },
+    { "source": "/admin/", "destination": "/admin/index.html" },
     { "source": "/((?!api/|today|diagnostic|elijah-chew|higher-education|l1r5-calculator|l1r4-calculator|elr2b2-calculator|cut-off-points|jc-cut-off-points|poly-cut-off-points|ite-cut-off-points|pathway-matcher|home-mobile\\.css).*)", "destination": "/index.html" }
   ],
   "headers": [
@@ -87,6 +104,12 @@
       "source": "/((?!api/|assets/|images/|fonts/|icons/).*)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
       ]
     },
     {

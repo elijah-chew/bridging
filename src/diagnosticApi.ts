@@ -1,10 +1,10 @@
 import { randomUUID } from 'node:crypto';
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { selectDiagnosticQuestions, type BankQuestion, type BankTopic } from '../../src/diagnosticSelect.js';
-import { MARK_COLUMNS, markQuestion } from '../../src/markQuestion.js';
-import { predictGrade, sanitizeSchoolScores, type PracticeAttempt, type SchoolScores } from '../../src/predictedGrade.js';
-import { wrapPromptMath } from '../practice/dailyBank.js';
-import { bridgingClient, currentUser, readBody } from './bridging.js';
+import { selectDiagnosticQuestions, type BankQuestion, type BankTopic } from './diagnosticSelect.js';
+import { MARK_COLUMNS, markQuestion } from './markQuestion.js';
+import { predictGrade, sanitizeSchoolScores, type PracticeAttempt, type SchoolScores } from './predictedGrade.js';
+import { wrapPromptMath } from '../api/practice/dailyBank.js';
+import { bridgingClient, currentUser, readBody } from '../api/lib/bridging.js';
 
 type Db = ReturnType<typeof bridgingClient>;
 type Row = Record<string, unknown>;
@@ -166,7 +166,12 @@ async function buildStatus(db: Db, userId: string, options: { summary?: boolean;
 }
 
 async function startTest(db: Db, userId: string, res: VercelResponse): Promise<void> {
-  const [row, bank] = await Promise.all([loadRow(db, userId), loadBank(db)]);
+  const [row, bank, attempts, level] = await Promise.all([
+    loadRow(db, userId),
+    loadBank(db),
+    loadAttempts(db, userId),
+    loadLevel(db, userId),
+  ]);
 
   // A test that was started but not handed in is picked up again with the same questions.
   const pendingId = row?.pending_test_id ? String(row.pending_test_id) : '';
@@ -179,7 +184,6 @@ async function startTest(db: Db, userId: string, res: VercelResponse): Promise<v
     }
   }
 
-  const [attempts, level] = await Promise.all([loadAttempts(db, userId), loadLevel(db, userId)]);
   const chosen = selectDiagnosticQuestions({
     questions: bank.questions,
     topics: bank.topics,

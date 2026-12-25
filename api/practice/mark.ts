@@ -3,6 +3,7 @@ import { createClient } from '@supabase/supabase-js';
 import { markMathAnswer } from '../../src/markMathAnswer.js';
 import { MARK_COLUMNS, markQuestion, type MarkableQuestion } from '../../src/markQuestion.js';
 import { FALLBACK_DAILY } from './dailyBank.js';
+import { currentUser } from '../lib/bridging.js';
 
 type MarkBody = {
   studentAnswer?: string;
@@ -59,11 +60,22 @@ export async function runMark(
     auth: { persistSession: false },
   });
 
-  const { data: question, error } = await supabase
+  const header = Array.isArray(authHeader) ? authHeader[0] : authHeader;
+  const bearer = header?.startsWith('Bearer ') ? header : '';
+  const questionPromise = supabase
     .from('questions')
     .select(MARK_COLUMNS)
     .eq('id', questionId)
     .maybeSingle();
+  const userPromise = bearer
+    ? createClient(supabaseUrl, anonKey, {
+        global: { headers: { Authorization: bearer } },
+        db: { schema: 'bridging' },
+        auth: { persistSession: false },
+      }).auth.getUser(bearer.replace('Bearer ', '')).then((result) => result.data.user ?? null)
+    : Promise.resolve(null);
+
+  const [{ data: question, error }, bearerUser] = await Promise.all([questionPromise, userPromise]);
 
   if (error) {
     return { status: 500, body: { error: error.message } };
@@ -75,34 +87,28 @@ export async function runMark(
 
   const mark = markQuestion(question as unknown as MarkableQuestion, studentAnswer);
 
-  const header = Array.isArray(authHeader) ? authHeader[0] : authHeader;
   let attemptId: string | null = null;
+  const user = bearerUser;
 
-  if (header?.startsWith('Bearer ') && anonKey) {
+  if (user) {
     const userClient = createClient(supabaseUrl, anonKey, {
-      global: { headers: { Authorization: header } },
+      global: { headers: { Authorization: bearer } },
       db: { schema: 'bridging' },
     });
-    const {
-      data: { user },
-    } = await userClient.auth.getUser(header.replace('Bearer ', ''));
-
-    if (user) {
-      const { data: inserted } = await userClient
-        .from('attempts')
-        .insert({
-          user_id: user.id,
-          question_id: questionId,
-          student_answer: studentAnswer,
-          normalized_submitted_answer: mark.normalizedStudentAnswer,
-          is_correct: mark.isCorrect,
-          status: mark.status,
-          marking_method: mark.method,
-        })
-        .select('id')
-        .maybeSingle();
-      attemptId = inserted?.id ?? null;
-    }
+    const { data: inserted } = await userClient
+      .from('attempts')
+      .insert({
+        user_id: user.id,
+        question_id: questionId,
+        student_answer: studentAnswer,
+        normalized_submitted_answer: mark.normalizedStudentAnswer,
+        is_correct: mark.isCorrect,
+        status: mark.status,
+        marking_method: mark.method,
+      })
+      .select('id')
+      .maybeSingle();
+    attemptId = inserted?.id ?? null;
   }
 
   return {
@@ -134,6 +140,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
   }
 
   const body = (typeof req.body === 'string' ? JSON.parse(req.body) : req.body) as MarkBody;
-  const result = await runMark(String(body?.questionId ?? ''), String(body?.studentAnswer ?? ''), req.headers.authorization);
+  const existing = req.headers.authorization;
+  const session = existing ? null : await currentUser(req);
+  const authHeader = existing || (session ? 'Bearer ' + session.token : undefined);
+  const result = await runMark(String(body?.questionId ?? ''), String(body?.studentAnswer ?? ''), authHeader);
   sendJson(res, result.status, result.body);
 }

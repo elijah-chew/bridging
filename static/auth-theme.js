@@ -34,8 +34,7 @@
   }
 
   if (isAuth(pathName()) && pathName() !== "/forgot-password") {
-    fetch("/api/auth/get-session", { credentials: "include" })
-      .then(function (res) { return res.json(); })
+    (window.bridgingGetSession ? window.bridgingGetSession() : fetch("/api/auth/get-session", { credentials: "include" }).then(function (res) { return res.json(); }))
       .then(function (session) {
         if (session && session.user && (session.user.id || session.user.email)) {
           location.replace(signedInDestination());
@@ -199,7 +198,24 @@
     });
   }
 
+  function ensureH1() {
+    if (document.querySelector("h1")) return;
+    var heads = document.querySelectorAll("h2, p, div, span");
+    for (var i = 0; i < heads.length; i++) {
+      var text = (heads[i].textContent || "").replace(/\s+/g, " ").trim();
+      if (text.length > 40) continue;
+      if (!/^(welcome back|create an account|forgot password|reset password)\b/i.test(text)) continue;
+      if (heads[i].querySelector("input, button, a")) continue;
+      var h1 = document.createElement("h1");
+      h1.className = heads[i].className;
+      h1.innerHTML = heads[i].innerHTML;
+      heads[i].parentElement.replaceChild(h1, heads[i]);
+      return;
+    }
+  }
+
   function polish() {
+    ensureH1();
     var heads = document.querySelectorAll("h1, h2, p");
     heads.forEach(function (el) {
       var t = (el.textContent || "").trim();

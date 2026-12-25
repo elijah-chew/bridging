@@ -32,6 +32,26 @@
     return null;
   }
 
+  function alreadyShown(host, hit) {
+    if (!host) return false;
+    if (host.querySelector("img, svg, figure, picture")) return true;
+    var scope = host.parentElement || host;
+    var images = scope.querySelectorAll("img, svg, figure, picture");
+    for (var i = 0; i < images.length; i += 1) {
+      var node = images[i];
+      if (node.closest && node.closest("[data-bridging-diagram]")) continue;
+      var src = node.getAttribute("src") || "";
+      if (src.indexOf("/diagrams/") !== -1) return true;
+      if (hit && hit.path && src.indexOf(hit.path) !== -1) return true;
+      if ((node.tagName === "SVG" || node.tagName === "FIGURE" || node.tagName === "PICTURE") && host.parentElement && host.parentElement.contains(node)) return true;
+    }
+    var next = host.nextElementSibling;
+    if (next && !next.hasAttribute("data-bridging-diagram")) {
+      if (next.matches("img, svg, figure, picture") || next.querySelector("img, svg, figure, picture")) return true;
+    }
+    return false;
+  }
+
   function sync() {
     if (!onPractice()) {
       var gone = document.querySelector("[data-bridging-diagram]");
@@ -42,6 +62,10 @@
     var hit = host ? match(norm(host.textContent)) : null;
     var fig = document.querySelector("[data-bridging-diagram]");
     if (!host || !hit) {
+      if (fig) fig.remove();
+      return;
+    }
+    if (alreadyShown(host, hit)) {
       if (fig) fig.remove();
       return;
     }

@@ -40,8 +40,7 @@
     });
   }
 
-  fetch("/api/auth/get-session", { credentials: "include" })
-    .then(function (res) { return res.json(); })
+  (window.bridgingGetSession ? window.bridgingGetSession() : fetch("/api/auth/get-session", { credentials: "include" }).then(function (res) { return res.json(); }))
     .then(function (session) {
       if (!(session && session.user && (session.user.id || session.user.email))) return;
       var name = String(session.user.name || session.user.email || "Signed in").trim();

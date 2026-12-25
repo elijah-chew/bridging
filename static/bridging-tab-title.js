@@ -1,5 +1,6 @@
 (function () {
   var TAB = 'Bridging';
+  var BUILD = 'nav1';
 
   var TITLES = {
     '/': 'Bridging',
@@ -40,7 +41,6 @@
 
   notify();
 
-
   var titleEl = document.querySelector('title');
   if (titleEl) {
     new MutationObserver(apply).observe(titleEl, {
@@ -72,10 +72,22 @@
   var FIX = { '/login/signup': '/signup', '/login/forgot-password': '/forgot-password' };
   if (FIX[path()]) location.replace(FIX[path()]);
 
+  function isAppPath(p) {
+    return /^\/(dashboard|practice|notes|topics|account|analytics|admin)(\/|$)/.test(normPath(p));
+  }
+
+  function sameShell(next) {
+    return !!(next && isAppPath(location.pathname) && isAppPath(next.pathname));
+  }
+
   function needsDocument(next) {
     if (!next || next.origin !== location.origin) return false;
     if (next.pathname.indexOf('/api/') === 0) return false;
-    return normPath(next.pathname) !== normPath(location.pathname) || next.search !== location.search;
+    var changed = normPath(next.pathname) !== normPath(location.pathname) || next.search !== location.search;
+    if (!changed) return false;
+    // App pages share one shell. Let the router change those pages in place.
+    if (sameShell(next)) return false;
+    return true;
   }
 
   function hardGo(next, replace) {
@@ -103,6 +115,7 @@
     }
     var r = pushState.apply(this, arguments);
     notify();
+    revealApp();
     return r;
   };
   history.replaceState = function (state, title, url) {
@@ -113,9 +126,13 @@
     }
     var r = replaceState.apply(this, arguments);
     notify();
+    revealApp();
     return r;
   };
-  window.addEventListener('popstate', notify);
+  window.addEventListener('popstate', function () {
+    notify();
+    revealApp();
+  });
 
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/sw.js?v=9', { scope: '/' }).catch(function () {});
@@ -126,9 +143,54 @@
     var link = event.target && event.target.closest ? event.target.closest('a[href]') : null;
     if (!link || link.target === '_blank' || link.hasAttribute('download')) return;
     var next = asUrl(link.getAttribute('href'));
+    if (!next || next.origin !== location.origin) return;
+    if (sameShell(next) && (normPath(next.pathname) !== normPath(location.pathname) || next.search !== location.search)) {
+      // App links are handled by the router. Do not turn the click into a document load.
+      return;
+    }
     if (!needsDocument(next)) return;
     event.preventDefault();
     event.stopPropagation();
     hardGo(next, false);
   }, true);
+
+  function revealApp() {
+    if (!isAppPath(location.pathname)) {
+      document.documentElement.classList.remove('bl-boot');
+      return;
+    }
+    var app = document.getElementById('app');
+    if (!app) return;
+    var text = app.innerText || '';
+    if (!text.trim()) return;
+    if (text.indexOf('Bridge your foundations') !== -1) return;
+    document.documentElement.classList.remove('bl-boot');
+  }
+
+  if (isAppPath(location.pathname)) {
+    var tries = 0;
+    var bootTimer = setInterval(function () {
+      tries += 1;
+      revealApp();
+      if (!document.documentElement.classList.contains('bl-boot') || tries > 40) {
+        clearInterval(bootTimer);
+        document.documentElement.classList.remove('bl-boot');
+      }
+    }, 100);
+    new MutationObserver(revealApp).observe(document.documentElement, { childList: true, subtree: true });
+  }
+
+  function checkBuild() {
+    fetch('/bridging-build.txt', { cache: 'no-store' })
+      .then(function (res) { return res.ok ? res.text() : ''; })
+      .then(function (text) {
+        var next = String(text || '').trim();
+        if (next && next !== BUILD) location.reload();
+      })
+      .catch(function () {});
+  }
+  window.addEventListener('focus', checkBuild);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') checkBuild();
+  });
 })();

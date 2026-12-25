@@ -1,16 +1,17 @@
 <!doctype html>
 <html class="" lang="en">
     <head>
+        <script src="/bridging-session.js?v=6"></script>
         <meta charset="utf-8" />
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=10, user-scalable=yes" />
         <meta name="ww-build-asset-prefix" content="%2F" />
         <base href="/" target="_self" />
 
-        <script src="/bridging-tab-title.js?v=route5" defer></script>
-        <script src="/higher-education-nav.js?v=route5" defer></script>
+        <script src="/bridging-tab-title.js?v=route6" defer></script>
+        <script src="/higher-education-nav.js?v=route6" defer></script>
         <script src="/higher-education-snippet.js?v=route5" defer></script>
-        <script src="/landing-sections.js?v=authfix8" defer></script>
+        <script src="/landing-sections.js?v=authfix9" defer></script>
         <title>Bridging</title>
 
 
@@ -26,8 +27,7 @@
         
         
         
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="/fonts/Benzim Medium/font.css?_wwcv=100" rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <link href="/fonts/helvetica/font.css?_wwcv=100" rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <link href="/fonts/thin/font.css?_wwcv=100" rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -151,9 +151,9 @@
 
         <link rel="alternate" hreflang="x-default" href="https://mybridging.com/" />
                 <link rel="alternate" hreflang="en" href="https://mybridging.com/" />
-          <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.4/dist/katex.min.css" crossorigin="anonymous">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.4/dist/katex.min.js" crossorigin="anonymous"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.4/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+          <link rel="stylesheet" href="/vendor/katex/katex.min.css" crossorigin="anonymous">
+<script defer src="/vendor/katex/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="/vendor/katex/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 <script defer>
 // Safe KaTeX helpers for BRIDGING | only typeset known question-prompt elements.
 
@@ -373,12 +373,12 @@ window.bridgingEnsureKaTeXLoaded = function (callback) {
       var link = doc.createElement('link');
       link.id = 'bridging-katex-css';
       link.rel = 'stylesheet';
-      link.href = 'https://cdn.jsdelivr.net/npm/katex@0.18.4/dist/katex.min.css';
+      link.href = '/vendor/katex/katex.min.css';
       doc.head.appendChild(link);
     }
 
-    window.bridgingLoadScript(doc, 'https://cdn.jsdelivr.net/npm/katex@0.18.4/dist/katex.min.js', function () {
-      window.bridgingLoadScript(doc, 'https://cdn.jsdelivr.net/npm/katex@0.18.4/dist/contrib/auto-render.min.js', function () {
+    window.bridgingLoadScript(doc, '/vendor/katex/katex.min.js', function () {
+      window.bridgingLoadScript(doc, '/vendor/katex/contrib/auto-render.min.js', function () {
         window.__bridgingKatexLoading = false;
         var queue = window.__bridgingKatexQueue || [];
         window.__bridgingKatexQueue = [];
@@ -539,12 +539,11 @@ window.bridgingRenderMathBurst = function (durationMs, intervalMs) {
         <script type="application/ld+json">
         {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://mybridging.com/#website","name":"Bridging","url":"https://mybridging.com/","description":"Bridging is free O-Level E-Math practice for Singapore students, founded by Elijah Chew. It includes an L1R5 calculator and MOE JAE cut-off points for JC, polytechnic and ITE.","publisher":{"@id":"https://mybridging.com/#organization"}},{"@type":"Organization","@id":"https://mybridging.com/#organization","name":"Bridging","url":"https://mybridging.com/","logo":{"@type":"ImageObject","url":"https://mybridging.com/favicon.png","width":1024,"height":1024},"description":"Free O-Level E-Math practice for Singapore secondary students, plus an L1R5 calculator and MOE JAE cut-off points for JC, polytechnic and ITE. Aligned to the SEAB 4052 E-Math syllabus.","foundingDate":"2026","foundingLocation":{"@type":"Place","name":"Singapore"},"sameAs":["https://www.linkedin.com/company/bridgingai","https://www.instagram.com/bridging.lol/","https://www.elijahchew.com/blog/introducing-bridging"],"founder":{"@id":"https://mybridging.com/about#elijah-chew"}},{"@type":"Person","@id":"https://mybridging.com/about#elijah-chew","name":"Elijah Chew","givenName":"Elijah","familyName":"Chew","url":"https://mybridging.com/about","jobTitle":"Founder","description":"Elijah Chew is a Year 5 IB student at ACS (International) in Singapore and the founder of Bridging, a free O-Level E-Math revision platform.","homeLocation":{"@type":"Place","name":"Singapore"},"alumniOf":{"@type":"EducationalOrganization","name":"ACS (International)"},"sameAs":["https://www.elijahchew.com/","https://www.linkedin.com/in/elijahchew","https://github.com/Elijah-Chew"],"worksFor":{"@id":"https://mybridging.com/#organization"}}]}
         </script>
-           
-      <script src="/auth-gate.js?v=authfix8"></script>
+      <script src="/auth-gate.js?v=authfix9"></script>
       <script src="/emath-sidebar.js?v=route6" defer></script>
       <script src="/app-theme.js?v=loopfix1" defer></script>
-            <script src="/auth-theme.js?v=authfix5" defer></script>
-      <script src="/question-diagram.js?v=authfix2" defer></script>
+            <script src="/auth-theme.js?v=authfix7" defer></script>
+      <script src="/question-diagram.js?v=authfix3" defer></script>
 <script type="module" crossorigin src="/assets/preload-helper-zJ_50EbN.js"></script>
       <script type="module" crossorigin src="/assets/prerenderBootstrap-Cl9dKDsY.js"></script>
       <script type="module" crossorigin src="/assets/entry-client-CsPA5kk8.js"></script>
