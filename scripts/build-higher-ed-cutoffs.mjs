@@ -1,5 +1,13 @@
 import fs from "node:fs";
 import path from "node:path";
+import {
+  detectPreviousJaeYear,
+  loadMoeSourceFiles,
+  parseJcFromMoeText,
+  parsePolyFromMoeText,
+} from "./moe-jae-parse.mjs";
+import { JC_COP_BACKFILL } from "./jc-cutoff-backfill.mjs";
+import { parseReddotwisePolyFile } from "./reddotwise-poly-parse.mjs";
 
 const YEARS = [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
 
@@ -291,15 +299,104 @@ function lastOfRange(text) {
   return m ? Number(m[1]) : Number.parseInt(text, 10);
 }
 
-async function fetchDatastore(id) {
+async function fetchDatastore(id, { retries = 4 } = {}) {
   const url = `https://data.gov.sg/api/action/datastore_search?resource_id=${id}&limit=800`;
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`${id} ${res.status}`);
-  const json = await res.json();
-  return json.result.records || [];
+  let lastErr;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    if (attempt) await sleep(1500 * attempt);
+    try {
+      const res = await fetch(url);
+      if (res.status === 429) throw new Error(`${id} 429`);
+      if (!res.ok) throw new Error(`${id} ${res.status}`);
+      const json = await res.json();
+      return json.result?.records || [];
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr;
 }
 
-function upsertPoly(map, code, institution, course, aggregate, year, cop) {
+function sleep(ms) {
+  return new Promise((r) => setTimeout(r, ms));
+}
+
+function fillMissingCop(cop, year, value) {
+  if (value == null || Number.isNaN(value)) return;
+  if (cop[year] == null) cop[year] = value;
+}
+
+function polyInstFromCode(code) {
+  const p = String(code || "").toUpperCase()[0];
+  if (p === "N") return "Ngee Ann Polytechnic";
+  if (p === "C") return "Nanyang Polytechnic";
+  if (p === "S") return "Singapore Polytechnic";
+  if (p === "T") return "Temasek Polytechnic";
+  if (p === "R") return "Republic Polytechnic";
+  return "";
+}
+
+function applyJcEntries(jcCourses, entries) {
+  for (const { institution, stream, year, cop } of entries) {
+    const row = jcCourses.find((c) => c.institution === institution && c.course === stream);
+    if (!row) continue;
+    fillMissingCop(row.cop, year, cop);
+  }
+}
+
+function applyJcBackfillTable(jcCourses, table) {
+  for (const [institution, stream, years] of table) {
+    const row = jcCourses.find((c) => c.institution === institution && c.course === stream);
+    if (!row) continue;
+    for (const [y, v] of Object.entries(years)) {
+      fillMissingCop(row.cop, Number(y), v);
+    }
+  }
+}
+
+function ingestMoeBooklets(poly, jcCourses) {
+  const root = process.cwd();
+  for (const { path: rel, targetYear } of loadMoeSourceFiles()) {
+    const file = path.join(root, rel);
+    if (!fs.existsSync(file)) {
+      console.warn("MOE source missing", rel);
+      continue;
+    }
+    const text = fs.readFileSync(file, "utf8");
+    const prevYear = detectPreviousJaeYear(text) ?? targetYear;
+    const year = targetYear ?? prevYear;
+    for (const { code, cop, year: y } of parsePolyFromMoeText(text, year)) {
+      const institution = polyInstFromCode(code);
+      const existing = [...poly.values()].find((r) => r.code === code);
+      upsertPoly(
+        poly,
+        code,
+        institution,
+        existing?.course || "",
+        existing?.aggregate || "ELR2B2",
+        y,
+        cop,
+        { fillOnly: true }
+      );
+    }
+    applyJcEntries(jcCourses, parseJcFromMoeText(text, year));
+    console.log(`MOE booklet ${path.basename(rel)} → JAE year ${year}`);
+  }
+}
+
+function countMissingCop(courses) {
+  let cells = 0;
+  let missing = 0;
+  for (const c of courses) {
+    for (const y of YEARS) {
+      cells++;
+      if (c.cop[y] == null) missing++;
+    }
+  }
+  return { cells, missing };
+}
+
+function upsertPoly(map, code, institution, course, aggregate, year, cop, { fillOnly = false } = {}) {
   const key = `${code}|${institution}`;
   if (!map.has(key)) {
     map.set(key, {
@@ -316,13 +413,34 @@ function upsertPoly(map, code, institution, course, aggregate, year, cop) {
   // Historical feeds only say "ELR2B2"; keep the A to D type from the MOE course list when we have it.
   const typed = /^ELR2B2-[A-D]$/.test(row.aggregate || "");
   if (aggregate && !(typed && aggregate === "ELR2B2")) row.aggregate = aggregate;
-  if (cop != null && !Number.isNaN(cop)) row.cop[year] = cop;
+  if (cop != null && !Number.isNaN(cop)) {
+    if (!fillOnly || row.cop[year] == null) row.cop[year] = cop;
+  }
 }
 
 async function main() {
   const poly = new Map();
   for (const [, inst, course, code, agg, cop] of POLY_2026) {
     upsertPoly(poly, code, inst, course, agg, 2026, cop);
+  }
+
+  const jcCourses = [...JC];
+  ingestMoeBooklets(poly, jcCourses);
+  applyJcBackfillTable(jcCourses, JC_COP_BACKFILL);
+
+  for (const { code, year, cop } of parseReddotwisePolyFile()) {
+    const institution = polyInstFromCode(code);
+    const existing = [...poly.values()].find((r) => r.code === code);
+    upsertPoly(
+      poly,
+      code,
+      institution,
+      existing?.course || "",
+      existing?.aggregate || "ELR2B2",
+      year,
+      cop,
+      { fillOnly: true }
+    );
   }
 
   try {
@@ -345,11 +463,12 @@ async function main() {
     ["d_becb4f7b9e9e5ba95cf7382f1ec63feb", 2023],
     ["d_e0d9c03e6f4b530fac0bcd459e91cc8f", 2022],
   ];
-  for (const [id] of npSets) {
+  for (const [id, yearHint] of npSets) {
     try {
+      await sleep(800);
       const rows = await fetchDatastore(id);
       for (const rec of rows) {
-        const year = Number(rec.year);
+        const year = Number(rec.year) || yearHint;
         const cop = lastOfRange(rec.elr2b2);
         upsertPoly(
           poly,
@@ -376,7 +495,7 @@ async function main() {
   }));
 
   const order = { jc: 0, poly: 1, ite: 2 };
-  const courses = [...JC, ...poly.values(), ...ite].sort((a, b) => {
+  const courses = [...jcCourses, ...poly.values(), ...ite].sort((a, b) => {
     const k = (order[a.kind] ?? 9) - (order[b.kind] ?? 9);
     if (k) return k;
     const i = a.institution.localeCompare(b.institution);
@@ -388,16 +507,22 @@ async function main() {
     updated: new Date().toISOString().slice(0, 10),
     years: YEARS,
     sources: [
-      "MOE Joint Admissions Exercise published net aggregates",
+      "MOE Joint Admissions Exercise published net aggregates (2026/2027 JAE course booklets)",
       "Nanyang Polytechnic GCE O-Level aggregate cut-off points 2014-2026 (data.gov.sg)",
       "Ngee Ann Polytechnic planned intake and cut-off points 2022-2025 (data.gov.sg)",
+      "Historical JC COP for merged colleges (predecessor JCs, economics cafe / MOE archives)",
+      "Polytechnic JAE 2020–2026 cut-offs (reddotwise.sg, MOE booklet cross-check)",
     ],
     courses,
   };
   const dest = path.join("static", "data", "higher-ed-cutoffs.json");
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.writeFileSync(dest, JSON.stringify(out));
+  const { cells, missing } = countMissingCop(courses);
+  const jcMiss = countMissingCop(jcCourses).missing;
+  const polyMiss = countMissingCop([...poly.values()]).missing;
   console.log(`Wrote ${courses.length} courses to ${dest}`);
+  console.log(`Missing COP cells: ${missing}/${cells} (JC ${jcMiss}, poly ${polyMiss})`);
 }
 
 main().catch((err) => {

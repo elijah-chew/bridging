@@ -1,0 +1,367 @@
+Polytechnic Cut-Off Points in Singapore (JAE ELR2B2) by Course and Year
+
+# Polytechnic Cut-Off Points in Singapore (JAE ELR2B2) by Course and Year
+
+ELR2B2 is English + 2 relevant subjects + 2 best subjects, minus CCA bonus points (up to 2). The range runs from the highest- to the lowest-ranked student posted, so the right-hand number is the cut-off; lower is harder. Eligibility up to JAE 2027 is net ELR2B2 ≤26, with a ≤28 exception for Nursing.
+
+Course list and names: JAE 2027 booklet. Scores: JAE 2020–2026.
+
+Polytechnic course JAE ELR2B2 cut-offs by year
+
+| Course | Field | Type | JAE 2020 | JAE 2021 | JAE 2022 | JAE 2023 | JAE 2024 | JAE 2025 | JAE 2026 | Latest range | Change vs prior year |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Biomedical Science NP · N59 | Applied Sciences | C | 8 | 8 | 8 | 7 | 7 | 7 | 7 | 3–7 | 0 |
+| Biomedical Science SP · S98 | Applied Sciences | C | 8 | 7 | 7 | 7 | 7 | 6 | 7 | 3–7 | +1 |
+| Applied AI & Analytics SP · S30 | Information & Digital Technologies | C | 10 | 9 | 8 | 10 | 10 | 9 | 8 | 5–8 | -1 |
+| Biomedical Science with Analytics NYP · C25 | Applied Sciences | C | — | — | — | — | — | — | 8 | 6–8 | |
+| Medical Biotechnology TP · T64 | Applied Sciences | C | 11 | 11 | 10 | 9 | 9 | 8 | 8 | 3–8 | 0 |
+| Applied Chemistry SP · S64 | Applied Sciences | C | 10 | 9 | 9 | 9 | 9 | 8 | 9 | 3–9 | +1 |
+| Banking & Finance NP · N53 | Business & Management | B | 10 | 11 | 11 | 10 | 9 | 9 | 9 | 3–9 | 0 |
+| Common Science Programme NP · N15 | Applied Sciences | C | — | — | — | 9 | 9 | 9 | 9 | 4–9 | 0 |
+| Common Science Programme SP · S28 | Applied Sciences | C | — | — | — | 10 | 10 | 9 | 9 | 7–9 | 0 |
+| Oral Health Therapy NYP · C72 | Health Sciences | C | 11 | 11 | 11 | 10 | 10 | 9 | 9 | 5–9 | 0 |
+| Pharmaceutical Science NP · N73 | Applied Sciences | C | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 5–9 | 0 |
+| Psychology Studies TP · T48 | Humanities & Social Sciences | A | 8 | 10 | 8 | 8 | 9 | 9 | 9 | 4–9 | 0 |
+| Veterinary Technology TP · T45 | Applied Sciences | C | 9 | 10 | 10 | 9 | 9 | 10 | 9 | 3–9 | -1 |
+| Aerospace Engineering TP · T51 | Engineering | C | 14 | 18 | 16 | 15 | 14 | 12 | 10 | 5–10 | -2 |
+| Applied AI & Analytics NYP · C43 Previously: Business Intelligence & Analytics (until JAE 2022) | Information & Digital Technologies | C | 14 | 11 | 11 | 9 | 9 | 9 | 10 | 7–10 | +1 |
+| Applied Chemistry NYP · C45 | Applied Sciences | C | 10 | 11 | 9 | 10 | 10 | 10 | 10 | 4–10 | 0 |
+| Biomedical Engineering NP · N60 | Engineering | C | 10 | 12 | 11 | 11 | 11 | 11 | 10 | 8–10 | -1 |
+| Biomedical Science RP · R14 | Applied Sciences | C | 12 | 12 | 11 | 12 | 12 | 11 | 10 | 8–10 | -1 |
+| Business Studies NP · N45 | Business & Management | B | 9 | 9 | 8 | 8 | 8 | 8 | 10 | 3–10 | +2 |
+| Engineering Science NP · N93 | Engineering | C | 11 | 12 | 12 | 11 | 9 | 10 | 10 | 3–10 | 0 |
+| Environmental & Marine Science RP · R62 | Applied Sciences | C | — | 13 | 13 | 15 | 14 | 12 | 10 | 8–10 | -2 |
+| Law & Management TP · T09 | Business & Management | A | 12 | 11 | 11 | 12 | 11 | 11 | 10 | 5–10 | -1 |
+| Pharmaceutical Science NYP · C65 | Applied Sciences | C | 10 | 10 | 9 | 10 | 10 | 10 | 10 | 7–10 | 0 |
+| Pharmaceutical Science TP · T25 | Applied Sciences | C | 11 | 11 | 11 | 10 | 10 | 10 | 10 | 5–10 | 0 |
+| Psychology & Community Development NP · N11 Previously: Community Development (until JAE 2024) | Humanities & Social Sciences | A | 9 | 10 | 13 | 13 | 13 | 11 | 10 | 5–10 | -1 |
+| Accountancy NP · N51 | Business & Management | B | 10 | 11 | 11 | 12 | 11 | 11 | 11 | 4–11 | 0 |
+| Accountancy & Finance NYP · C98 | Business & Management | B | 12 | 12 | 12 | 12 | 12 | 12 | 11 | 4–11 | -1 |
+| Accountancy & Finance TP · T02 | Business & Management | B | 11 | 12 | 13 | 11 | 11 | 11 | 11 | 6–11 | 0 |
+| Applied AI & Analytics NP · N81 Previously: Data Science (until JAE 2026) | Information & Digital Technologies | C | 12 | 11 | 11 | 10 | 12 | 11 | 11 | 3–11 | 0 |
+| Aviation Management TP · T04 | Business & Management | C | 14 | 15 | 14 | 15 | 13 | 11 | 11 | 4–11 | 0 |
+| Banking & Finance NYP · C96 | Business & Management | B | 13 | 13 | 13 | 12 | 12 | 11 | 11 | 5–11 | 0 |
+| Banking & Finance SP · S76 | Business & Management | B | 12 | 12 | 12 | 11 | 10 | 10 | 11 | 5–11 | +1 |
+| Chemical & Biomolecular Engineering NP · N56 | Applied Sciences | C | 11 | 11 | 12 | 12 | 12 | 12 | 11 | 4–11 | -1 |
+| Common Business Programme NP · N97 | Business & Management | B | 11 | 12 | 12 | 12 | 11 | 10 | 11 | 3–11 | +1 |
+| Common Science Programme NYP · C27 | Applied Sciences | C | — | — | — | 12 | 12 | 12 | 11 | 4–11 | -1 |
+| Common Science Programme TP · T70 | Applied Sciences | C | — | — | — | 12 | 11 | 11 | 11 | 8–11 | 0 |
+| Cybersecurity & Digital Forensics NYP · C54 | Information & Digital Technologies | C | 6 | 9 | 8 | 10 | 10 | 11 | 11 | 3–11 | 0 |
+| Cybersecurity & Digital Forensics SP · S54 Previously: Infocomm Security Management (until JAE 2023) | Information & Digital Technologies | C | 8 | 11 | 11 | 12 | 12 | 10 | 11 | 5–11 | +1 |
+| International Trade & Business NP · N85 | Business & Management | B | 11 | 12 | 13 | 13 | 13 | 12 | 11 | 3–11 | -1 |
+| Mass Communication NP · N67 | Media & Design | A | 8 | 10 | 11 | 8 | 10 | 11 | 11 | 3–11 | 0 |
+| Optometry SP · S67 | Health Sciences | C | 12 | 13 | 12 | 14 | 12 | 11 | 11 | 7–11 | 0 |
+| Perfumery & Cosmetic Science SP · S38 | Applied Sciences | C | 12 | 12 | 11 | 11 | 10 | 10 | 11 | 5–11 | +1 |
+| Accountancy SP · S75 | Business & Management | B | 13 | 12 | 12 | 12 | 12 | 11 | 12 | 5–12 | +1 |
+| Aerospace Electronics TP · T50 | Engineering | C | 16 | 26 | 18 | 17 | 16 | 13 | 12 | 5–12 | -1 |
+| AI & Data Engineering NYP · C31 | Engineering | C | — | — | 9 | 10 | 10 | 13 | 12 | 6–12 | -1 |
+| Animation, Games & Visual Effects NYP · C29 | Media & Design | D | — | — | — | 10 | 11 | 12 | 12 | 4–12 | 0 |
+| Biomedical Engineering NYP · C71 | Engineering | C | 14 | 13 | 13 | 14 | 13 | 12 | 12 | 7–12 | 0 |
+| Biomedical Engineering TP · T38 | Applied Sciences | C | 14 | 13 | 13 | 14 | 13 | 12 | 12 | 7–12 | 0 |
+| Business TP · T10 | Business & Management | B | 13 | 14 | 14 | 13 | 12 | 12 | 12 | 5–12 | 0 |
+| Business Administration SP · S71 | Business & Management | B | 13 | 13 | 12 | 12 | 11 | 12 | 12 | 4–12 | 0 |
+| Chemical & Biological Engineering SP · S70 Previously: Chemical Engineering (until JAE 2026) | Applied Sciences | C | 13 | 13 | 13 | 14 | 14 | 12 | 12 | 5–12 | 0 |
+| Common Business Programme SP · S31 | Business & Management | B | 12 | 13 | 12 | 13 | 12 | 12 | 12 | 5–12 | 0 |
+| Common Business Programme TP · T01 | Business & Management | B | 15 | 15 | 15 | 15 | 13 | 13 | 12 | 5–12 | -1 |
+| Communications & Media Management TP · T40 | Business & Management | A | 13 | 13 | 13 | 13 | 12 | 13 | 12 | 4–12 | -1 |
+| Cybersecurity & Digital Forensics NP · N94 | Information & Digital Technologies | C | 8 | 8 | 8 | 10 | 11 | 11 | 12 | 6–12 | +1 |
+| Engineering with Business SP · S42 | Engineering | C | 13 | 12 | 11 | 11 | 11 | 12 | 12 | 6–12 | 0 |
+| Food Science & Nutrition NYP · C69 | Applied Sciences | C | 13 | 13 | 12 | 12 | 12 | 12 | 12 | 8–12 | 0 |
+| Food Science & Technology SP · S47 | Applied Sciences | C | 13 | 12 | 13 | 11 | 12 | 11 | 12 | 5–12 | +1 |
+| Food, Nutrition & Culinary Science TP · T26 | Applied Sciences | C | 15 | 14 | 14 | 10 | 11 | 14 | 12 | 5–12 | -2 |
+| Human Resource Management with Psychology SP · S48 | Business & Management | B | 10 | 12 | 12 | 12 | 11 | 12 | 12 | 6–12 | 0 |
+| Interior Architecture & Design TP · T22 | Media & Design | D | 15 | 15 | 14 | 11 | 13 | 12 | 12 | 4–12 | 0 |
+| Mechatronics TP · T66 | Engineering | C | 20 | 18 | 16 | 16 | 13 | 13 | 12 | 3–12 | -1 |
+| Optometry NP · N83 | Health Sciences | C | 12 | 13 | 13 | 13 | 12 | 11 | 12 | 6–12 | +1 |
+| Social Work NYP · C47 | Humanities & Social Sciences | A | 10 | 9 | 12 | 13 | 11 | 14 | 12 | 7–12 | -2 |
+| Tourism & Resort Management NP · N72 | Business & Management | B | 12 | 13 | 17 | 15 | 14 | 14 | 12 | 5–12 | -2 |
+| Aeronautical Engineering SP · S88 | Engineering | C | 14 | 15 | 17 | 16 | 15 | 13 | 13 | 5–13 | 0 |
+| Aerospace Electronics SP · S90 | Engineering | C | 15 | 15 | 13 | 14 | 12 | 11 | 13 | 4–13 | +2 |
+| Aerospace Engineering NP · N65 | Engineering | C | 11 | 16 | 19 | 18 | 16 | 14 | 13 | 6–13 | -1 |
+| Arts Business Management NP · N91 | Business & Management | B | 8 | 9 | 13 | 12 | 13 | 13 | 13 | 5–13 | 0 |
+| Chemical Engineering TP · T33 | Applied Sciences | C | 15 | 15 | 15 | 14 | 14 | 13 | 13 | 7–13 | 0 |
+| Common Media Programme NP · N14 | Media & Design | A | — | — | — | 12 | 12 | 12 | 13 | 8–13 | +1 |
+| Design NP · N12 | Media & Design | D | 15 | 14 | 15 | 15 | 15 | 13 | 13 | 5–13 | 0 |
+| Environmental Science & Sustainability NP · N74 Previously: Environmental & Water Technology (until JAE 2025) | Applied Sciences | C | 14 | 14 | 16 | 15 | 17 | 16 | 13 | 7–13 | -3 |
+| Film, Sound & Video NP · N82 | Media & Design | A | 8 | 12 | 11 | 11 | 11 | 12 | 13 | 7–13 | +1 |
+| Marketing TP · T67 | Business & Management | B | 15 | 15 | 15 | 15 | 14 | 13 | 13 | 9–13 | 0 |
+| Mechatronics & Robotics SP · S73 | Engineering | C | 11 | 15 | 13 | 15 | 20 | 16 | 13 | 5–13 | -3 |
+| Media & Communication Management NYP · C93 Previously: Mass Media Management (until JAE 2025) | Business & Management | B | 12 | 12 | 13 | 12 | 12 | 13 | 13 | 8–13 | 0 |
+| Media, Arts & Design SP · S29 | Media & Design | A | — | 11 | 12 | 13 | 13 | 12 | 13 | 6–13 | +1 |
+| Real Estate Business NP · N48 | Business & Management | B | 14 | 15 | 14 | 14 | 14 | 14 | 13 | 11–13 | -1 |
+| Sport & Wellness Management NYP · C81 | Business & Management | B | 14 | 15 | 15 | 17 | 16 | 14 | 13 | 6–13 | -1 |
+| Aerospace Engineering NYP · C26 | Engineering | C | — | — | — | — | — | 16 | 14 | 7–14 | -2 |
+| Applied Artificial Intelligence TP · T69 | Information & Digital Technologies | C | — | 11 | 12 | 12 | 12 | 13 | 14 | 8–14 | +1 |
+| Applied Chemistry RP · R17 | Applied Sciences | C | 21 | 19 | 17 | 18 | 19 | 15 | 14 | 10–14 | -1 |
+| Big Data & Analytics TP · T60 | Information & Digital Technologies | C | 12 | 13 | 12 | 11 | 12 | 12 | 14 | 4–14 | +2 |
+| Business & Financial Technology NYP · C35 | Business & Management | C | 16 | 15 | 15 | 15 | 14 | 14 | 14 | 6–14 | 0 |
+| Business Management NYP · C94 | Business & Management | B | 16 | 16 | 16 | 15 | 15 | 15 | 14 | 5–14 | -1 |
+| Chinese Media & Communication NP · N88 | Media & Design | A | 12 | 11 | 15 | 13 | 13 | 14 | 14 | 7–14 | 0 |
+| Chinese Studies NP · N70 | Humanities & Social Sciences | A | 10 | 13 | 13 | 12 | 13 | 15 | 14 | 7–14 | -1 |
+| Common Business Programme NYP · C34 | Business & Management | B | 16 | 16 | 15 | 15 | 14 | 14 | 14 | 5–14 | 0 |
+| Computing with Law NP · N16 | Information & Digital Technologies | C | — | — | — | — | — | — | 14 | 5–14 | |
+| Cybersecurity & Digital Forensics TP · T62 | Information & Digital Technologies | C | 9 | 13 | 12 | 11 | 11 | 16 | 14 | 7–14 | -2 |
+| Digital Film & Television TP · T23 | Media & Design | D | 13 | 15 | 14 | 11 | 13 | 13 | 14 | 8–14 | +1 |
+| Hospitality & Tourism Management TP · T08 | Business & Management | B | 17 | 17 | 18 | 17 | 15 | 15 | 14 | 5–14 | -1 |
+| International Trade & Logistics TP · T07 Previously: Logistics & Operations Management (until JAE 2021) | Business & Management | B | 17 | 17 | 17 | 16 | 15 | 14 | 14 | 7–14 | 0 |
+| Social Sciences in Gerontology TP · T53 | Humanities & Social Sciences | A | 13 | 14 | 14 | 14 | 12 | 13 | 14 | 3–14 | +1 |
+| Sport & Exercise Science RP · R26 | Health Sciences | C | 14 | 15 | 16 | 14 | 15 | 15 | 14 | 6–14 | -1 |
+| Stage & Live Events NP · N13 Previously: Media Post-Production (until JAE 2026) | Media & Design | A | 12 | 13 | 12 | 13 | 14 | 14 | 14 | 10–14 | 0 |
+| Architecture NYP · C38 | Built Environment | C | 17 | 15 | 14 | 15 | 14 | 14 | 15 | 9–15 | +1 |
+| Architecture SP · S66 | Built Environment | D | 14 | 13 | 13 | 16 | 15 | 15 | 15 | 8–15 | 0 |
+| Business Process & Systems Engineering TP · T43 | Business & Management | C | 17 | 17 | 18 | 16 | 16 | 15 | 15 | 5–15 | 0 |
+| Common Design Programme TP · T71 | Media & Design | D | — | — | — | 15 | 14 | 14 | 15 | 6–15 | +1 |
+| Common ICT Programme NP · N98 | Information & Digital Technologies | C | 11 | 13 | 13 | 12 | 14 | 14 | 15 | 6–15 | +1 |
+| Computer Science SP · S69 Previously: Information Technology (until JAE 2025) | Information & Digital Technologies | C | 14 | 14 | 14 | 15 | 16 | 16 | 15 | 4–15 | -1 |
+| Culinary Arts & Management TP · T18 Previously: Culinary & Catering Management (until JAE 2025) | Business & Management | B | 15 | 18 | 17 | 19 | 16 | 16 | 15 | 6–15 | -1 |
+| Electrical & Electronic Engineering SP · S99 | Engineering | C | 19 | 18 | 17 | 17 | 18 | 16 | 15 | 5–15 | -1 |
+| Fashion Management & Design TP · T20 Previously: Apparel Design & Merchandising (until JAE 2024) | Media & Design | D | 14 | 12 | 11 | 12 | 14 | 12 | 15 | 5–15 | +3 |
+| Food & Beverage Business NYP · C46 | Business & Management | B | 16 | 16 | 16 | 16 | 16 | 16 | 15 | 4–15 | -1 |
+| Game Development & Technology NYP · C70 | Information & Digital Technologies | C | 13 | 13 | 13 | 11 | 16 | 14 | 15 | 6–15 | +1 |
+| Hospitality & Tourism Management NYP · C67 | Business & Management | B | 14 | 17 | 17 | 17 | 16 | 16 | 15 | 11–15 | -1 |
+| Hotel & Leisure Facilities Management NP · N40 | Built Environment | C | 13 | 17 | 18 | 17 | 16 | 16 | 15 | 9–15 | -1 |
+| Immersive Media & Game Development TP · T58 Previously: Game Design & Development (until JAE 2022) | Information & Digital Technologies | C | 14 | 13 | 14 | 13 | 13 | 15 | 15 | 9–15 | 0 |
+| Integrated Events & Project Management SP · S50 | Built Environment | D | 15 | 15 | 16 | 17 | 15 | 15 | 15 | 10–15 | 0 |
+| Interior Design SP · S89 | Media & Design | D | 16 | 15 | 14 | 16 | 14 | 14 | 15 | 11–15 | +1 |
+| Landscape Architecture SP · S94 | Built Environment | D | 15 | 15 | 15 | 17 | 17 | 16 | 15 | 6–15 | -1 |
+| Maritime Business SP · S74 | Maritime Studies | C | 17 | 17 | 18 | 18 | 17 | 16 | 15 | 5–15 | -1 |
+| Mechanical Engineering SP · S91 | Engineering | C | 16 | 19 | 17 | 19 | 20 | 16 | 15 | 5–15 | -1 |
+| Product Experience & Design TP · T35 Previously: Product & Industrial Design (until JAE 2022) | Media & Design | D | 17 | 17 | 17 | 16 | 15 | 15 | 15 | 13–15 | 0 |
+| Architectural Technology & Building Services TP · T29 | Built Environment | C | 18 | 18 | 16 | 23 | 18 | 16 | 16 | 8–16 | 0 |
+| Business RP · R60 | Business & Management | B | 25 | 21 | 21 | 20 | 18 | 17 | 16 | 6–16 | -1 |
+| Common Business & Technology Programme NYP · C24 | Engineering | C | — | — | — | — | — | — | 16 | 5–16 | |
+| Common Design & Media Programme NYP · C28 | Media & Design | D | — | — | — | 14 | 16 | 16 | 16 | 8–16 | 0 |
+| Communication Design TP · T59 | Media & Design | D | 14 | 16 | 15 | 15 | 11 | 11 | 16 | 4–16 | +5 |
+| Early Childhood Development & Education TP · T68 | Humanities & Social Sciences | A | 15 | 15 | 20 | 19 | 18 | 17 | 16 | 7–16 | -1 |
+| Human Resource Management with Psychology RP · R52 | Business & Management | B | 16 | 16 | 16 | 16 | 16 | 17 | 16 | 11–16 | -1 |
+| Integrated Facility Management TP · T28 | Built Environment | C | 18 | 19 | 20 | 19 | 18 | 17 | 16 | 12–16 | -1 |
+| Landscape Design & Horticulture NP · N57 | Applied Sciences | D | 15 | 16 | 14 | 16 | 16 | 17 | 16 | 4–16 | -1 |
+| Aviation Management RP · R39 | Business & Management | C | 20 | 23 | 25 | 25 | 23 | 21 | 17 | 11–17 | -4 |
+| Biological Sciences RP · R16 | Applied Sciences | C | 17 | 17 | 17 | 19 | 19 | 17 | 17 | 11–17 | 0 |
+| Common ICT Programme SP · S32 | Information & Digital Technologies | C | 12 | 12 | 13 | 14 | 14 | 14 | 17 | 5–17 | +3 |
+| Common Science Programme RP · R59 | Applied Sciences | C | 19 | 18 | 18 | 18 | 19 | 17 | 17 | 10–17 | 0 |
+| Mass Communication RP · R32 | Media & Design | A | 17 | 16 | 16 | 16 | 17 | 18 | 17 | 6–17 | -1 |
+| Pharmaceutical Science RP · R22 | Applied Sciences | C | 17 | 16 | 17 | 19 | 18 | 17 | 17 | 10–17 | 0 |
+| Common ICT Programme NYP · C36 | Information & Digital Technologies | C | 15 | 15 | 14 | 14 | 16 | 16 | 18 | 5–18 | +2 |
+| Consumer Insights & Psychology RP · R48 Previously: Consumer Behaviour & Research (until JAE 2024) | Business & Management | B | 20 | 20 | 18 | 18 | 17 | 18 | 18 | 15–18 | 0 |
+| Experience Design NYP · C32 Previously: Experiential Product & Interior Design (until JAE 2026) | Media & Design | D | — | 17 | 17 | 17 | 16 | 17 | 18 | 11–18 | +1 |
+| Facilities Management SP · S95 | Built Environment | D | 17 | 18 | 19 | 22 | 20 | 18 | 18 | 13–18 | 0 |
+| Information Technology NP · N54 | Information & Digital Technologies | C | 12 | 15 | 15 | 14 | 15 | 15 | 18 | 7–18 | +3 |
+| Information Technology TP · T30 | Information & Digital Technologies | C | 16 | 16 | 16 | 15 | 15 | 20 | 18 | 12–18 | -2 |
+| Outdoor Education RP · R33 Previously: Outdoor & Adventure Learning (until JAE 2024) | Humanities & Social Sciences | A | 23 | 25 | 26 | 25 | 26 | 26 | 18 | 11–18 | -8 |
+| Common Engineering Programme NP · N71 | Engineering | C | 19 | 19 | 26 | 24 | 22 | 20 | 19 | 7–19 | -1 |
+| Common Engineering Programme SP · S40 | Engineering | C | 16 | 16 | 17 | 19 | 19 | 18 | 19 | 3–19 | +1 |
+| Common Engineering Programme TP · T56 | Engineering | C | 21 | 24 | 22 | 21 | 20 | 19 | 19 | 8–19 | 0 |
+| Communication & Motion Design NYP · C30 | Media & Design | D | — | — | — | 15 | 15 | 15 | 19 | 9–19 | +4 |
+| Computer Engineering TP · T13 | Engineering | C | 16 | 14 | 13 | 13 | 13 | 18 | 19 | 11–19 | +1 |
+| Early Childhood Development & Education NP · N96 | Humanities & Social Sciences | A | 17 | 18 | 21 | 23 | 20 | 19 | 19 | 8–19 | 0 |
+| Tamil Studies with Early Education NP · N95 | Humanities & Social Sciences | A | 22 | 21 | 17 | 20 | 22 | 21 | 19 | 11–19 | -2 |
+| Common Business Programme RP · R57 | Business & Management | B | 26 | 26 | 26 | 26 | 23 | 21 | 20 | 13–20 | -1 |
+| Common ICT Programme TP · T63 | Information & Digital Technologies | C | 16 | 16 | 16 | 16 | 16 | 18 | 20 | 9–20 | +2 |
+| Computer Engineering SP · S53 | Engineering | C | 14 | 13 | 12 | 12 | 13 | 13 | 20 | 7–20 | +7 |
+| Electrical Engineering NP · N43 | Engineering | C | 21 | 20 | 20 | 24 | 23 | 22 | 20 | 7–20 | -2 |
+| Electronic & Computer Engineering NP · N44 | Engineering | C | 15 | 16 | 16 | 16 | 17 | 20 | 20 | 5–20 | 0 |
+| Mechanical Engineering NP · N41 | Engineering | C | 18 | 22 | 20 | 26 | 24 | 22 | 20 | 10–20 | -2 |
+| Mechatronics & Robotics NP · N50 Previously: Automation & Mechatronic Systems (until JAE 2023) | Engineering | C | 17 | 20 | 19 | 26 | 24 | 23 | 20 | 12–20 | -3 |
+| Arts & Entertainment Production Management RP · R25 Previously: Arts & Theatre Management (until JAE 2024) | Media & Design | A | 20 | 19 | 20 | 19 | 22 | 21 | 21 | 13–21 | 0 |
+| Civil Engineering SP · S68 | Built Environment | C | 22 | 22 | 20 | 26 | 23 | 22 | 21 | 8–21 | -1 |
+| Cloud Engineering NYP · C75 Previously: Infocomm & Media Engineering (until JAE 2025) | Engineering | C | 24 | 22 | 20 | 19 | 19 | 25 | 21 | 9–21 | -4 |
+| Common Arts, Media & Design Programme RP · R65 Previously: Common Arts, Design and Media Programme (until JAE 2024) | Media & Design | A | — | — | — | 20 | 21 | 21 | 21 | 15–21 | 0 |
+| Design RP · R67 | Media & Design | D | — | — | — | — | — | 20 | 21 | 14–21 | +1 |
+| Digital Content Creation RP · R19 Previously: Media Production & Design (until JAE 2024) | Media & Design | A | 20 | 19 | 18 | 18 | 19 | 21 | 21 | 9–21 | 0 |
+| Electrical & Electronic Engineering TP · T72 Previously: Electronics, T65 (until JAE 2026) | Engineering | C | 20 | 18 | 16 | 15 | 15 | 17 | 22 | 6–22 | +5 |
+| Hospitality & Tourism Management RP · R66 | Business & Management | B | — | — | — | — | — | 26 | 22 | 11–22 | -4 |
+| Marine Engineering SP · S63 | Maritime Studies | C | 22 | 21 | 22 | 26 | 25 | 21 | 22 | 9–22 | +1 |
+| Mobility & Robotic Systems RP · R54 Previously: Engineering Systems & Management (until JAE 2024) | Engineering | C | 26 | 25 | 24 | 21 | 23 | 24 | 22 | 17–22 | -2 |
+| Offshore & Sustainable Engineering NP · N42 Previously: Marine & Offshore Technology (until JAE 2024) | Maritime Studies | C | 18 | 18 | 25 | 25 | 25 | 26 | 22 | 5–22 | -4 |
+| Restaurant & Culinary Management RP · R46 Previously: Restaurant & Culinary Operations (until JAE 2024) | Business & Management | B | 26 | 24 | 26 | 26 | 26 | 26 | 22 | 15–22 | -4 |
+| Sonic Arts RP · R24 | Media & Design | D | 20 | 19 | 19 | 18 | 20 | 19 | 22 | 16–22 | +3 |
+| Common Engineering Programme NYP · C42 | Engineering | C | 26 | 26 | 24 | 24 | 24 | 25 | 23 | 10–23 | -2 |
+| Events & Project Management RP · R28 Previously: Integrated Events Management (until JAE 2024) | Business & Management | B | 26 | 26 | 26 | 26 | 26 | 26 | 23 | 14–23 | -3 |
+| Sustainability in Engineering with Business NYP · C41 Previously: Engineering with Business (until JAE 2024) | Engineering | C | 16 | 14 | 15 | 14 | 14 | 14 | 23 | 10–23 | +9 |
+| Aerospace Engineering RP · R40 | Engineering | C | 23 | 25 | 26 | 26 | 26 | 23 | 24 | 14–24 | +1 |
+| Hotel & Leisure Management RP · R37 Previously: Hotel & Hospitality Management (until JAE 2024) | Business & Management | B | 26 | 26 | 26 | 26 | 26 | 26 | 24 | 14–24 | -2 |
+| Information Technology RP · R47 Previously: Digital Design & Development (until JAE 2024) | Information & Digital Technologies | C | 25 | 26 | 24 | 26 | 25 | 26 | 24 | 12–24 | -2 |
+| Electronic & Computer Engineering NYP · C89 | Engineering | C | 22 | 18 | 16 | 15 | 15 | 22 | 25 | 5–25 | +3 |
+| Engineering RP · R56 Previously: Engineering Design with Business (until JAE 2024) | Engineering | C | 25 | 26 | 26 | 26 | 26 | 25 | 25 | 13–25 | 0 |
+| Advanced & Digital Manufacturing NYP · C62 | Engineering | C | 26 | 26 | 24 | 23 | 25 | 26 | 26 | 10–26 | 0 |
+| AI Robotics NYP · C87 Previously: Robotics & Mechatronics (until JAE 2026) | Engineering | C | 23 | 23 | 18 | 19 | 26 | 25 | 26 | 11–26 | +1 |
+| Applied AI & Analytics RP · R13 Previously: Business Information Systems (until JAE 2024) | Information & Digital Technologies | C | 26 | 26 | 26 | 26 | 26 | 26 | 26 | 15–26 | 0 |
+| Business Process & Engineering Management RP · R11 Previously: Industrial & Operations Management (until JAE 2024) | Business & Management | C | 24 | 26 | 26 | 26 | 26 | 26 | 26 | 11–26 | 0 |
+| Common Engineering Programme RP · R42 | Engineering | C | 26 | 26 | 26 | 26 | 26 | 26 | 26 | 13–26 | 0 |
+| Common ICT Programme RP · R58 | Information & Digital Technologies | C | 26 | 26 | 26 | 26 | 26 | 26 | 26 | 13–26 | 0 |
+| Common Sports & Health Programme RP · R63 | Health Sciences | C | — | — | 26 | 26 | 26 | 26 | 26 | 9–26 | 0 |
+| Computing NYP · C85 Previously: Information Technology (until JAE 2026) | Information & Digital Technologies | C | 14 | 14 | 13 | 13 | 15 | 16 | 26 | 6–26 | +10 |
+| Cybersecurity & Digital Forensics RP · R55 Previously: Infocomm Security Management (until JAE 2024) | Information & Digital Technologies | C | 20 | 24 | 22 | 25 | 26 | 24 | 26 | 15–26 | +2 |
+| Electrical & Electronic Engineering RP · R50 | Engineering | C | 26 | 26 | 24 | 26 | 26 | 26 | 26 | 11–26 | 0 |
+| Enterprise Cloud Computing & Management RP · R12 Previously: Information Technology (until JAE 2024) | Information & Digital Technologies | C | 26 | 26 | 26 | 26 | 26 | 26 | 26 | 15–26 | 0 |
+| Financial Technology RP · R18 | Information & Digital Technologies | C | 25 | 26 | 26 | 26 | 26 | 26 | 26 | 11–26 | 0 |
+| Integrated Community Care RP · R45 Previously: Health Services Management (until JAE 2024) | Health Sciences | C | 26 | 25 | 26 | 26 | 26 | 26 | 26 | 11–26 | 0 |
+| Sport Coaching RP · R49 | Health Sciences | C | 17 | 16 | 18 | 18 | 23 | 25 | 26 | 15–26 | +1 |
+| Sports & Health RP · R43 Previously: Health Management & Promotion (until JAE 2024) | Health Sciences | C | 26 | 26 | 26 | 26 | 26 | 26 | 26 | 14–26 | 0 |
+| Supply Chain Management RP · R21 | Business & Management | C | 26 | 25 | 25 | 26 | 26 | 26 | 26 | 13–26 | 0 |
+| Sustainable Built Environment RP · R61 | Built Environment | C | — | 26 | 26 | 26 | 26 | 26 | 26 | 16–26 | 0 |
+| Nursing NYP · C97 Eligibility: net ELR2B2-C ≤ 28 | Health Sciences | C | 28 | 28 | 28 | 28 | 28 | 28 | 28 | 7–28 | 0 |
+| Nursing NP · N69 Eligibility: net ELR2B2-C ≤ 28 | Health Sciences | C | 28 | 28 | 28 | 28 | 28 | 28 | 28 | 6–28 | 0 |
+| Biopharmaceutical & Chemical Engineering NYP · C23 New in JAE 2027 | Applied Sciences | C | — | — | — | — | — | — | — | — | |
+| Defence & Security Management RP · R68 New in JAE 2027 | Business & Management | C | — | — | — | — | — | — | — | — | |
+
+Merged or discontinued courses (29)
+
+- ### Animation & Visual Effects · NYP · C33
+
+JAE 2022 · 4–12
+
+Last offered in JAE 2022 · Merged into Animation, Games & Visual Effects (C29)
+- ### Biologics & Process Technology · NYP · C49
+
+JAE 2026 · 7–10
+
+Last offered in JAE 2026 · Merged into Biopharmaceutical & Chemical Engineering (C23)
+- ### Nanotechnology & Materials Science · NYP · C50
+
+JAE 2023 · 10–15
+
+Last offered in JAE 2024; last published range: JAE 2023
+- ### Aeronautical & Aerospace Technology · NYP · C51
+
+JAE 2024 · 5–17
+
+Last offered in JAE 2024 · Merged into Aerospace Engineering (C26)
+- ### Aerospace Systems & Management · NYP · C52
+
+JAE 2024 · 11–17
+
+Last offered in JAE 2024 · Merged into Aerospace Engineering (C26)
+- ### Interaction Design · NYP · C59
+
+JAE 2022 · 10–16
+
+Last offered in JAE 2022 · Merged into Communication & Motion Design (C30)
+- ### Digital Game Art & Design · NYP · C60
+
+JAE 2022 · 4–11
+
+Last offered in JAE 2022 · Merged into Animation, Games & Visual Effects (C29)
+- ### Visual Communication · NYP · C63
+
+JAE 2022 · 6–15
+
+Last offered in JAE 2022 · Merged into Communication & Motion Design (C30)
+- ### Spatial Design · NYP · C64
+
+JAE 2020 · 9–18
+
+Last offered in JAE 2020 · Merged into Experience Design (C32)
+- ### Motion Graphics Design · NYP · C66
+
+JAE 2022 · 9–13
+
+Last offered in JAE 2022 · Merged into Communication & Motion Design (C30)
+- ### Chemical & Pharmaceutical Technology · NYP · C73
+
+JAE 2026 · 10–11
+
+Last offered in JAE 2026 · Merged into Biopharmaceutical & Chemical Engineering (C23)
+- ### Infocomm & Security · NYP · C80
+
+JAE 2023 · 11–15
+
+Last offered in JAE 2024; last published range: JAE 2023
+- ### Industrial Design · NYP · C83
+
+JAE 2020 · 5–18
+
+Last offered in JAE 2020 · Merged into Experience Design (C32)
+- ### Immersive Media · NP · N55
+
+JAE 2024 · 4–16
+
+Last offered in JAE 2025; last published range: JAE 2024
+- ### Environmental Science · RP · R29
+
+JAE 2020 · 8–19
+
+Last offered in JAE 2020 · Merged into Environmental & Marine Science (R62)
+- ### Customer Experience Management with Business · RP · R34
+
+JAE 2024 · 12–26
+
+Last offered in JAE 2024 · Merged into Hospitality & Tourism Management (R66)
+- ### Design for Games & Gamification · RP · R35
+
+JAE 2024 · 7–17
+
+Last offered in JAE 2024 · Merged into Design (R67)
+- ### Design for User Experience · RP · R36
+
+JAE 2024 · 16–21
+
+Last offered in JAE 2024 · Merged into Design (R67)
+- ### Marine Science & Aquaculture · RP · R53
+
+JAE 2020 · 9–13
+
+Last offered in JAE 2020 · Merged into Environmental & Marine Science (R62)
+- ### Tourism Management with Technology · RP · R64
+
+JAE 2024 · 14–24
+
+Last offered in JAE 2024 · Merged into Hospitality & Tourism Management (R66)
+- ### Digital Animation · SP · S35
+
+JAE 2020 · 5–8
+
+Last offered in JAE 2020 · Merged into Media, Arts & Design (S29)
+- ### Visual Effects & Motion Graphics · SP · S39
+
+JAE 2020 · 8–12
+
+Last offered in JAE 2020 · Merged into Media, Arts & Design (S29)
+- ### Creative Writing for Television & New Media · SP · S41
+
+JAE 2020 · 4–11
+
+Last offered in JAE 2020 · Merged into Media, Arts & Design (S29)
+- ### Applied Drama & Psychology · SP · S43
+
+JAE 2020 · 4–10
+
+Last offered in JAE 2020 · Merged into Media, Arts & Design (S29)
+- ### Game Design & Development · SP · S56
+
+JAE 2020 · 4–11
+
+Last offered in JAE 2020 · Merged into Media, Arts & Design (S29)
+- ### Media & Communication · SP · S86
+
+JAE 2020 · 7–12
+
+Last offered in JAE 2020 · Merged into Media, Arts & Design (S29)
+- ### Experience & Communication Design · SP · S93
+
+JAE 2020 · 6–14
+
+Last offered in JAE 2020 · Merged into Media, Arts & Design (S29)
+- ### Music & Audio Technology · SP · S97
+
+JAE 2020 · 3–9
+
+Last offered in JAE 2020 · Merged into Media, Arts & Design (S29)
+- ### Financial Business Informatics · TP · T17
+
+JAE 2020 · 10–14
+
+Last offered in JAE 2021; last published range: JAE 2020
+
+## Before you compare
+
+Aggregate types A–D use different relevant subjects; compare cut-offs within the same type. Renamed or restructured courses may retain their code while their content changes. New courses have no previous range in their first year.
+
+From PSE 2028, eligibility becomes net ELR2B2 ≤22 (Diploma in Nursing, ELR2B2-C ≤24), and the second best subject uses a G2-equivalent grade. JAE ranges through 2026, and 2027 when published, are not directly comparable with 2028 cut-offs; no scores are converted or estimated here. Read the 2028 admission policy
+
+Source: MOE Joint Admissions Exercise information booklets, 2021–2027 editions: each polytechnic's 'Net ELR2B2 Range for Previous JAE'. Compiled by RedDotWise, last checked 1 Dec 2026. MOE — Polytechnic diploma courses
+
+Principles
+
+Clear sources. Visible caveats. No sponsored rankings.

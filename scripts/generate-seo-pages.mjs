@@ -688,7 +688,10 @@ writeFile(
     {
       jc: jcPages.map((page) => ({ href: page.href, label: `${page.row.institution} ${page.stream}` })),
       poly: polyPages.map((page) => ({ href: page.href, label: page.name })),
-      shared: sharedPages.map((page) => ({ href: page.href, label: page.name })),
+      shared: sharedPages.map((page) => ({
+        href: page.href,
+        label: page.name.replace(/\bAi\b/g, 'AI').replace(/\bIct\b/g, 'ICT').replace(/\bWith\b/g, 'with'),
+      })),
     },
     null,
     2
